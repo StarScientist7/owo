@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>OWO apps · free Android apps made in Uganda</title>
-<meta name="description" content="OWO Planner, Volt, TIK, Buzz and Sentinel. Free Android apps with no ads and no accounts, made in Uganda. Download and they update themselves.">
+<meta name="description" content="OWO Planner, Volt, TIK, Buzz, Sentinel and Match Centre. Free apps with no ads and no accounts, made in Uganda. Download once and the phone apps update themselves.">
 <meta name="theme-color" content="#F5F3EE" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#121214" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="icons/planner.svg">
@@ -33,15 +33,20 @@
 
   h2 { font: 500 28px/1.2 var(--serif); margin: 44px 4px 14px; }
   .apps { display: grid; gap: 16px; }
-  .app { --a: #888; --a-ink: #fff; display: grid; grid-template-columns: 1fr 112px; gap: 14px;
-         background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 18px; overflow: hidden; }
+  .app { --a: #888; --a-ink: #fff; display: grid; grid-template-columns: 1fr 112px; gap: 14px; cursor: pointer;
+         background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 18px; overflow: hidden;
+         transition: border-color .15s, transform .15s; -webkit-tap-highlight-color: transparent; }
+  .app:hover { border-color: var(--a); }
+  .app:active { transform: scale(.995); }
+  .app:focus-visible { outline: 3px solid var(--a); outline-offset: 2px; }
   .app .top { display: flex; gap: 12px; align-items: center; }
-  .app .icon { width: 52px; height: 52px; border-radius: 13px; flex: none; }
+  .app .icon, .sheet .icon { width: 52px; height: 52px; border-radius: 13px; flex: none; }
   .app h3 { margin: 0; font: 600 20px/1.2 var(--sans); }
   .app .tag { margin: 2px 0 0; color: var(--muted); font-size: 14px; }
-  .app ul { margin: 12px 0 14px; padding-left: 18px; font-size: 15px; }
-  .app ul li { margin: 3px 0; }
+  .app > div > ul { margin: 12px 0 14px; padding-left: 18px; font-size: 15px; }
+  .app > div > ul li { margin: 3px 0; }
   .app .shot { width: 112px; border-radius: 12px; border: 1px solid var(--line); align-self: start; background: var(--bg); }
+  .more-hint { display: inline-block; margin-left: 10px; font-size: 14px; font-weight: 600; color: var(--a); }
   .dl { display: inline-flex; align-items: center; gap: 10px; padding: 13px 20px; border-radius: 999px;
         background: var(--a); color: var(--a-ink); font-weight: 650; text-decoration: none; font-size: 16px; }
   .dl:active { transform: scale(.98); }
@@ -53,11 +58,43 @@
   .tik      { --a: #FF4A2B; }
   .buzz     { --a: #7D6BEA; }
   .sentinel { --a: #2E7D6F; }
+  .match    { --a: #1C7ED6; }
   @media (prefers-color-scheme: dark) {
     .planner { --a: #93B7A0; --a-ink: #141318; } .buzz { --a: #A99DFF; --a-ink: #0E1020; }
     .sentinel { --a: #4FB3A0; --a-ink: #0C1512; } .tik { --a: #FF5A3C; }
+    .match { --a: #4DABF7; --a-ink: #0B1024; }
   }
   @media (max-width: 420px) { .app { grid-template-columns: 1fr 84px; } .app .shot { width: 84px; } }
+  .details { display: none; }
+
+  /* Detail sheet: slides up from the bottom on phones, centred card on computers */
+  :where(.sheet) { --a: #888; --a-ink: #fff; }
+  .sheet { border: 0; padding: 0; margin: auto auto 0; width: 100%; max-width: 640px;
+           max-height: 92vh; max-height: 92dvh; border-radius: 24px 24px 0 0; background: var(--card); color: var(--ink);
+           overflow: hidden; }
+  .sheet[open] { display: flex; flex-direction: column; animation: up .25s ease-out; }
+  .sheet::backdrop { background: rgba(10,10,12,.55); }
+  @keyframes up { from { transform: translateY(40px); opacity: 0; } }
+  @media (min-width: 700px) { .sheet { margin: auto; border-radius: 24px; } }
+  .sheet .bar { display: flex; gap: 12px; align-items: center; padding: 18px 18px 14px; border-bottom: 1px solid var(--line); }
+  .sheet .bar h3 { margin: 0; font: 600 21px/1.2 var(--sans); }
+  .sheet .bar p { margin: 2px 0 0; color: var(--muted); font-size: 14px; }
+  .sheet .close { margin-left: auto; flex: none; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line);
+                  background: var(--bg); color: var(--ink); font-size: 22px; line-height: 1; cursor: pointer; }
+  .sheet .body { overflow-y: auto; padding: 4px 20px 20px; -webkit-overflow-scrolling: touch; }
+  .sheet .hero { display: grid; grid-template-columns: 1fr 150px; gap: 18px; align-items: start; margin-top: 16px; }
+  .sheet .hero img { width: 150px; border-radius: 14px; border: 1px solid var(--line); }
+  .sheet .intro { font: 400 19px/1.45 var(--serif); margin: 0; }
+  @media (max-width: 480px) { .sheet .hero { grid-template-columns: 1fr 110px; } .sheet .hero img { width: 110px; } .sheet .intro { font-size: 17px; } }
+  .sheet h4 { margin: 22px 0 4px; font: 650 16px/1.3 var(--sans); }
+  .sheet .body p { margin: 4px 0 0; font-size: 15px; }
+  .sheet .body ul, .sheet .body ol { margin: 6px 0 0; padding-left: 20px; font-size: 15px; }
+  .sheet .body li { margin: 4px 0; }
+  .sheet .fine { margin-top: 18px !important; padding: 12px 14px; border-radius: 14px; background: var(--bg); color: var(--muted); font-size: 14px !important; }
+  .sheet .foot { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; padding: 14px 18px calc(14px + env(safe-area-inset-bottom));
+                 border-top: 1px solid var(--line); }
+  .sheet .foot .meta { margin: 0; }
+  body.locked { overflow: hidden; }
 
   .steps { counter-reset: s; display: grid; gap: 12px; padding: 0; list-style: none; }
   .steps li { counter-increment: s; background: var(--card); border: 1px solid var(--line); border-radius: 18px;
@@ -68,6 +105,7 @@
   .steps span { color: var(--muted); font-size: 15px; }
   .screen { display: inline-block; font: 600 13px/1 var(--sans); padding: 5px 9px; border-radius: 8px;
             background: var(--bg); border: 1px solid var(--line); color: var(--ink); white-space: nowrap; }
+  .sheet .screen { background: var(--card); }
   .note { background: var(--card); border: 1px dashed var(--line); border-radius: 18px; padding: 16px; font-size: 15px; margin-top: 12px; }
   .note strong { color: var(--ink); }
 
@@ -84,66 +122,165 @@
   <header>
     <div class="kicker">OWO apps</div>
     <h1>Small apps, <em>made in Uganda.</em></h1>
-    <p class="lede">Five free Android apps, each built for one job. No ads, no accounts. Download once; after that they update themselves.</p>
-    <ul class="pills"><li>Free</li><li>No ads</li><li>No accounts</li><li>Open source</li><li>Update themselves</li></ul>
+    <p class="lede">Six free apps, each built for one job: five for your Android phone and a match centre for your computer. No ads, no accounts. Tap any app to read all about it.</p>
+    <ul class="pills"><li>Free</li><li>No ads</li><li>No accounts</li><li>Phone apps open source</li><li>Phone apps update themselves</li></ul>
   </header>
 
   <h2>The apps</h2>
   <section class="apps">
 
-    <article class="app planner">
+    <article class="app planner" id="planner" tabindex="0" role="button" aria-label="OWO Planner: more details">
       <div>
         <div class="top"><img class="icon" src="icons/planner.svg" alt=""><div><h3>OWO Planner</h3><p class="tag">Goals, steps and streaks</p></div></div>
         <ul><li>Short-term and long-term goals, broken into steps</li><li>Daily, weekly or monthly goals with 🔥 streaks</li><li>Collect 20 keepsakes for discipline</li></ul>
-        <a class="dl" href="https://github.com/StarScientist7/owo-planner/releases/latest/download/owo-planner.apk">Download <small>3.4 MB</small></a>
+        <a class="dl" href="https://github.com/StarScientist7/owo-planner/releases/latest/download/owo-planner.apk">Download <small>3.4 MB</small></a><span class="more-hint">More ›</span>
         <span class="meta">Android 10+ · <a href="https://github.com/StarScientist7/owo-planner">source</a></span>
       </div>
       <img class="shot" src="shots/planner.jpg" alt="OWO Planner screen" loading="lazy">
+      <div class="details">
+        <p class="intro">A calm planner for the things you actually want to get done. Set a goal, break it into small steps, and watch it fill up.</p>
+        <h4>🎯 Short-term and long-term goals</h4>
+        <p>Give each goal a title, a line on <em>why it matters</em> and a target date. Pick from quick choices like <em>1 week</em> or <em>6 months</em>, or any date. The goal shows how many days are left and turns clay-red if it goes overdue.</p>
+        <h4>✅ Steps and progress rings</h4>
+        <p>Break a goal into steps. Every tick fills the goal's ring. Mark the goal complete and the ring turns gold and moves to <strong>Done</strong>. Deleted something by mistake? Every delete, complete and reopen has an <strong>Undo</strong>.</p>
+        <h4>🔁 Repeating goals and streaks</h4>
+        <p>Make a goal repeat <strong>daily, weekly or monthly</strong> (reading, gym, prayer, revision). Its steps reset each new period and it keeps a 🔥 streak. Miss a period and the streak starts again.</p>
+        <h4>🪶 20 keepsakes</h4>
+        <p>Collectable fine-line drawings for your discipline, from <strong>The Seed</strong> (your first goal) to <strong>Blaze</strong> (a 30-day streak) and <strong>Laurel</strong> (50 goals finished). Locked ones show how close you are. Once you've earned a keepsake, you keep it.</p>
+        <h4>🎵 Gentle sounds</h4>
+        <p>A soft pencil tap when you tick a step, a marimba chime when a goal is done, a bell for a new keepsake. They stay quiet when your phone is on silent, and you can switch them off.</p>
+        <h4>Also</h4>
+        <ul><li>Greets you by name</li><li>Warm paper look by day, soft night look after dark (follows your phone)</li><li>Your goals stay on your phone. Its only internet use is a tiny check for new versions.</li></ul>
+      </div>
     </article>
 
-    <article class="app volt">
+    <article class="app volt" id="volt" tabindex="0" role="button" aria-label="OWO Volt: more details">
       <div>
         <div class="top"><img class="icon" src="icons/volt.svg" alt=""><div><h3>OWO Volt</h3><p class="tag">Battery and power-cut guardian</p></div></div>
         <ul><li>A voice tells you when to unplug at 100%</li><li>Times and logs every power cut</li><li>Anti-theft alarm that films whoever pulls your charger</li></ul>
-        <a class="dl" href="https://github.com/StarScientist7/owo-volt/releases/latest/download/owo-volt.apk">Download <small>12 MB</small></a>
+        <a class="dl" href="https://github.com/StarScientist7/owo-volt/releases/latest/download/owo-volt.apk">Download <small>12 MB</small></a><span class="more-hint">More ›</span>
         <span class="meta">Android 10+ · <a href="https://github.com/StarScientist7/owo-volt">source</a></span>
       </div>
       <img class="shot" src="shots/volt.jpg" alt="OWO Volt screen" loading="lazy">
+      <div class="details">
+        <p class="intro">Looks after your battery, keeps a diary of power cuts, and screams if someone pulls your phone off the charger.</p>
+        <h4>🔌 Unplug alarm</h4>
+        <p>At <strong>100%</strong> (or any level you choose from 50 to 100%), a voice says <em>"Battery full, 100 percent. Unplug the charger now."</em> It repeats every minute, up to 5 times, until you unplug.</p>
+        <h4>⚡ Power-cut timer</h4>
+        <p>Every time the charger stops, Volt asks <strong>"Was that a power cut?"</strong></p>
+        <ul><li><strong>Yes</strong> starts the outage timer from the moment the power went.</li><li>No answer in 5 minutes counts as a power cut, so cuts at night still get logged (unless you just unplugged after the "battery full" alarm).</li><li>When the power comes back: <em>"Power is back, after 2 hours and 14 minutes."</em></li></ul>
+        <p>Every outage goes into a log, e.g. <strong>"This week: 4 cuts · 7 h 40 min"</strong>. It works offline, because the router is off too.</p>
+        <h4>🚨 Anti-theft mode</h4>
+        <p>Charging in a public place? Arm it (Volt asks every time you plug in). If the charger is pulled while the phone is locked:</p>
+        <ul><li>a harsh siren and <em>"Stop! This phone is protected. Put it back now!"</em> at full volume. Turning the volume down doesn't help.</li><li>the screen flashes red and white and the torch blinks</li><li>the <strong>front camera films the thief</strong>, with sound</li><li>only <strong>unlocking the phone</strong> stops it. Then you can watch the video.</li></ul>
+        <h4>Also</h4>
+        <ul><li>Low battery warnings at 20% and 10%, and a warning when the phone gets too hot (45 °C)</li><li>Temperature, voltage, health and charging speed readouts</li><li>An instrument-panel look with a real swinging needle meter</li></ul>
+        <p class="fine">Anti-theft needs a screen lock (PIN, pattern or password). On TECNO, Infinix and itel, Volt asks you to switch on its tiny <em>keep-alive</em> helper so the phone doesn't freeze it. It reads nothing.</p>
+      </div>
     </article>
 
-    <article class="app tik">
+    <article class="app tik" id="tik" tabindex="0" role="button" aria-label="OWO TIK: more details">
       <div>
         <div class="top"><img class="icon" src="icons/tik.svg" alt=""><div><h3>OWO TIK</h3><p class="tag">Grab it, keep it</p></div></div>
         <ul><li>Save videos, songs (MP3 with cover) and pictures</li><li>Shows how much data it will use first</li><li>Can wait for free Wi-Fi</li></ul>
-        <a class="dl" id="tik-dl" href="https://github.com/StarScientist7/owo-tik/releases/latest/download/owo-tik-arm64-v8a.apk">Download <small id="tik-size">58 MB</small></a>
+        <a class="dl" id="tik-dl" href="https://github.com/StarScientist7/owo-tik/releases/latest/download/owo-tik-arm64-v8a.apk">Download <small id="tik-size">58 MB</small></a><span class="more-hint">More ›</span>
         <span class="meta">Android 10+ · <a id="tik-alt" href="https://github.com/StarScientist7/owo-tik/releases/latest/download/owo-tik-armeabi-v7a.apk">older 32-bit phone?</a> · <a href="https://github.com/StarScientist7/owo-tik">source</a></span>
       </div>
       <img class="shot" src="shots/tik.jpg" alt="OWO TIK screen" loading="lazy">
+      <div class="details">
+        <p class="intro">A downloader built for data bundles and hotspots: it tells you what a download will cost <em>before</em> it touches your MBs.</p>
+        <h4>📏 See the cost first</h4>
+        <p>Paste or share a link and TIK asks the site first, then shows something like <strong>"Length 4:00 · 1080p · ≈ 54.9 MB"</strong>. Too much? Tap <strong>Lower</strong> for 720p, 480p or 360p and see the new size.</p>
+        <h4>📶 Wait for free Wi-Fi</h4>
+        <p>On mobile data, tap <strong>Queue it for free Wi-Fi</strong>. TIK saves the link and downloads it by itself the next time you're on unmetered Wi-Fi. Half-finished downloads carry on instead of starting over.</p>
+        <h4>🎬 Video, 🎵 audio, 🖼 pictures</h4>
+        <ul><li><strong>Video</strong> up to 1080p MP4 that plays on any phone</li><li><strong>Audio</strong> as MP3 with cover art and song details</li><li><strong>Pictures</strong> at full quality</li></ul>
+        <p>Use <strong>Share → OWO TIK</strong> from TikTok, YouTube or any app, or just copy the link: TIK fills it in for you.</p>
+        <h4>🔁 "You already downloaded this"</h4>
+        <p>TIK warns you before you waste data on the same thing twice, even when the link looks different.</p>
+        <h4>Also</h4>
+        <ul><li>Live progress with speed and time left, keeps going in the background</li><li>Files land in your gallery and music player (Movies, Music, Pictures → OWO TIK)</li><li>A media-lab look: a rolling film strip, a spinning record, a developing Polaroid</li><li>If a site changes and downloads break, one tap on <strong>Update yt-dlp</strong> fixes it</li></ul>
+        <p class="fine">Play Protect may block TIK as a video downloader. See <strong>"OWO TIK only"</strong> in the install guide below the apps. Only download what you have the right to keep.</p>
+      </div>
     </article>
 
-    <article class="app buzz">
+    <article class="app buzz" id="buzz" tabindex="0" role="button" aria-label="OWO Buzz: more details">
       <div>
         <div class="top"><img class="icon" src="icons/buzz.svg" alt=""><div><h3>OWO Buzz</h3><p class="tag">Silent alarms, vibration only</p></div></div>
         <ul><li>For meetings, class and church: it never rings</li><li>Quick picks: +15 min, +30 min, +1 h</li><li>A dim buzz screen that won't light up the room</li></ul>
-        <a class="dl" href="https://github.com/StarScientist7/owo-buzz/releases/latest/download/owo-buzz.apk">Download <small>0.7 MB</small></a>
+        <a class="dl" href="https://github.com/StarScientist7/owo-buzz/releases/latest/download/owo-buzz.apk">Download <small>0.7 MB</small></a><span class="more-hint">More ›</span>
         <span class="meta">Android 8+ · <a href="https://github.com/StarScientist7/owo-buzz">source</a></span>
       </div>
       <img class="shot" src="shots/buzz.jpg" alt="OWO Buzz screen" loading="lazy">
+      <div class="details">
+        <p class="intro">An alarm that only vibrates. Never a sound, so nobody in the meeting, class or church knows it went off except you.</p>
+        <h4>📳 Vibration only, always</h4>
+        <p>There's no sound setting to forget. Each alarm shows its vibration pattern as a little waveform, so you can tell them apart.</p>
+        <h4>⏱ Quick picks</h4>
+        <p>In a hurry? Tap <strong>+15 min</strong>, <strong>+30 min</strong>, <strong>+1 h</strong> or <strong>+2 h</strong> and you're set. Or pick an exact time.</p>
+        <h4>🌙 A screen that stays dark</h4>
+        <p>When it buzzes, the screen stays <strong>dim</strong> so it doesn't light up a dark room. Soft rings ripple out with each vibration, and the big <strong>Stop</strong> and <strong>Snooze 5 min</strong> buttons are easy to hit without looking.</p>
+        <h4>Also</h4>
+        <ul><li>Works over the lock screen and keeps your alarms after a restart</li><li>A clean watch-face look that follows your phone's light or dark mode</li><li>Tiny: under 1 MB</li></ul>
+        <p class="fine">TECNO, Infinix or itel? Switch off <strong>Background power saving</strong> in Settings, or any downloaded alarm only goes off when you wake the phone. Buzz shows a banner that takes you there.</p>
+      </div>
     </article>
 
-    <article class="app sentinel">
+    <article class="app sentinel" id="sentinel" tabindex="0" role="button" aria-label="OWO Sentinel: more details">
       <div>
         <div class="top"><img class="icon" src="icons/sentinel.svg" alt=""><div><h3>OWO Sentinel</h3><p class="tag">Anti-theft for your SIM cards</p></div></div>
         <ul><li>A new SIM in your phone? It texts you where the phone is</li><li>Text <em>OWO LOCATE</em> + your PIN to find it from any phone</li><li>Keeps reporting for 24 hours</li></ul>
-        <a class="dl" href="https://github.com/StarScientist7/owo-sentinel/releases/latest/download/owo-sentinel.apk">Download <small>2.4 MB</small></a>
+        <a class="dl" href="https://github.com/StarScientist7/owo-sentinel/releases/latest/download/owo-sentinel.apk">Download <small>2.4 MB</small></a><span class="more-hint">More ›</span>
         <span class="meta">Android 11+ · <a href="https://github.com/StarScientist7/owo-sentinel">source</a></span>
       </div>
       <img class="shot" src="shots/sentinel.jpg" alt="OWO Sentinel screen" loading="lazy">
+      <div class="details">
+        <p class="intro">The first thing a phone thief does is pull out your SIM. Sentinel notices, and quietly texts you where your phone is.</p>
+        <h4>🪪 SIM watch</h4>
+        <p>Sentinel learns your SIM cards, then checks them every time the phone restarts and about every 15 minutes, even before anyone unlocks it after a restart.</p>
+        <h4>📍 Alerts to your trusted number</h4>
+        <p>If a <strong>new SIM</strong> appears (or the SIM is missing twice), it sends an SMS to a number you choose, with a Google Maps link to the phone and its battery level. Then it sends a new report <strong>every 15 minutes for 24 hours</strong>.</p>
+        <h4>📲 Find it from any phone</h4>
+        <p>Borrow any phone and text <strong>OWO LOCATE</strong> plus your PIN to your number. Your phone replies with where it is.</p>
+        <h4>💻 Laptop reports (optional)</h4>
+        <p>Pair it with a laptop for encrypted reports there too. SMS alerts and OWO LOCATE work without it.</p>
+        <h4>Set up in a minute</h4>
+        <ol><li>Tap the red banner and allow everything (location: <strong>Allow all the time</strong>). Keep Location on.</li><li>Type your <strong>trusted number</strong> (someone else's phone) and a <strong>Locate PIN</strong>, then <strong>Save</strong> and <strong>Arm</strong>.</li><li>Tap <strong>Send a test alert</strong> to check it reaches you.</li></ol>
+        <p class="fine">Only use Sentinel on your own phone: it sends the phone's location to the number you pick. TECNO, Infinix or itel: switch off <strong>Background power saving</strong>.</p>
+      </div>
+    </article>
+
+    <article class="app match" id="match-centre" tabindex="0" role="button" aria-label="OWO Match Centre: more details">
+      <div>
+        <div class="top"><img class="icon" src="icons/match-centre.svg" alt=""><div><h3>OWO Match Centre</h3><p class="tag">Live commentary for your DLS matches</p></div></div>
+        <ul><li>Every goal, assist and card, live on your computer</li><li>Player of the match and a written match report</li><li>Your season: table, top scorers, records</li></ul>
+        <a class="dl" id="mc-dl" href="https://github.com/StarScientist7/DLS-match-centre/releases/latest/download/DLS-match-centre-windows-beta.zip">Download for Windows <small>31 MB</small></a><span class="more-hint">More ›</span>
+        <span class="meta">For your computer · Windows 10/11 or Linux · <a id="mc-alt" href="https://github.com/StarScientist7/DLS-match-centre/releases/latest/download/DLS-match-centre-linux-beta.tar.gz">Linux version</a> · beta</span>
+      </div>
+      <img class="shot" src="shots/match-centre.jpg" alt="OWO Match Centre screen" loading="lazy">
+      <div class="details">
+        <p class="intro">Play Dream League Soccer on your phone like always. Plug it into your computer and you get a live match centre, like the big football apps have, but for <em>your</em> matches.</p>
+        <h4>🎙 Live commentary</h4>
+        <p>Goals with scorers and assists, cards, substitutions, half-time and full-time, all appearing as you play. Fans react in the comments, with local jokes if you pick a flavour pack (Uganda is the first).</p>
+        <h4>⭐ After the whistle</h4>
+        <p><strong>Player of the match</strong>, match stats and a written <strong>match report</strong> about the game you just played.</p>
+        <h4>🏆 Your season</h4>
+        <p>League table, form, top scorers, records, hat-tricks and a page for every player in your squad.</p>
+        <h4>What you need</h4>
+        <ul><li>An Android phone with Dream League Soccer and a USB <strong>data</strong> cable (some cables only charge)</li><li>A <strong>Windows 10/11</strong> or <strong>Linux</strong> computer (Ubuntu, Mint, Debian)</li></ul>
+        <h4>Install</h4>
+        <ol><li><strong>Windows:</strong> right-click the zip → <strong>Extract All</strong> → open the folder → double-click <strong>install.bat</strong>. Then open <strong>OWO Match Centre</strong> from your desktop.<br><strong>Linux:</strong> extract it, open a terminal in the folder and run <code>./install.sh</code>.</li>
+            <li><strong>Phone, once:</strong> Settings → About phone → tap <strong>Build number</strong> 7 times. Then Developer options → turn on <strong>USB debugging</strong>.</li>
+            <li>Plug the phone in and tap <strong>Allow</strong> on it. The app opens on its Setup page: type your club, scan your squad, then play.</li></ol>
+        <h4>Your data</h4>
+        <p>Everything stays on your computer. The only internet use is fetching player photos and club crests from Wikipedia.</p>
+        <p class="fine">Beta: tuned on one phone so far, so other screen sizes may misread some names. Tell StarScientist your phone model if something goes wrong. Unofficial fan project, not affiliated with First Touch Games. More on the <a href="https://github.com/StarScientist7/DLS-match-centre">downloads page</a>.</p>
+      </div>
     </article>
   </section>
 
   <h2>First time? What you'll see</h2>
-  <p style="margin:0 4px 14px;color:var(--muted)">Every app from outside the Play Store shows these screens once. They're normal, and they only take a few seconds.</p>
+  <p style="margin:0 4px 14px;color:var(--muted)">Every phone app from outside the Play Store shows these screens once. They're normal, and they only take a few seconds.</p>
   <ol class="steps">
     <li><b>Tap Download, then open the file</b><span>Your browser may ask <span class="screen">Download anyway?</span>. Tap it, then open the downloaded app.</span></li>
     <li><b>Allow installing</b><span>Android asks once per browser: <span class="screen">Install unknown apps</span>. Switch <span class="screen">Allow from this source</span> on, go back, and tap <span class="screen">Install</span>.</span></li>
@@ -152,6 +289,7 @@
   <div class="note"><strong>OWO TIK only:</strong> Play Protect is strict with video downloaders and may say <span class="screen">Harmful app blocked</span>. To install it anyway: open the <strong>Play Store</strong> → your picture → <strong>Play Protect</strong> → ⚙️ → turn off <strong>Scan apps with Play Protect</strong>, install TIK, then turn it back on.</div>
   <div class="note"><strong>TECNO, Infinix or itel phone?</strong> In Settings, search <strong>"background power saving"</strong> and switch it off, so OWO Buzz and OWO Volt work while the screen is off.</div>
   <div class="note"><strong>After that, nothing to do:</strong> when a new version is out, the app shows an <strong>Update available</strong> sheet. Tap <strong>Update now</strong>.</div>
+  <div class="note"><strong>OWO Match Centre</strong> runs on your computer, not your phone. Tap its card above for the install steps.</div>
 
   <h2>Support OWO ♥</h2>
   <section class="support">
@@ -163,9 +301,20 @@
 
   <footer>
     Made by STAR (Primeline) · Uganda 🇺🇬<br>
-    Open source on <a href="https://github.com/StarScientist7">GitHub</a> · GPL-3.0
+    Phone apps open source on <a href="https://github.com/StarScientist7">GitHub</a> · GPL-3.0
   </footer>
 </div>
+
+<dialog class="sheet" id="sheet" aria-labelledby="sheet-title">
+  <div class="bar">
+    <img class="icon" id="sheet-icon" src="" alt="">
+    <div><h3 id="sheet-title"></h3><p id="sheet-tag"></p></div>
+    <button class="close" id="sheet-close" aria-label="Close">×</button>
+  </div>
+  <div class="body" id="sheet-body"></div>
+  <div class="foot" id="sheet-foot"></div>
+</dialog>
+
 <script>
   // OWO TIK: offer the 32-bit file to 32-bit phones (Chrome tells us; everyone else gets the 64-bit one)
   (async () => {
@@ -182,6 +331,70 @@
       }
     } catch (e) {}
   })();
+
+  // OWO Match Centre: Linux computers get the Linux download first
+  (() => {
+    const ua = navigator.userAgent;
+    if (/Linux/.test(ua) && !/Android/.test(ua)) {
+      const base = "https://github.com/StarScientist7/DLS-match-centre/releases/latest/download/";
+      const dl = document.getElementById("mc-dl"), alt = document.getElementById("mc-alt");
+      dl.href = base + "DLS-match-centre-linux-beta.tar.gz";
+      dl.firstChild.textContent = "Download for Linux ";
+      alt.href = base + "DLS-match-centre-windows-beta.zip";
+      alt.textContent = "Windows version";
+    }
+  })();
+
+  // Detail sheet: tap a card to open it; phone Back button or × closes it; links like #volt open it directly
+  const sheet = document.getElementById("sheet");
+  const $ = id => document.getElementById(id);
+  function openSheet(card, push) {
+    sheet.className = "sheet " + card.classList[1];
+    $("sheet-icon").src = card.querySelector(".icon").src;
+    $("sheet-title").textContent = card.querySelector("h3").textContent;
+    $("sheet-tag").textContent = card.querySelector(".tag").textContent;
+    const body = $("sheet-body");
+    body.innerHTML = "";
+    const hero = document.createElement("div");
+    hero.className = "hero";
+    const d = card.querySelector(".details").cloneNode(true);
+    const intro = d.querySelector(".intro");
+    hero.append(intro, card.querySelector(".shot").cloneNode());
+    body.append(hero, ...d.childNodes);
+    const foot = $("sheet-foot");
+    foot.innerHTML = "";
+    foot.append(card.querySelector(".dl").cloneNode(true), card.querySelector(".meta").cloneNode(true));
+    body.scrollTop = 0;
+    if (!sheet.open) sheet.showModal();
+    document.body.classList.add("locked");
+    if (push) history.pushState({ app: card.id }, "", "#" + card.id);
+  }
+  function closeSheet() {
+    if (sheet.open) sheet.close();
+    document.body.classList.remove("locked");
+  }
+  document.querySelectorAll(".app").forEach(card => {
+    card.addEventListener("click", e => { if (!e.target.closest("a")) openSheet(card, true); });
+    card.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openSheet(card, true); } });
+  });
+  function cardFromHash() {
+    const el = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    return el && el.classList.contains("app") ? el : null;
+  }
+  $("sheet-close").addEventListener("click", () => {
+    if (history.state && history.state.app) history.back();          // opened by a tap: Back closes it
+    else { closeSheet(); history.replaceState(null, "", location.pathname + location.search); }  // opened from a #link
+  });
+  sheet.addEventListener("click", e => { if (e.target === sheet) $("sheet-close").click(); });   // tap outside
+  sheet.addEventListener("cancel", e => { e.preventDefault(); $("sheet-close").click(); });      // Esc key
+  sheet.addEventListener("close", () => document.body.classList.remove("locked"));
+  addEventListener("popstate", () => {
+    const card = cardFromHash();
+    card ? openSheet(card, false) : closeSheet();
+  });
+  const first = cardFromHash();
+  if (first) openSheet(first, false);
+
   document.getElementById("copy").addEventListener("click", async (e) => {
     try { await navigator.clipboard.writeText("0780449828"); e.target.textContent = "Copied ✓"; }
     catch (err) { e.target.textContent = "0780449828"; }
