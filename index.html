@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OWO apps · free Android apps made in Uganda</title>
+<meta name="description" content="OWO Planner, Volt, TIK, Buzz and Sentinel. Free Android apps with no ads and no accounts, made in Uganda. Download and they update themselves.">
+<meta name="theme-color" content="#F5F3EE" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121214" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="icons/planner.svg">
+<style>
+  :root {
+    --bg: #F5F3EE; --card: #FFFFFF; --ink: #1D1B19; --muted: #77726B; --line: #E5E0D8;
+    --accent: #B8755C; --btn: #1D1B19; --btn-ink: #FFFFFF;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Noto Serif", serif;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #121214; --card: #1B1B1F; --ink: #EEEAE4; --muted: #9A958E; --line: #2A2A30;
+            --accent: #DDA088; --btn: #EEEAE4; --btn-ink: #121214; }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 var(--sans); }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 28px 18px 60px; }
+  header { padding: 12px 4px 8px; }
+  .kicker { font: 600 12px/1 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+  h1 { font: 500 clamp(40px, 11vw, 64px)/1.02 var(--serif); margin: 10px 0 10px; letter-spacing: -.01em; }
+  h1 em { color: var(--accent); }
+  .lede { font-size: 18px; color: var(--muted); max-width: 34em; margin: 0; }
+  .pills { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 6px; padding: 0; list-style: none; }
+  .pills li { font-size: 14px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); }
+
+  h2 { font: 500 28px/1.2 var(--serif); margin: 44px 4px 14px; }
+  .apps { display: grid; gap: 16px; }
+  .app { --a: #888; --a-ink: #fff; display: grid; grid-template-columns: 1fr 112px; gap: 14px;
+         background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 18px; overflow: hidden; }
+  .app .top { display: flex; gap: 12px; align-items: center; }
+  .app .icon { width: 52px; height: 52px; border-radius: 13px; flex: none; }
+  .app h3 { margin: 0; font: 600 20px/1.2 var(--sans); }
+  .app .tag { margin: 2px 0 0; color: var(--muted); font-size: 14px; }
+  .app ul { margin: 12px 0 14px; padding-left: 18px; font-size: 15px; }
+  .app ul li { margin: 3px 0; }
+  .app .shot { width: 112px; border-radius: 12px; border: 1px solid var(--line); align-self: start; background: var(--bg); }
+  .dl { display: inline-flex; align-items: center; gap: 10px; padding: 13px 20px; border-radius: 999px;
+        background: var(--a); color: var(--a-ink); font-weight: 650; text-decoration: none; font-size: 16px; }
+  .dl:active { transform: scale(.98); }
+  .dl small { font-weight: 500; opacity: .8; }
+  .meta { display: block; margin-top: 8px; font-size: 13px; color: var(--muted); }
+  .meta a { color: inherit; }
+  .planner  { --a: #6B8C77; }
+  .volt     { --a: #F2A541; --a-ink: #15110A; }
+  .tik      { --a: #FF4A2B; }
+  .buzz     { --a: #7D6BEA; }
+  .sentinel { --a: #2E7D6F; }
+  @media (prefers-color-scheme: dark) {
+    .planner { --a: #93B7A0; --a-ink: #141318; } .buzz { --a: #A99DFF; --a-ink: #0E1020; }
+    .sentinel { --a: #4FB3A0; --a-ink: #0C1512; } .tik { --a: #FF5A3C; }
+  }
+  @media (max-width: 420px) { .app { grid-template-columns: 1fr 84px; } .app .shot { width: 84px; } }
+
+  .steps { counter-reset: s; display: grid; gap: 12px; padding: 0; list-style: none; }
+  .steps li { counter-increment: s; background: var(--card); border: 1px solid var(--line); border-radius: 18px;
+              padding: 16px 16px 16px 62px; position: relative; }
+  .steps li::before { content: counter(s); position: absolute; left: 16px; top: 15px; width: 32px; height: 32px; border-radius: 50%;
+              display: grid; place-items: center; background: var(--btn); color: var(--btn-ink); font-weight: 700; }
+  .steps b { display: block; font-size: 16px; margin-bottom: 2px; }
+  .steps span { color: var(--muted); font-size: 15px; }
+  .screen { display: inline-block; font: 600 13px/1 var(--sans); padding: 5px 9px; border-radius: 8px;
+            background: var(--bg); border: 1px solid var(--line); color: var(--ink); white-space: nowrap; }
+  .note { background: var(--card); border: 1px dashed var(--line); border-radius: 18px; padding: 16px; font-size: 15px; margin-top: 12px; }
+  .note strong { color: var(--ink); }
+
+  .support { background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 22px; text-align: center; }
+  .support .num { font: 500 34px/1.2 var(--serif); margin: 6px 0 2px; letter-spacing: .02em; }
+  .support .copy { margin-top: 12px; background: var(--btn); color: var(--btn-ink); border: 0; border-radius: 999px;
+                   padding: 12px 20px; font: 600 15px var(--sans); cursor: pointer; }
+  footer { margin-top: 40px; color: var(--muted); font-size: 14px; text-align: center; }
+  footer a { color: inherit; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="kicker">OWO apps</div>
+    <h1>Small apps, <em>made in Uganda.</em></h1>
+    <p class="lede">Five free Android apps, each built for one job. No ads, no accounts. Download once; after that they update themselves.</p>
+    <ul class="pills"><li>Free</li><li>No ads</li><li>No accounts</li><li>Open source</li><li>Update themselves</li></ul>
+  </header>
+
+  <h2>The apps</h2>
+  <section class="apps">
+
+    <article class="app planner">
+      <div>
+        <div class="top"><img class="icon" src="icons/planner.svg" alt=""><div><h3>OWO Planner</h3><p class="tag">Goals, steps and streaks</p></div></div>
+        <ul><li>Short-term and long-term goals, broken into steps</li><li>Daily, weekly or monthly goals with 🔥 streaks</li><li>Collect 20 keepsakes for discipline</li></ul>
+        <a class="dl" href="https://github.com/StarScientist7/owo-planner/releases/latest/download/owo-planner.apk">Download <small>3.4 MB</small></a>
+        <span class="meta">Android 10+ · <a href="https://github.com/StarScientist7/owo-planner">source</a></span>
+      </div>
+      <img class="shot" src="shots/planner.jpg" alt="OWO Planner screen" loading="lazy">
+    </article>
+
+    <article class="app volt">
+      <div>
+        <div class="top"><img class="icon" src="icons/volt.svg" alt=""><div><h3>OWO Volt</h3><p class="tag">Battery and power-cut guardian</p></div></div>
+        <ul><li>A voice tells you when to unplug at 100%</li><li>Times and logs every power cut</li><li>Anti-theft alarm that films whoever pulls your charger</li></ul>
+        <a class="dl" href="https://github.com/StarScientist7/owo-volt/releases/latest/download/owo-volt.apk">Download <small>12 MB</small></a>
+        <span class="meta">Android 10+ · <a href="https://github.com/StarScientist7/owo-volt">source</a></span>
+      </div>
+      <img class="shot" src="shots/volt.jpg" alt="OWO Volt screen" loading="lazy">
+    </article>
+
+    <article class="app tik">
+      <div>
+        <div class="top"><img class="icon" src="icons/tik.svg" alt=""><div><h3>OWO TIK</h3><p class="tag">Grab it, keep it</p></div></div>
+        <ul><li>Save videos, songs (MP3 with cover) and pictures</li><li>Shows how much data it will use first</li><li>Can wait for free Wi-Fi</li></ul>
+        <a class="dl" id="tik-dl" href="https://github.com/StarScientist7/owo-tik/releases/latest/download/owo-tik-arm64-v8a.apk">Download <small id="tik-size">58 MB</small></a>
+        <span class="meta">Android 10+ · <a id="tik-alt" href="https://github.com/StarScientist7/owo-tik/releases/latest/download/owo-tik-armeabi-v7a.apk">older 32-bit phone?</a> · <a href="https://github.com/StarScientist7/owo-tik">source</a></span>
+      </div>
+      <img class="shot" src="shots/tik.jpg" alt="OWO TIK screen" loading="lazy">
+    </article>
+
+    <article class="app buzz">
+      <div>
+        <div class="top"><img class="icon" src="icons/buzz.svg" alt=""><div><h3>OWO Buzz</h3><p class="tag">Silent alarms, vibration only</p></div></div>
+        <ul><li>For meetings, class and church: it never rings</li><li>Quick picks: +15 min, +30 min, +1 h</li><li>A dim buzz screen that won't light up the room</li></ul>
+        <a class="dl" href="https://github.com/StarScientist7/owo-buzz/releases/latest/download/owo-buzz.apk">Download <small>0.7 MB</small></a>
+        <span class="meta">Android 8+ · <a href="https://github.com/StarScientist7/owo-buzz">source</a></span>
+      </div>
+      <img class="shot" src="shots/buzz.jpg" alt="OWO Buzz screen" loading="lazy">
+    </article>
+
+    <article class="app sentinel">
+      <div>
+        <div class="top"><img class="icon" src="icons/sentinel.svg" alt=""><div><h3>OWO Sentinel</h3><p class="tag">Anti-theft for your SIM cards</p></div></div>
+        <ul><li>A new SIM in your phone? It texts you where the phone is</li><li>Text <em>OWO LOCATE</em> + your PIN to find it from any phone</li><li>Keeps reporting for 24 hours</li></ul>
+        <a class="dl" href="https://github.com/StarScientist7/owo-sentinel/releases/latest/download/owo-sentinel.apk">Download <small>2.4 MB</small></a>
+        <span class="meta">Android 11+ · <a href="https://github.com/StarScientist7/owo-sentinel">source</a></span>
+      </div>
+      <img class="shot" src="shots/sentinel.jpg" alt="OWO Sentinel screen" loading="lazy">
+    </article>
+  </section>
+
+  <h2>First time? What you'll see</h2>
+  <p style="margin:0 4px 14px;color:var(--muted)">Every app from outside the Play Store shows these screens once. They're normal, and they only take a few seconds.</p>
+  <ol class="steps">
+    <li><b>Tap Download, then open the file</b><span>Your browser may ask <span class="screen">Download anyway?</span>. Tap it, then open the downloaded app.</span></li>
+    <li><b>Allow installing</b><span>Android asks once per browser: <span class="screen">Install unknown apps</span>. Switch <span class="screen">Allow from this source</span> on, go back, and tap <span class="screen">Install</span>.</span></li>
+    <li><b>Let Play Protect check it</b><span>If you see <span class="screen">App scan recommended</span>, tap <span class="screen">Scan app</span>, then <span class="screen">Install</span>. Don't tap "Don't install".</span></li>
+  </ol>
+  <div class="note"><strong>OWO TIK only:</strong> Play Protect is strict with video downloaders and may say <span class="screen">Harmful app blocked</span>. To install it anyway: open the <strong>Play Store</strong> → your picture → <strong>Play Protect</strong> → ⚙️ → turn off <strong>Scan apps with Play Protect</strong>, install TIK, then turn it back on.</div>
+  <div class="note"><strong>TECNO, Infinix or itel phone?</strong> In Settings, search <strong>"background power saving"</strong> and switch it off, so OWO Buzz and OWO Volt work while the screen is off.</div>
+  <div class="note"><strong>After that, nothing to do:</strong> when a new version is out, the app shows an <strong>Update available</strong> sheet. Tap <strong>Update now</strong>.</div>
+
+  <h2>Support OWO ♥</h2>
+  <section class="support">
+    <p style="margin:0;color:var(--muted)">OWO apps are free, with no ads, made by one person in Uganda. If one of them made your day easier, a small tip helps keep them coming.</p>
+    <div class="kicker" style="margin-top:18px">MTN Mobile Money</div>
+    <div class="num">0780 449828</div>
+    <button class="copy" id="copy">Copy number</button>
+  </section>
+
+  <footer>
+    Made by STAR (Primeline) · Uganda 🇺🇬<br>
+    Open source on <a href="https://github.com/StarScientist7">GitHub</a> · GPL-3.0
+  </footer>
+</div>
+<script>
+  // OWO TIK: offer the 32-bit file to 32-bit phones (Chrome tells us; everyone else gets the 64-bit one)
+  (async () => {
+    try {
+      const ua = navigator.userAgentData;
+      if (!ua || !ua.getHighEntropyValues) return;
+      const v = await ua.getHighEntropyValues(["bitness"]);
+      if (v.bitness === "32") {
+        const base = "https://github.com/StarScientist7/owo-tik/releases/latest/download/";
+        document.getElementById("tik-dl").href = base + "owo-tik-armeabi-v7a.apk";
+        document.getElementById("tik-size").textContent = "52 MB";
+        document.getElementById("tik-alt").href = base + "owo-tik-arm64-v8a.apk";
+        document.getElementById("tik-alt").textContent = "64-bit version";
+      }
+    } catch (e) {}
+  })();
+  document.getElementById("copy").addEventListener("click", async (e) => {
+    try { await navigator.clipboard.writeText("0780449828"); e.target.textContent = "Copied ✓"; }
+    catch (err) { e.target.textContent = "0780449828"; }
+  });
+</script>
+</body>
+</html>
