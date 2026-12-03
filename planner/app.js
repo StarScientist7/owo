@@ -830,7 +830,6 @@ function about() {
     h('div', { class: 'sub', style: 'margin-top:6px', text: 'Small steps, steady hands.' }),
     h('p', { style: 'font-size:14.5px;line-height:1.45;margin:16px 0 14px;color:color-mix(in srgb, var(--ink) 80%, transparent)',
       text: 'Plan short-term and long-term goals, break them into steps, keep your streaks alive, and collect keepsakes for your discipline. Your goals stay on this phone.' }),
-    row('MADE BY', 'STAR (Primeline) · Uganda 🇺🇬'),
     row('PART OF', h('a', { href: '../', text: 'The OWO apps' })),
     row('FONTS', 'Noto Serif Display & Lato (SIL Open Font Licence)'),
     row('SOURCE', h('a', { href: 'https://github.com/StarScientist7/owo-planner', target: '_blank', rel: 'noopener', text: 'github.com/StarScientist7/owo-planner' })),
@@ -866,7 +865,7 @@ function supportSheet() {
   const { box } = sheet({ center: true });
   box.append(h('div', { class: 'h1', style: 'color:var(--clay)', text: '♥' }), h('div', { class: 'h1', text: 'Support OWO' }),
     h('p', { style: 'font-size:15px;line-height:1.45;margin:10px 0 0;color:color-mix(in srgb, var(--ink) 80%, transparent)',
-      text: 'OWO apps are free, with no ads, made by one person in Uganda. If one of them made your day easier, a small tip helps keep them coming.' }),
+      text: 'OWO apps are free, with no ads, made by one person. If one of them made your day easier, a small tip helps keep them coming.' }),
     h('div', { class: 'caps', style: 'color:var(--sage);margin-top:22px', text: 'MTN MOBILE MONEY' }),
     h('div', { class: 'big', text: NUMBER }),
     pbtn('Copy number', true, () => {

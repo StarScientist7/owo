@@ -1,5 +1,5 @@
 // OWO Planner offline cache. Bump CACHE on every release so phones pick up the new files.
-const CACHE = 'owo-planner-1.0';
+const CACHE = 'owo-planner-1.0.1';
 const FILES = [
   './', 'index.html', 'style.css', 'app.js', 'manifest.webmanifest',
   'fonts/sans.ttf', 'fonts/sans-medium.ttf', 'fonts/serif.ttf', 'fonts/serif-italic.ttf',
