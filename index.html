@@ -368,6 +368,7 @@
     if (!sheet.open) sheet.showModal();
     document.body.classList.add("locked");
     if (push) history.pushState({ app: card.id }, "", "#" + card.id);
+  if (window.owoVisit) owoVisit.saw(card.id);
   }
   function closeSheet() {
     if (sheet.open) sheet.close();
@@ -399,6 +400,78 @@
     try { await navigator.clipboard.writeText("0780449828"); e.target.textContent = "Copied ✓"; }
     catch (err) { e.target.textContent = "0780449828"; }
   });
+</script>
+
+<script>
+  // Anonymous visit counts for the OWO stats dashboard (same Firebase project as the apps' love tracker).
+  // One row per browser per day: page loads, where from, device, country guess (time zone), apps opened, downloads tapped.
+  window.owoVisit = (() => {
+    const DB = "https://owo-stats-default-rtdb.europe-west1.firebasedatabase.app";
+    const KEY = "AIzaSyCLVbj9ldx5mRm_Bxtjl1fmqnthWth8ZNc";
+    const WHERE = location.hostname === "starscientist7.github.io" ? "owo" : "dev";
+    const LS = localStorage, P = "owo-visit-";
+    const ZONES = { "Africa/Kampala": "UG", "Africa/Nairobi": "KE", "Africa/Dar_es_Salaam": "TZ", "Africa/Kigali": "RW", "Africa/Juba": "SS",
+      "Africa/Kinshasa": "CD", "Africa/Lubumbashi": "CD", "Africa/Addis_Ababa": "ET", "Africa/Mogadishu": "SO", "Africa/Bujumbura": "BI",
+      "Africa/Lagos": "NG", "Africa/Accra": "GH", "Africa/Johannesburg": "ZA", "Africa/Cairo": "EG", "Africa/Lusaka": "ZM",
+      "Africa/Harare": "ZW", "Africa/Khartoum": "SD", "Europe/London": "GB", "Asia/Kolkata": "IN", "Asia/Calcutta": "IN", "Asia/Dubai": "AE" };
+    const day = new Intl.DateTimeFormat("en-CA", { timeZone: "Africa/Kampala", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
+    const tz = (Intl.DateTimeFormat().resolvedOptions().timeZone || "");
+    const country = ZONES[tz] || (tz.startsWith("America/") && /New_York|Chicago|Denver|Los_Angeles|Phoenix|Detroit/.test(tz) ? "US" : "") ||
+      ((navigator.language || "").split("-")[1] || "?").toUpperCase().slice(0, 3);
+    const ua = navigator.userAgent;
+    const device = /Android/i.test(ua) ? "android" : /iPhone|iPad|iPod/i.test(ua) ? "iphone" : "computer";
+    let from = "direct";
+    try { const h = document.referrer && new URL(document.referrer).hostname.replace(/^www\./, "");
+      if (h && h !== location.hostname) from = h.slice(0, 40); } catch (e) {}
+    if (/wa\.me|whatsapp/i.test(from) || /WhatsApp/i.test(ua)) from = "whatsapp";
+    // today's row, kept in this browser so later events add to it
+    let row = JSON.parse(LS.getItem(P + "row") || "null");
+    const firstEver = !LS.getItem(P + "seen");
+    if (!row || row.day !== day) row = { day, n: 0, r: from, o: [], k: [], f: firstEver };
+    row.n = Math.min(row.n + 1, 1000);
+    LS.setItem(P + "seen", "1");
+    const save = () => LS.setItem(P + "row", JSON.stringify(row));
+    save();
+
+    async function token() {
+      const t = JSON.parse(LS.getItem(P + "auth") || "null");
+      if (t && t.until > Date.now()) return t;
+      let r, j;
+      if (t && t.refresh) {
+        r = await fetch("https://securetoken.googleapis.com/v1/token?key=" + KEY, { method: "POST",
+          headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: "grant_type=refresh_token&refresh_token=" + encodeURIComponent(t.refresh) });
+        if (r.ok) { j = await r.json(); j = { idToken: j.id_token, localId: j.user_id, refreshToken: j.refresh_token, expiresIn: j.expires_in }; }
+      }
+      if (!j) {
+        r = await fetch("https://identitytoolkit.googleapis.com/v1/accounts:signUp?key=" + KEY, { method: "POST",
+          headers: { "Content-Type": "application/json" }, body: '{"returnSecureToken":true}' });
+        if (!r.ok) throw new Error("auth " + r.status);
+        j = await r.json();
+      }
+      const out = { id: j.idToken, uid: j.localId, refresh: j.refreshToken, until: Date.now() + (Number(j.expiresIn || 3600) - 120) * 1000 };
+      LS.setItem(P + "auth", JSON.stringify(out));
+      return out;
+    }
+    let busy = Promise.resolve();
+    function send(keepalive) {
+      busy = busy.then(async () => {
+        const t = await token();
+        const body = { n: row.n, r: row.r, d: device, c: country, o: row.o.join(",").slice(0, 80), k: row.k.join(",").slice(0, 80), f: !!row.f, t: { ".sv": "timestamp" } };
+        await fetch(`${DB}/web/${WHERE}/days/${day}/${t.uid}.json?print=silent&auth=${t.id}`, { method: "PUT", keepalive, body: JSON.stringify(body) });
+      }).catch(() => {});
+      return busy;
+    }
+    const add = (list, id) => { if (!row[list].includes(id)) { row[list].push(id); save(); send(list === "k"); } };
+    const REPOS = { "owo-planner": "planner", "owo-volt": "volt", "owo-tik": "tik", "owo-buzz": "buzz", "owo-sentinel": "sentinel", "DLS-match-centre": "match" };
+    document.addEventListener("click", e => {
+      const a = e.target.closest("a[href*='/releases/latest/download/']");
+      const m = a && a.href.match(/StarScientist7\/([^/]+)\/releases/);
+      if (m && REPOS[m[1]]) add("k", REPOS[m[1]]);
+    }, true);
+    send(false);
+    return { saw: id => add("o", id === "match-centre" ? "match" : id) };
+  })();
+  { const c = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1))); if (c && c.classList.contains("app")) owoVisit.saw(c.id); }
 </script>
 </body>
 </html>
