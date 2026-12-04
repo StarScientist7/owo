@@ -1,7 +1,7 @@
 // OWO Planner offline cache. Bump CACHE on every release so phones pick up the new files.
-const CACHE = 'owo-planner-1.0.1';
+const CACHE = 'owo-planner-1.1.0';
 const FILES = [
-  './', 'index.html', 'style.css', 'app.js', 'manifest.webmanifest',
+  './', 'index.html', 'style.css', 'app.js', 'owo.js', 'manifest.webmanifest',
   'fonts/sans.ttf', 'fonts/sans-medium.ttf', 'fonts/serif.ttf', 'fonts/serif-italic.ttf',
   'icons/apple-touch-icon.png', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable.png',
   ...['tick', 'untick', 'add', 'complete', 'daily', 'keepsake', 'delete', 'undo'].map(n => `sounds/${n}.mp3`),

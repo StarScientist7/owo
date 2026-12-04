@@ -1,7 +1,7 @@
 // OWO Planner (web / iPhone version) - port of the Android app (github.com/StarScientist7/owo-planner).
 // Everything stays on this device (localStorage). Works offline once opened (sw.js).
 'use strict';
-const VERSION = '1.0';
+const VERSION = '1.1';
 
 // ------------------------------------------------------------------ helpers
 function h(tag, props, ...kids) {
@@ -386,6 +386,7 @@ function build() {
   summary = h('div', { class: 'summary' });
   col.append(greet, summary);
   bindDate(); bindGreeting();
+  buildOwo();
   installHint();
   segPill = h('div', { class: 'pill' });
   segBtns = [0, 1, 2, 3].map(i => h('button', { onclick: () => selectTab(i) }));
@@ -395,6 +396,57 @@ function build() {
   document.getElementById('fab').onclick = newGoal;
   placePill();
 }
+
+// ------------------------------------------------------------------ OWO, the scholar (owo.js)
+let owo = null, stage = null, lastTouch = Date.now(), lastFact = Date.now();
+/** the right part of an element's last line of text, as a floor for OWO to stand on */
+function lastLine(el) {
+  const rg = document.createRange(); rg.selectNodeContents(el);
+  const rs = [...rg.getClientRects()].filter(q => q.width > 0);
+  return rs[rs.length - 1];
+}
+function buildOwo() {
+  stage = h('canvas', { class: 'owo-stage', 'aria-hidden': 'true' });
+  col.append(stage);
+  owo = Owo(stage);
+  const ibtn = col.querySelector('.ibtn');
+  const rel = q => { const b = stage.getBoundingClientRect(); return { left: q.left - b.left, right: q.right - b.left, top: q.top - b.top, bottom: q.bottom - b.top }; };
+  const fit = () => {   // the stage covers the header, plus room below for a long speech bubble (taps pass through)
+    const top = col.getBoundingClientRect().top, sb = summary.getBoundingClientRect().bottom;
+    stage.style.height = Math.ceil(sb - top + 120) + 'px';
+  };
+  owo.scene(() => {
+    fit();
+    const right = rel(summary.getBoundingClientRect()).right, fl = [];
+    const g = lastLine(greet), s = lastLine(summary), d = lastLine(dateLbl);
+    if (g) { const q = rel(g); fl.push({ left: q.right + 10, right, bottom: q.bottom - 6 }); }
+    if (s) { const q = rel(s); fl.push({ left: q.right + 10, right, bottom: q.bottom - 2 }); }
+    if (d && rel(d).top > 34) { const q = rel(d), i = rel(ibtn.getBoundingClientRect()); fl.push({ left: q.right + 10, right: i.left - 8, bottom: q.bottom }); }
+    return fl;
+  }, () => rel(ibtn.getBoundingClientRect()),
+  () => [greet, summary, dateLbl].flatMap(e => { const rg = document.createRange(); rg.selectNodeContents(e); return [...rg.getClientRects()].map(rel); }));
+  owo.hasStreak = () => goals.some(g => g.repeat > 0 && G.streakNow(g) > 0);
+  owo.talk = t => { if (t) owo.say(t); };
+  if (document.fonts) document.fonts.ready.then(() => owo.kick());
+  later(700, () => owo.enter());
+  if (LS.has('name')) later(2200, hello);
+  for (const ev of ['pointerdown', 'keydown']) document.addEventListener(ev, () => { lastTouch = Date.now(); }, true);
+  setInterval(() => {   // now and then, when you've been idle a while, a true fact
+    const now = Date.now();
+    if (document.visibilityState !== 'visible' || document.querySelector('.sheet, .reveal')) return;
+    if (now - lastTouch > 30e3 && now - lastFact > 75e3) { lastFact = now; owo.say(OwoLines.fact()); }
+  }, 5000);
+}
+/** what he says when you open Planner */
+function hello() {
+  if (!owo || document.querySelector('.sheet')) return;
+  const hr = new Date().getHours(), name = LS.get('name', '') || '';
+  if (!goals.length) owo.say(OwoLines.none());
+  else if (hr >= 22 || hr < 5) owo.say(OwoLines.late(name));
+  else if (hr < 12) owo.say(OwoLines.morning(name));
+  else if (hr >= 18) owo.say(OwoLines.evening(name));
+}
+const owoSay = (what, line) => { if (owo) { owo.react(what); owo.say(line); } };
 
 /** iPhone in Safari (not yet on the home screen): show how to install */
 function installHint() {
@@ -471,6 +523,7 @@ function newGoal() {
     const want = g.long ? 1 : 0;
     if (tab !== want) selectTab(want); else render();
     showBar(`Added “${g.title}”`);
+    owoSay('add', OwoLines.add(g.title));
   });
 }
 
@@ -544,6 +597,7 @@ function card(g) {
         saveGoals();
         dt.set(st.d, true); row.classList.toggle('done', st.d); buzz();
         rg.set(G.progress(g), true); updateCount();
+        if (st.d) owoSay('step', OwoLines.step(g.steps.filter(x => !x.d).length));
         if (!g.done && g.steps.every(x => x.d) && completeBtn) {
           completeBtn.classList.add('nudge'); later(180, () => completeBtn.classList.remove('nudge'));
         }
@@ -589,6 +643,7 @@ function card(g) {
       if (g.due >= 0) stats.inc(today() <= g.due ? 'early' : 'comeback');
     }
     saveGoals(); award(1100); buzz(20); Sound.play('complete');
+    owoSay('done', OwoLines.done(g.title, LS.get('name', '') || ''));
     rg.finish(css('gold'));
     later(650, () => leave(() => showBar(`Completed “${g.title}” — well done`, () => { g.done = false; g.doneAt = 0; saveGoals(); render(); })));
   }
@@ -597,6 +652,7 @@ function card(g) {
     if (g.scoredPeriod !== g.lastDone) { g.scoredPeriod = g.lastDone; stats.inc('done'); clockStats(); }
     bestStreak(g);
     saveGoals(); award(1100); buzz(20); Sound.play('daily');
+    owoSay('streak', OwoLines.streak(g.streak, Rec.unit[g.repeat]));
     rg.finish(css('gold'));
     later(650, () => {
       expanded = -1; render();
@@ -607,6 +663,7 @@ function card(g) {
   function del() {
     const idx = goals.indexOf(g);
     goals.splice(idx, 1); saveGoals(); buzz(); Sound.play('delete');
+    if (owo) owo.say(OwoLines.deleted());
     leave(() => showBar(`Deleted “${g.title}”`, () => { goals.splice(Math.min(idx, goals.length), 0, g); saveGoals(); render(); }));
   }
   function edit() {
@@ -648,9 +705,11 @@ function askName(first) {
   field.value = LS.get('name', '') || '';
   const done = () => {
     LS.set('name', field.value.trim()); bindGreeting(); buzz(); close();
+    if (first) later(900, () => { const n = (LS.get('name', '') || '').split(' ')[0].slice(0, 12); if (owo) owo.say(n ? `welcome, ${n}! I'm OWO ✨` : "welcome! I'm OWO ✨"); });
     greet.animate([{ opacity: 0 }, { opacity: 1 }], 500);
   };
   field.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); done(); } };
+  if (first) { const pc = h('canvas', { class: 'owo-portrait', 'aria-label': 'OWO, the scholar, waving hello' }); box.append(pc); Owo(pc, true); }
   box.append(h('div', { class: 'h1', text: first ? 'Welcome.' : 'Your name' }),
     h('div', { class: 'sub', style: 'margin-bottom:18px', text: 'What should I call you?' }), field,
     h('div', { style: 'height:10px' }), pbtn('Continue', true, done),
@@ -806,7 +865,7 @@ function showReveal(kicker, k, title, sub) {
     h('div', { class: 'h1', text: title }), h('div', { class: 'sub', text: sub }),
     pbtn('Keep it', true, () => {
       ov.classList.remove('show');
-      later(250, () => { ov.remove(); revealing = false; if (tab === 3) render(); nextReveal(); });
+      later(250, () => { ov.remove(); revealing = false; if (tab === 3) render(); nextReveal(); if (!revealing) owoSay('keep', OwoLines.keep(title)); });
     }));
   document.body.append(ov);
   requestAnimationFrame(() => ov.classList.add('show'));
