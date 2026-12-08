@@ -528,7 +528,7 @@
     tip.innerHTML = brand === "transsion" ? "<strong>Your phone tip:</strong> TECNO, Infinix and itel phones put apps to sleep. After installing, go to Settings → search <strong>\"background power saving\"</strong> and switch it off for " + both + "."
       : brand === "samsung" ? "<strong>Your phone tip:</strong> Samsung puts unused apps to sleep. After installing, go to Settings → Apps → " + one + " → Battery → <strong>Unrestricted</strong>" + also + "."
       : brand === "xiaomi" ? "<strong>Your phone tip:</strong> Xiaomi phones stop apps in the background. After installing, go to Settings → Apps → " + one + " → turn on <strong>Autostart</strong> and set Battery saver to <strong>No restrictions</strong>" + also + "."
-      : "";
+      : "<strong>Tip:</strong> if " + one + " stops working when the screen is off, your battery saver is the culprit. <a href=\"#faq\">Here's how to fix it</a>.";
   })();
 
   // Detail sheet: tap a card to open it; phone Back button or × closes it; links like #volt open it directly
