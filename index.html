@@ -137,6 +137,35 @@
     .owos::-webkit-scrollbar { display: none; }
     .owo { scroll-snap-align: start; }
   }
+  /* Will it work on your phone? (worked out in the browser, nothing sent) */
+  .checker { background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 20px; }
+  .ck-dev { font: 500 24px/1.25 var(--serif); }
+  .ck-sub { margin-top: 4px; color: var(--muted); font-size: 14px; }
+  .ck-list { list-style: none; padding: 0; margin: 14px 0 0; display: grid; gap: 8px; }
+  .ck-list li { display: flex; gap: 12px; align-items: center; padding: 10px 12px; border-radius: 14px; background: var(--bg); cursor: pointer; }
+  .ck-list img { width: 34px; height: 34px; border-radius: 9px; flex: none; }
+  .ck-list b { display: block; font: 600 15px/1.25 var(--sans); }
+  .ck-list span { display: block; font-size: 13.5px; color: var(--muted); }
+  .ck-list .v { margin-left: auto; flex: none; font: 700 13px/1 var(--sans); padding: 6px 10px; border-radius: 999px; white-space: nowrap; }
+  .ck-list .ok { background: #2E7D4F22; color: #2E7D4F; } .ck-list .no { background: #C0392B1F; color: #C0392B; } .ck-list .maybe { background: var(--line); color: var(--muted); }
+  @media (prefers-color-scheme: dark) { .ck-list .ok { color: #6FCF97; } .ck-list .no { color: #FF8A7A; } }
+  .ck-tip { margin: 14px 0 0; padding: 12px 14px; border-radius: 14px; border: 1px dashed var(--line); font-size: 14.5px; }
+  .ck-tip:empty { display: none; }
+  .ck-share { margin-top: 14px; background: none; border: 1px solid var(--line); border-radius: 999px; padding: 10px 16px;
+              font: 600 14px var(--sans); color: var(--ink); cursor: pointer; }
+  /* FAQ: plain questions that fold open */
+  .faq { display: grid; gap: 10px; }
+  .faq details { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 0 16px; }
+  .faq details[open] { border-color: var(--accent); }
+  .faq summary { list-style: none; cursor: pointer; padding: 15px 28px 15px 0; font: 600 16px/1.35 var(--sans); position: relative; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: "+"; position: absolute; right: 0; top: 12px; font: 400 24px/1 var(--sans); color: var(--muted); transition: transform .2s; }
+  .faq details[open] summary::after { transform: rotate(45deg); color: var(--accent); }
+  .faq .a { padding: 0 0 16px; font-size: 15px; color: var(--ink); }
+  .faq .a p { margin: 0 0 8px; } .faq .a ul { margin: 0 0 8px; padding-left: 20px; } .faq .a li { margin: 3px 0; }
+  .faq .a p:last-child, .faq .a ul:last-child { margin-bottom: 0; }
+  .faq table { border-collapse: collapse; font-size: 14px; margin: 4px 0 8px; }
+  .faq td { padding: 4px 14px 4px 0; border-bottom: 1px solid var(--line); }
   footer { margin-top: 40px; color: var(--muted); font-size: 14px; text-align: center; }
   footer a { color: inherit; }
 </style>
@@ -173,7 +202,7 @@
         <div class="top"><img class="icon" src="icons/planner.svg" alt=""><div><h3>OWO Planner</h3><p class="tag">Goals, steps and streaks</p></div></div>
         <ul><li>Short-term and long-term goals, broken into steps</li><li>Daily, weekly or monthly goals with 🔥 streaks</li><li>Collect 20 keepsakes for discipline</li></ul>
         <a class="dl" href="https://github.com/StarScientist7/owo-planner/releases/latest/download/owo-planner.apk">Download <small>3.4 MB</small></a><span class="more-hint">More ›</span>
-        <span class="meta">Android 10+ · <a href="https://github.com/StarScientist7/owo-planner">source</a></span>
+        <span class="meta">Android 10+ · <a href="https://github.com/StarScientist7/owo-planner">source</a> · <a href="#faq">help</a></span>
       </div>
       <img class="shot" src="shots/planner.jpg" alt="OWO Planner screen" loading="lazy">
       <div class="details">
@@ -200,7 +229,7 @@
         <div class="top"><img class="icon" src="icons/volt.svg" alt=""><div><h3>OWO Volt</h3><p class="tag">Battery and power-cut guardian</p></div></div>
         <ul><li>A voice tells you when to unplug at 100%</li><li>Times and logs every power cut</li><li>Anti-theft alarm that films whoever pulls your charger</li></ul>
         <a class="dl" href="https://github.com/StarScientist7/owo-volt/releases/latest/download/owo-volt.apk">Download <small>12 MB</small></a><span class="more-hint">More ›</span>
-        <span class="meta">Android 10+ · <a href="https://github.com/StarScientist7/owo-volt">source</a></span>
+        <span class="meta">Android 10+ · <a href="https://github.com/StarScientist7/owo-volt">source</a> · <a href="#faq">help</a></span>
       </div>
       <img class="shot" src="shots/volt.jpg" alt="OWO Volt screen" loading="lazy">
       <div class="details">
@@ -227,7 +256,7 @@
         <div class="top"><img class="icon" src="icons/tik.svg" alt=""><div><h3>OWO TIK</h3><p class="tag">Grab it, keep it</p></div></div>
         <ul><li>Save videos, songs (MP3 with cover) and pictures</li><li>Shows how much data it will use first</li><li>Can wait for free Wi-Fi</li></ul>
         <a class="dl" id="tik-dl" href="https://github.com/StarScientist7/owo-tik/releases/latest/download/owo-tik-arm64-v8a.apk">Download <small id="tik-size">58 MB</small></a><span class="more-hint">More ›</span>
-        <span class="meta">Android 10+ · <a id="tik-alt" href="https://github.com/StarScientist7/owo-tik/releases/latest/download/owo-tik-armeabi-v7a.apk">older 32-bit phone?</a> · <a href="https://github.com/StarScientist7/owo-tik">source</a></span>
+        <span class="meta">Android 10+ · <a id="tik-alt" href="https://github.com/StarScientist7/owo-tik/releases/latest/download/owo-tik-armeabi-v7a.apk">older 32-bit phone?</a> · <a href="https://github.com/StarScientist7/owo-tik">source</a> · <a href="#faq">help</a></span>
       </div>
       <img class="shot" src="shots/tik.jpg" alt="OWO TIK screen" loading="lazy">
       <div class="details">
@@ -254,7 +283,7 @@
         <div class="top"><img class="icon" src="icons/buzz.svg" alt=""><div><h3>OWO Buzz</h3><p class="tag">Silent alarms, vibration only</p></div></div>
         <ul><li>For meetings, class and church: it never rings</li><li>Quick picks: +15 min, +30 min, +1 h</li><li>A dim buzz screen that won't light up the room</li></ul>
         <a class="dl" href="https://github.com/StarScientist7/owo-buzz/releases/latest/download/owo-buzz.apk">Download <small>0.7 MB</small></a><span class="more-hint">More ›</span>
-        <span class="meta">Android 8+ · <a href="https://github.com/StarScientist7/owo-buzz">source</a></span>
+        <span class="meta">Android 8+ · <a href="https://github.com/StarScientist7/owo-buzz">source</a> · <a href="#faq">help</a></span>
       </div>
       <img class="shot" src="shots/buzz.jpg" alt="OWO Buzz screen" loading="lazy">
       <div class="details">
@@ -278,7 +307,7 @@
         <div class="top"><img class="icon" src="icons/sentinel.svg" alt=""><div><h3>OWO Sentinel</h3><p class="tag">Anti-theft for your SIM cards</p></div></div>
         <ul><li>A new SIM in your phone? It texts you where the phone is</li><li>Text <em>OWO LOCATE</em> + your PIN to find it from any phone</li><li>Keeps reporting for 24 hours</li></ul>
         <a class="dl" href="https://github.com/StarScientist7/owo-sentinel/releases/latest/download/owo-sentinel.apk">Download <small>2.4 MB</small></a><span class="more-hint">More ›</span>
-        <span class="meta">Android 11+ · <a href="https://github.com/StarScientist7/owo-sentinel">source</a></span>
+        <span class="meta">Android 11+ · <a href="https://github.com/StarScientist7/owo-sentinel">source</a> · <a href="#faq">help</a></span>
       </div>
       <img class="shot" src="shots/sentinel.jpg" alt="OWO Sentinel screen" loading="lazy">
       <div class="details">
@@ -330,6 +359,16 @@
     </article>
   </section>
 
+  <h2 id="check">Will it work on your phone?</h2>
+  <section class="checker" aria-live="polite">
+    <div class="ck-dev" id="ck-dev">Checking your phone…</div>
+    <div class="ck-sub" id="ck-sub">One second…</div>
+    <ul class="ck-list" id="ck-list"></ul>
+    <p class="ck-tip" id="ck-tip"></p>
+    <button class="ck-share" id="ck-share" hidden>Check a friend's phone too ↗</button>
+    <div class="ck-sub" style="margin-top:10px;font-size:12.5px">🔒 Checked here in your browser. Nothing about your phone is sent anywhere.</div>
+  </section>
+
   <h2>First time? What you'll see</h2>
   <p style="margin:0 4px 14px;color:var(--muted)">Every phone app from outside the Play Store shows these screens once. They're normal, and they only take a few seconds.</p>
   <ol class="steps">
@@ -341,6 +380,36 @@
   <div class="note"><strong>TECNO, Infinix or itel phone?</strong> In Settings, search <strong>"background power saving"</strong> and switch it off, so OWO Buzz and OWO Volt work while the screen is off.</div>
   <div class="note"><strong>After that, nothing to do:</strong> when a new version is out, the app shows an <strong>Update available</strong> sheet. Tap <strong>Update now</strong>.</div>
   <div class="note"><strong>OWO Match Centre</strong> runs on your computer, not your phone. Tap its card above for the install steps.</div>
+
+  <h2 id="faq">Questions people ask</h2>
+  <section class="faq">
+    <details><summary>Is it safe to install apps from outside the Play Store?</summary><div class="a">
+      <p>Yes. Every OWO phone app is open source: anyone can read every line of its code on <a href="https://github.com/StarScientist7">GitHub</a>. There are no ads and no ad trackers.</p>
+      <p>Android shows its warnings for <em>any</em> app it doesn't know yet. The warning doesn't mean something bad was found.</p></div></details>
+    <details><summary>Why aren't they on the Play Store?</summary><div class="a">
+      <p>OWO is made by one person. The Play Store costs money and makes every update wait for review, and Google doesn't allow video downloaders like OWO TIK there.</p>
+      <p>The good part: you get every update the same day it's made.</p></div></details>
+    <details><summary>What do the apps know about me?</summary><div class="a">
+      <p>Nothing that tells anyone who you are. Once a day each app sends an anonymous count so STAR can see which apps people use:</p>
+      <ul><li>the app's version, your phone model and Android version</li><li>the country of your mobile network</li><li>how many times the app was opened or saved something</li><li>where it was installed from (a browser, WhatsApp…)</li><li>whether it's open right now (for a live "people using it" count)</li></ul>
+      <p>No name, number, contacts, messages, photos or files. OWO Sentinel sends your phone's location only to you, when you ask it to find your phone.</p></div></details>
+    <details><summary>Will it eat my data?</summary><div class="a">
+      <p>The apps are small: Buzz 0.7 MB, Sentinel 2.4 MB, Planner 3.4 MB, Volt 12 MB. OWO TIK is 58 MB because it carries its own downloader.</p>
+      <ul><li>Updates download ahead of time only on free Wi-Fi. On mobile data nothing downloads until you tap <strong>Update now</strong>.</li>
+          <li>OWO TIK shows the size before every download, and can wait for free Wi-Fi to download by itself.</li></ul></div></details>
+    <details><summary>My alarm or app stops working when the screen is off</summary><div class="a">
+      <p>Your phone's battery saver is putting it to sleep. Let the app run in the background:</p>
+      <ul><li><strong>TECNO, Infinix, itel:</strong> Settings → search <strong>"background power saving"</strong> → switch it off for the app.</li>
+          <li><strong>Samsung:</strong> Settings → Apps → the app → Battery → <strong>Unrestricted</strong>.</li>
+          <li><strong>Xiaomi, Redmi, POCO:</strong> Settings → Apps → the app → turn on <strong>Autostart</strong>, and set Battery saver to <strong>No restrictions</strong>.</li>
+          <li><strong>Other phones:</strong> Settings → Apps → the app → Battery → <strong>Unrestricted</strong> or <strong>Don't optimise</strong>.</li></ul></div></details>
+    <details><summary>How do I update an app?</summary><div class="a">
+      <p>You don't need to come back here. When a new version is out, the app shows an <strong>Update available</strong> sheet. Tap <strong>Update now</strong>, then <strong>Update</strong> on Android's screen. Your settings and data stay.</p></div></details>
+    <details><summary>Is it really free?</summary><div class="a">
+      <p>Yes. No ads, no paid version, no accounts. The only price: telling one friend. (Two if you're feeling generous.) A small tip also keeps them coming, but it's never needed.</p></div></details>
+    <details><summary>How do I remove an app?</summary><div class="a">
+      <p>Press and hold its icon, then tap <strong>Uninstall</strong>. Anything you saved with OWO TIK stays in the <strong>OWO TIK</strong> folders in Movies, Music and Pictures.</p></div></details>
+  </section>
 
   <h2>Support OWO ♥</h2>
   <section class="support">
@@ -394,6 +463,72 @@
       alt.href = base + "DLS-match-centre-windows-beta.zip";
       alt.textContent = "Windows version";
     }
+  })();
+
+  // Will it work on your phone? Reads only what this browser already knows; nothing is sent.
+  (async function () {
+    const APPS = [["planner", "OWO Planner", 10], ["volt", "OWO Volt", 10], ["tik", "OWO TIK", 10], ["buzz", "OWO Buzz", 8], ["sentinel", "OWO Sentinel", 11]];
+    const ua = navigator.userAgent, d = navigator.userAgentData;
+    let os = /iPhone|iPad|iPod/.test(ua) ? "iphone" : /Android/i.test(ua) ? "android" : "computer", ver = null, model = "";
+    if (d && d.getHighEntropyValues) {
+      try {
+        const h = await d.getHighEntropyValues(["platformVersion", "model"]);
+        if (d.platform === "Android") { os = "android"; ver = parseInt(h.platformVersion) || null; model = (h.model || "").trim(); }
+      } catch (e) {}
+    }
+    // Chrome-style browsers always say "Android 10; K" in the old string, so trust it only when it isn't that
+    if (os === "android" && ver === null) { const m = ua.match(/Android (\d+)/); if (m && !/Android 10; K\)/.test(ua)) ver = +m[1]; }
+    const brand = /^(TECNO|Infinix|itel)/i.test(model) ? "transsion" : /^SM-|Galaxy/i.test(model) ? "samsung"
+      : /Redmi|POCO|^Mi |^M2\d|^2\d{5}/i.test(model) ? "xiaomi" : /Pixel/i.test(model) ? "pixel" : "";
+    const nice = model ? (/^SM-/i.test(model) ? "Samsung " + model : /^(Redmi|POCO)/i.test(model) ? "Xiaomi " + model : model) : "";
+    const g = id => document.getElementById(id), dev = g("ck-dev"), sub = g("ck-sub"), list = g("ck-list"), tip = g("ck-tip");
+    function row(id, name, good, verdict, note) {
+      const li = document.createElement("li");
+      li.innerHTML = `<img src="icons/${id}.svg" alt=""><div><b></b><span></span></div><em class="v ${good}"></em>`;
+      li.querySelector("b").textContent = name; li.querySelector("span").textContent = note; li.querySelector("em").textContent = verdict;
+      li.addEventListener("click", () => { const c = document.getElementById(id); if (c) c.click(); });
+      list.append(li);
+    }
+    if (os === "iphone") {
+      dev.textContent = "You're on an iPhone";
+      sub.textContent = "Lovely phone. Wrong team, for now.";
+      tip.textContent = "OWO phone apps are Android only for now. Every iPhone owner knows someone with Android: send them this page.";
+      g("ck-share").hidden = false; g("ck-share").onclick = () => navigator.share ? navigator.share({ title: "OWO apps", url: location.origin + location.pathname + "#check" }).catch(() => {}) : null;
+      return;
+    }
+    if (os === "computer") {
+      const win = /Windows/i.test(ua), lin = /Linux|X11|CrOS/i.test(ua) && !/Android/i.test(ua);
+      dev.textContent = "You're on a computer";
+      sub.textContent = "Open this page on your phone to check the phone apps.";
+      row("match-centre", "OWO Match Centre", win || lin ? "ok" : "no", win || lin ? "Works here" : "Not on Mac yet",
+          win ? "Windows 10 or 11" : lin ? "Linux (Ubuntu, Mint, Debian)" : "Windows or Linux only for now");
+      return;
+    }
+    const works = ver === null ? null : APPS.filter(a => ver >= a[2]).length;
+    const share = g("ck-share"); share.hidden = false;
+    share.addEventListener("click", async () => {
+      const url = location.origin + location.pathname + "#check";
+      try { if (navigator.share) await navigator.share({ title: "OWO apps", text: "Free apps, no ads. This page tells you if they work on your phone:", url });
+            else { await navigator.clipboard.writeText(url); share.textContent = "Link copied ✓"; } } catch (e) {}
+    });
+    dev.textContent = (nice ? nice + " · " : "Your phone · ") + (ver ? "Android " + ver : "Android");
+    sub.textContent = ver === null
+      ? "This browser hides the Android version. Check Settings → About phone → Android version, and compare below."
+      : works === APPS.length ? "All 5 apps work on your phone 🎉 Your phone passed. Now check your friends' phones."
+      : works === 0 ? "Your phone is a classic. Too classic for OWO apps, sorry. Know someone with a newer one?" : `${works} of ${APPS.length} apps ${works === 1 ? "works" : "work"} on your phone.`;
+    for (const [id, name, min] of APPS) {
+      if (ver === null) row(id, name, "maybe", "Android " + min + "+", "Works on Android " + min + " or newer");
+      else if (ver >= min) row(id, name, "ok", "✓ Works", id === "tik" ? "If it won't install, use its “older 32-bit phone?” link" : "Android " + min + " or newer");
+      else row(id, name, "no", "✗ Needs " + min, `Needs Android ${min} or newer; you have ${ver}`);
+    }
+    // only name the alarm/battery apps this phone can actually run
+    const bg = ["OWO Buzz", "OWO Volt"].filter(n => ver === null || ver >= APPS.find(a => a[1] === n)[2]);
+    const one = bg[0], both = bg.join(" and "), also = bg.length > 1 ? " (same for " + bg[1] + ")" : "";
+    if (!bg.length) return;
+    tip.innerHTML = brand === "transsion" ? "<strong>Your phone tip:</strong> TECNO, Infinix and itel phones put apps to sleep. After installing, go to Settings → search <strong>\"background power saving\"</strong> and switch it off for " + both + "."
+      : brand === "samsung" ? "<strong>Your phone tip:</strong> Samsung puts unused apps to sleep. After installing, go to Settings → Apps → " + one + " → Battery → <strong>Unrestricted</strong>" + also + "."
+      : brand === "xiaomi" ? "<strong>Your phone tip:</strong> Xiaomi phones stop apps in the background. After installing, go to Settings → Apps → " + one + " → turn on <strong>Autostart</strong> and set Battery saver to <strong>No restrictions</strong>" + also + "."
+      : "";
   })();
 
   // Detail sheet: tap a card to open it; phone Back button or × closes it; links like #volt open it directly
