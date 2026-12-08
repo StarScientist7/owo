@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>OWO probe</title>
+<style>body{font:16px/1.4 system-ui,sans-serif;margin:14px;background:#111;color:#eee}b{color:#ffcc4d}div{margin:0 0 10px;word-break:break-all}</style></head>
+<body><h2>OWO link probe (temporary, nothing is saved)</h2><section id="o"></section>
+<script>
+const nav = performance.getEntriesByType("navigation")[0] || {};
+const rows = {
+  "Referrer": document.referrer || "(none)",
+  "User agent": navigator.userAgent,
+  "UA brands": (navigator.userAgentData && navigator.userAgentData.brands || []).map(b => b.brand + " " + b.version).join(", ") || "(none)",
+  "History length": history.length,
+  "Navigation type": nav.type || "?",
+  "Opened by window": window.opener ? "yes" : "no",
+  "Standalone/webview hints": [/; wv\)/.test(navigator.userAgent) ? "wv" : "", /Version\/\d/.test(navigator.userAgent) ? "Version/x" : ""].filter(Boolean).join(" ") || "(none)",
+  "Visibility at load": document.visibilityState,
+  "Address": location.href
+};
+document.getElementById("o").innerHTML = Object.entries(rows).map(([k, v]) => `<div><b>${k}:</b> ${String(v).replace(/</g, "&lt;")}</div>`).join("");
+</script></body></html>
