@@ -286,7 +286,7 @@
         <h4>🪪 SIM watch</h4>
         <p>Sentinel learns your SIM cards, then checks them every time the phone restarts and about every 15 minutes, even before anyone unlocks it after a restart.</p>
         <h4>📍 Alerts to your trusted number</h4>
-        <p>If a <strong>new SIM</strong> appears (or the SIM is missing twice), it sends an SMS to a number you choose, with a Google Maps link to the phone and its battery level. Then it sends a new report <strong>every 15 minutes for 24 hours</strong>.</p>
+        <p>If a <strong>new SIM</strong> appears (or the SIM is missing twice), it sends an SMS to a number you choose, with a Google Maps link to the phone and its battery level. Then it keeps watching for <strong>24 hours</strong>: an encrypted report to your paired laptop about every 15 minutes, and a fresh SMS at most every 2 hours to save airtime.</p>
         <h4>📲 Find it from any phone</h4>
         <p>Borrow any phone and text <strong>OWO LOCATE</strong> plus your PIN to your number. Your phone replies with where it is.</p>
         <h4>💻 Laptop reports (optional)</h4>
@@ -472,10 +472,33 @@
       ((navigator.language || "").split("-")[1] || "?").toUpperCase().slice(0, 3);
     const ua = navigator.userAgent;
     const device = /Android/i.test(ua) ? "android" : /iPhone|iPad|iPod/i.test(ua) ? "iphone" : "computer";
+    // Where the visitor came from, detected automatically (one link for everyone, nothing to tag):
+    // 1) apps that open links in their own built-in browser say so in the user agent;
+    // 2) otherwise the referrer: a website, or android-app://<package> when an Android app opened the link.
     let from = "direct";
-    try { const h = document.referrer && new URL(document.referrer).hostname.replace(/^www\./, "");
-      if (h && h !== location.hostname) from = h.slice(0, 40); } catch (e) {}
-    if (/wa\.me|whatsapp/i.test(from) || /WhatsApp/i.test(ua)) from = "whatsapp";
+    const INAPP = [[/Instagram/i, "instagram"], [/FBAN|FBAV|FB_IAB|FBIOS/i, "facebook"], [/MessengerForiOS|Orca-Android|FB_IAB\/Orca/i, "messenger"],
+      [/musical_ly|BytedanceWebview|TikTok|trill_/i, "tiktok"], [/Snapchat/i, "snapchat"], [/LinkedInApp/i, "linkedin"],
+      [/Twitter|TwitterAndroid/i, "x"], [/Telegram/i, "telegram"], [/Pinterest/i, "pinterest"], [/ Line\//i, "line"],
+      [/WhatsApp/i, "whatsapp"], [/GSA\/|GoogleApp/i, "google-app"]];
+    const APPS = { "com.whatsapp": "whatsapp", "com.whatsapp.w4b": "whatsapp", "com.instagram.android": "instagram",
+      "com.facebook.katana": "facebook", "com.facebook.lite": "facebook", "com.facebook.orca": "messenger", "com.facebook.mlite": "messenger",
+      "com.zhiliaoapp.musically": "tiktok", "com.ss.android.ugc.trill": "tiktok", "com.snapchat.android": "snapchat",
+      "com.twitter.android": "x", "org.telegram.messenger": "telegram", "com.linkedin.android": "linkedin",
+      "com.google.android.gm": "gmail", "com.google.android.googlequicksearchbox": "google-app", "com.android.chrome": "chrome" };
+    const HOSTS = [[/(^|\.)wa\.me$|whatsapp/i, "whatsapp"], [/instagram\.com$/i, "instagram"], [/facebook\.com$|fb\.me$/i, "facebook"],
+      [/tiktok\.com$/i, "tiktok"], [/^t\.co$|(^|\.)x\.com$|twitter\.com$/i, "x"], [/t\.me$|telegram/i, "telegram"],
+      [/(^|\.)google\./i, "google"], [/youtube\.com$/i, "youtube"], [/github\.com$/i, "github"], [/linkedin\.com$|lnkd\.in$/i, "linkedin"]];
+    const hit = INAPP.find(([re]) => re.test(ua));
+    if (hit) from = hit[1];
+    else try {
+      const ref = document.referrer || "";
+      if (ref.startsWith("android-app://")) { const pkg = ref.slice(14).split("/")[0]; from = APPS[pkg] || ("app:" + pkg).slice(0, 40); }
+      else if (ref) { const h = new URL(ref).hostname.replace(/^www\.|^m\.|^l\.|^lm\./, "");
+        if (h && h !== location.hostname) from = ((HOSTS.find(([re]) => re.test(h)) || [])[1] || h).slice(0, 40); }
+    } catch (e) {}
+    // 3) no referrer at all: WhatsApp (and Telegram, SMS) hide themselves, but their taps open a brand-new tab
+    //    (history 1); typing or a bookmark usually starts from the browser's home page (history 2+). Tested 2026-12-08.
+    if (from === "direct") from = history.length <= 1 ? "chat-app" : "typed";
     // today's row, kept in this browser so later events add to it
     let row = JSON.parse(LS.getItem(P + "row") || "null");
     const firstEver = !LS.getItem(P + "seen");
