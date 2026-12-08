@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>OWO Sentinel · Watch</title>
+<meta name="description" content="Watch your OWO Sentinel phone from any computer: alerts, location and thief photos, decrypted in your browser.">
+<meta name="theme-color" content="#EEF0E6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0C1512" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../icons/sentinel.svg">
+<style>
+@font-face { font-family: Plex Serif; src: url(fonts/serif.ttf); }
+@font-face { font-family: Plex Serif; src: url(fonts/serif-italic.ttf); font-style: italic; }
+@font-face { font-family: Plex Serif; src: url(fonts/serif-medium.ttf); font-weight: 500 700; }
+@font-face { font-family: Plex Mono; src: url(fonts/mono.ttf); }
+@font-face { font-family: Plex Mono; src: url(fonts/mono-medium.ttf); font-weight: 500 700; }
+:root { --bg:#EEF0E6; --card:#F8F9F3; --ink:#1D2A26; --muted:#6F7A73; --line:#D6DBCC; --teal:#2E7D6F; --green:#1F7A4D; --gold:#B08D3C; --red:#C0392B; --onteal:#F8F9F3; }
+@media (prefers-color-scheme: dark) { :root { --bg:#0C1512; --card:#13201B; --ink:#E4EDE7; --muted:#7F918A; --line:#22332C; --teal:#4FB3A0; --green:#4FC28A; --gold:#D2AE5A; --red:#E5584A; --onteal:#0C1512; } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 "Plex Serif", Georgia, serif; }
+main { max-width: 760px; margin: 0 auto; padding: 28px 20px 60px; }
+.caps { font: 500 11px/1.4 "Plex Mono", monospace; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+h1 { font-weight: 500; font-size: 44px; line-height: 1.1; margin: 6px 0 2px; }
+.tag { font-style: italic; color: var(--muted); margin: 0 0 22px; }
+.page { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px; margin: 14px 0; }
+.mono { font-family: "Plex Mono", monospace; }
+.row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.grow { flex: 1; }
+button, .btn { font: 500 15px "Plex Serif", serif; border-radius: 12px; padding: 11px 16px; cursor: pointer; border: 1px solid var(--teal);
+  background: var(--teal); color: var(--onteal); text-decoration: none; display: inline-block; }
+button.ghost, .btn.ghost { background: transparent; color: var(--ink); border-color: var(--line); }
+button.red { background: transparent; color: var(--red); border-color: var(--red); }
+input { width: 100%; font: 14px "Plex Mono", monospace; padding: 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); }
+.pill { font: 500 12px "Plex Mono", monospace; padding: 4px 10px; border-radius: 99px; border: 1px solid var(--line); color: var(--muted); }
+.pill.ok { color: var(--green); border-color: var(--green); }
+.pill.bad { color: var(--red); border-color: var(--red); }
+.rep { border-left: 4px solid var(--line); }
+.rep.urgent { border-left-color: var(--red); }
+.rep h3 { margin: 2px 0 6px; font-weight: 500; font-size: 20px; }
+.rep.urgent h3 { color: var(--red); }
+.kv { display: grid; grid-template-columns: 96px 1fr; gap: 4px 10px; font-size: 14.5px; }
+.kv b { font: 500 11px/2 "Plex Mono", monospace; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+a { color: var(--teal); }
+.map { width: 100%; height: 280px; border: 0; border-radius: 10px; margin-top: 12px; }
+.photo { max-width: 100%; width: 360px; border-radius: 10px; margin-top: 12px; display: block; }
+ol.steps { padding-left: 22px; } ol.steps li { margin: 6px 0; }
+.note { font-style: italic; color: var(--muted); font-size: 14px; }
+.hidden { display: none !important; }
+.foot { text-align: center; margin-top: 30px; }
+</style>
+</head>
+<body>
+<main>
+  <div class="caps">OWO · Sentinel · Watch</div>
+  <h1>Watch your phone</h1>
+  <p class="tag">Alerts, location and thief photos from OWO Sentinel, on any computer.</p>
+
+  <!-- not paired yet -->
+  <section id="pair" class="page hidden">
+    <div class="caps">Pair this computer</div>
+    <ol class="steps">
+      <li>On your phone, open <b>OWO Sentinel</b>, then <b>Particulars → Computer</b>, and tap <b>Share the link</b>.</li>
+      <li>Send it to yourself (for example WhatsApp or email) and open the link on this computer.</li>
+      <li>Or paste the link here:</li>
+    </ol>
+    <div class="row"><input id="paste" class="grow" placeholder="https://starscientist7.github.io/owo/watch/#t=…&amp;k=…" autocomplete="off"><button id="pasteGo">Pair</button></div>
+    <p id="pasteErr" class="note hidden" style="color:var(--red)">That doesn't look like a Sentinel link. Copy the whole link from the app.</p>
+    <p class="note">The secret key stays in this browser. It's never sent to any server: the reports travel scrambled through ntfy.sh and are unscrambled right here.</p>
+  </section>
+
+  <!-- paired -->
+  <section id="watch" class="hidden">
+    <div class="page">
+      <div class="row">
+        <div class="grow"><div class="caps">Status</div><span id="conn" class="pill">Connecting…</span></div>
+        <button id="alarmBtn" class="ghost">Turn on alarm sound</button>
+        <button id="notifBtn" class="ghost">Allow pop-ups</button>
+      </div>
+      <p class="note" style="margin:12px 0 0">Keep this tab open: a SIM swap or a thief photo sounds an alarm and shows up here within seconds.</p>
+    </div>
+    <div id="latest"></div>
+    <div class="caps" style="margin-top:22px">Reports, newest first</div>
+    <div id="feed"></div>
+    <p id="empty" class="note">No reports yet. Send a test alert from the app to check it reaches this computer.</p>
+    <div class="foot"><button id="forget" class="red">Forget this phone on this computer</button></div>
+  </section>
+
+  <p class="note foot">Part of the <a href="../">OWO apps</a>. Free, no ads, no accounts.</p>
+</main>
+<script>
+"use strict";
+const NTFY = "https://ntfy.sh";
+const KIND = { sim_change: "SIM card changed", thief_photo: "Thief photo", lock: "Locked as lost", ring: "Ringing",
+  locate: "Locate reply", last_gasp: "Battery almost empty: last location", test: "Test alert", boot: "Phone restarted" };
+const URGENT = new Set(["sim_change", "thief_photo", "last_gasp"]);
+const $ = id => document.getElementById(id);
+let cfg = null, key = null, reps = [], seen = new Set(), es = null, alarmOn = false;
+
+function b64(s) { s = s.replace(/-/g, "+").replace(/_/g, "/").replace(/\s/g, ""); while (s.length % 4) s += "="; return Uint8Array.from(atob(s), c => c.charCodeAt(0)); }
+function parse(link) {
+  const h = (link.split("#")[1] || "");
+  const p = new URLSearchParams(h);
+  const t = p.get("t"), k = p.get("k");
+  if (!t || !k || !/^owo-[0-9a-f]{16,64}$/.test(t)) return null;
+  try { if (b64(k).length !== 32) return null; } catch (e) { return null; }
+  return { t, k };
+}
+function load() {
+  try { cfg = JSON.parse(localStorage.getItem("owoWatch") || "null"); reps = JSON.parse(localStorage.getItem("owoWatchReps") || "[]"); } catch (e) { cfg = null; reps = []; }
+  reps.forEach(r => seen.add(r._id));
+}
+function save() {
+  reps.sort((a, b) => b._t - a._t);
+  reps = reps.slice(0, 60);
+  for (;;) {                                         // photos are big: drop the oldest ones if the browser runs out of room
+    try { localStorage.setItem("owoWatchReps", JSON.stringify(reps)); return; }
+    catch (e) { const i = reps.map(r => !!r.jpg).lastIndexOf(true); if (i < 0) { reps.pop(); if (!reps.length) return; } else delete reps[i].jpg; }
+  }
+}
+
+async function decrypt(msg) {
+  const raw = b64(msg.slice(5));
+  const pt = await crypto.subtle.decrypt({ name: "AES-GCM", iv: raw.slice(0, 12) }, key, raw.slice(12));
+  return JSON.parse(new TextDecoder().decode(pt));
+}
+
+async function take(ev, live) {
+  if (!ev || ev.event !== "message" || seen.has(ev.id)) return;
+  seen.add(ev.id);
+  let msg = ev.message || "";
+  const att = ev.attachment || {};
+  if ((att.name || "").endsWith(".owo") && att.url) {
+    try { msg = await (await fetch(att.url)).text(); } catch (e) { return; }
+  }
+  if (!msg.startsWith("OWO1:")) return;
+  let r; try { r = await decrypt(msg); } catch (e) { return; }   // not from this phone
+  r._id = ev.id; r._t = ev.time;
+  reps.push(r); save(); render();
+  if (live) warn(r);
+}
+
+function warn(r) {
+  const k = KIND[r.type] || r.type;
+  if ("Notification" in window && Notification.permission === "granted")
+    new Notification("OWO Sentinel: " + k, { body: (r.lat != null ? "Location on the Watch page. " : "") + (r.time || ""), icon: "../icons/sentinel.svg" });
+  if (URGENT.has(r.type)) {
+    document.title = "⚠ " + k + " · OWO Sentinel";
+    if (alarmOn) { siren(); say(r.type === "sim_change" ? "Warning. Your phone's sim card was changed. Its location is on your screen."
+      : r.type === "thief_photo" ? "Warning. Someone typed a wrong code on your phone. Their photo is on your screen."
+      : "Your phone's battery is almost empty. Its last location is on your screen."); }
+  }
+}
+
+let ac = null;
+function siren() {
+  try {
+    ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+    const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime;
+    o.type = "square"; o.connect(g); g.connect(ac.destination); g.gain.value = 0.08;
+    for (let i = 0; i < 6; i++) { o.frequency.setValueAtTime(880, t + i * 0.5); o.frequency.setValueAtTime(660, t + i * 0.5 + 0.25); }
+    o.start(t); o.stop(t + 3);
+  } catch (e) {}
+}
+function say(t) { try { const u = new SpeechSynthesisUtterance(t); u.lang = "en-GB"; setTimeout(() => speechSynthesis.speak(u), 3100); } catch (e) {} }
+
+function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+function mapsUrl(r) { return "https://maps.google.com/?q=" + r.lat + "," + r.lon; }
+function card(r, big) {
+  const c = el("div", "page rep" + (URGENT.has(r.type) ? " urgent" : ""));
+  c.appendChild(el("div", "caps", r.time || new Date(r._t * 1000).toLocaleString()));
+  c.appendChild(el("h3", "", KIND[r.type] || r.type || "Report"));
+  const kv = el("div", "kv");
+  const add = (k, v) => { kv.appendChild(el("b", "", k)); const d = el("div", "mono"); if (v instanceof Node) d.appendChild(v); else d.textContent = v; kv.appendChild(d); };
+  if (r.lat != null) { const a = el("a", "", "Open in Google Maps (±" + Math.round(r.acc || 0) + " m)"); a.href = mapsUrl(r); a.target = "_blank"; a.rel = "noopener"; add("Where", a); }
+  else if (r.type !== "test") add("Where", "Unknown (location off or no fix)");
+  if (r.sims) add("SIMs", r.sims.length ? r.sims.join(", ") : "No SIM inside");
+  if (r.battery != null && r.battery !== "-" && r.battery !== -1) add("Battery", r.battery + "%");
+  if (r.reason) add("Why", r.reason);
+  c.appendChild(kv);
+  if (r.jpg) { const im = el("img", "photo"); im.src = "data:image/jpeg;base64," + r.jpg; im.alt = "Photo from the phone's front camera"; c.appendChild(im); }
+  else if (r.type === "thief_photo") c.appendChild(el("p", "note", "Photo no longer stored in this browser."));
+  if (big && r.lat != null) {
+    const d = 0.004, f = el("iframe", "map");
+    f.loading = "lazy"; f.referrerPolicy = "no-referrer"; f.title = "Map";
+    f.src = "https://www.openstreetmap.org/export/embed.html?bbox=" + (r.lon - d) + "," + (r.lat - d) + "," + (+r.lon + d) + "," + (+r.lat + d) + "&layer=mapnik&marker=" + r.lat + "," + r.lon;
+    c.appendChild(f);
+  }
+  return c;
+}
+function render() {
+  reps.sort((a, b) => b._t - a._t);
+  const latest = reps.find(r => r.lat != null);
+  const L = $("latest"); L.textContent = "";
+  if (latest) { L.appendChild(el("div", "caps", "Last known location")); L.lastChild.style.marginTop = "22px"; L.appendChild(card(latest, true)); }
+  const F = $("feed"); F.textContent = "";
+  reps.forEach(r => F.appendChild(card(r, false)));
+  $("empty").classList.toggle("hidden", reps.length > 0);
+}
+
+function status(text, cls) { const p = $("conn"); p.textContent = text; p.className = "pill " + (cls || ""); }
+
+async function start() {
+  key = await crypto.subtle.importKey("raw", b64(cfg.k), "AES-GCM", false, ["decrypt"]);
+  $("pair").classList.add("hidden"); $("watch").classList.remove("hidden");
+  render();
+  try {                                              // ntfy keeps the last 12 hours: catch up first
+    const txt = await (await fetch(NTFY + "/" + cfg.t + "/json?poll=1&since=12h")).text();
+    for (const line of txt.split("\n")) if (line.trim()) await take(JSON.parse(line), false);
+  } catch (e) {}
+  es = new EventSource(NTFY + "/" + cfg.t + "/sse?since=1m");
+  es.onopen = () => status("Connected · listening", "ok");
+  es.onerror = () => status("Offline · retrying…", "bad");
+  es.onmessage = m => { try { take(JSON.parse(m.data), true); } catch (e) {} };
+}
+
+function pairWith(p) {
+  if (cfg && cfg.t !== p.t) { reps = []; seen = new Set(); localStorage.removeItem("owoWatchReps"); }   // a different phone
+  cfg = p; localStorage.setItem("owoWatch", JSON.stringify(p));
+  history.replaceState(null, "", location.pathname);     // hide the key from the address bar
+  start();
+}
+
+$("pasteGo").onclick = () => { const p = parse($("paste").value.trim()); $("pasteErr").classList.toggle("hidden", !!p); if (p) pairWith(p); };
+$("paste").onkeydown = e => { if (e.key === "Enter") $("pasteGo").click(); };
+$("alarmBtn").onclick = () => {                         // browsers only allow sound after a click
+  alarmOn = !alarmOn; localStorage.setItem("owoWatchAlarm", alarmOn ? "1" : "");
+  $("alarmBtn").textContent = alarmOn ? "Alarm sound: on" : "Turn on alarm sound";
+  if (alarmOn) { siren(); }
+};
+$("notifBtn").onclick = async () => {
+  if (!("Notification" in window)) return;
+  const r = await Notification.requestPermission();
+  $("notifBtn").textContent = r === "granted" ? "Pop-ups: on" : "Pop-ups blocked";
+};
+$("forget").onclick = () => {
+  if (!confirm("Forget this phone on this computer? Its reports stored here are removed too. The phone keeps working.")) return;
+  localStorage.removeItem("owoWatch"); localStorage.removeItem("owoWatchReps"); location.reload();
+};
+
+load();
+const fromLink = parse(location.href);
+if (fromLink) pairWith(fromLink);
+else if (cfg) start();
+else $("pair").classList.remove("hidden");
+if ("Notification" in window && Notification.permission === "granted") $("notifBtn").textContent = "Pop-ups: on";
+</script>
+</body>
+</html>
