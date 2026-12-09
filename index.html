@@ -109,6 +109,15 @@
   .note { background: var(--card); border: 1px dashed var(--line); border-radius: 18px; padding: 16px; font-size: 15px; margin-top: 12px; }
   .note strong { color: var(--ink); }
 
+  .msg { background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 22px; display: grid; gap: 10px; }
+  .msg p { margin: 0; color: var(--muted); }
+  .msg textarea, .msg input { width: 100%; box-sizing: border-box; font: 16px/1.4 var(--sans); color: var(--ink); background: var(--bg);
+    border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; resize: vertical; }
+  .msg textarea:focus, .msg input:focus { outline: none; border-color: var(--accent); }
+  .msg button { justify-self: center; margin-top: 4px; background: var(--btn); color: var(--btn-ink); border: 0; border-radius: 999px;
+    padding: 12px 26px; font: 600 15px var(--sans); cursor: pointer; }
+  .msg button:disabled { opacity: .5; cursor: default; }
+  .msg .note { font-size: 13px; text-align: center; border: 0; padding: 0; background: none; }
   .support { background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 22px; text-align: center; }
   .support .num { font: 500 34px/1.2 var(--serif); margin: 6px 0 2px; letter-spacing: .02em; }
   .support .copy { margin-top: 12px; background: var(--btn); color: var(--btn-ink); border: 0; border-radius: 999px;
@@ -412,11 +421,20 @@
       <p>Not if you take a backup first. Tap the <strong>i</strong> in Planner, Buzz, Volt or Sentinel, then <strong>Back up</strong>. You get one small file: keep it somewhere safe (Google Drive, your laptop, a WhatsApp chat with yourself), then tap <strong>Restore from a file</strong> on the new phone. Your goals deserve better than dying with a cracked screen.</p>
       <p>OWO TIK needs no backup: your saves are normal files in the <strong>OWO TIK</strong> folders in Movies, Music and Pictures. Copy them over like any photo.</p></div></details>
     <details><summary>How do I report a bug or share an idea?</summary><div class="a">
-      <p>Tap the <strong>i</strong> in any app, then <strong>Support &amp; feedback ♥</strong>. Type it, tap <strong>Send to OWO</strong>. STAR reads every message and can reply right inside the app. Add a way to reach you only if you want to.</p>
+      <p>Use <a href="#message">Message STAR</a> below, or tap the <strong>i</strong> in any app, then <strong>Support &amp; feedback ♥</strong>. Type it, tap <strong>Send to OWO</strong>. STAR reads every message and can reply right inside the app. Add a way to reach you only if you want to.</p>
       <p>Kind words are also accepted. Highly encouraged, even.</p></div></details>
     <details><summary>How do I remove an app?</summary><div class="a">
       <p>Press and hold its icon, then tap <strong>Uninstall</strong>. Anything you saved with OWO TIK stays in the <strong>OWO TIK</strong> folders in Movies, Music and Pictures.</p></div></details>
   </section>
+
+  <h2 id="message">Message STAR</h2>
+  <form class="msg" id="msg-form">
+    <p>A bug, an idea, a link that didn't work, or just hello. No app needed. STAR reads every message.</p>
+    <textarea id="msg-text" rows="4" maxlength="1000" placeholder="Type your message…" required></textarea>
+    <input id="msg-reach" maxlength="120" placeholder="How can STAR reach you? (optional)">
+    <button id="msg-send" type="submit">Send to STAR</button>
+    <p class="note" id="msg-note">Anonymous, unless you add a way to reach you.</p>
+  </form>
 
   <h2 id="support">Support OWO ♥</h2>
   <section class="support">
@@ -686,8 +704,28 @@
       if (m && REPOS[m[1]]) add("k", REPOS[m[1]]);
     }, true);
     send(false);
-    return { saw: id => add("o", id === "match-centre" ? "match" : id) };
+    // "Message STAR": the same letterbox the apps use (one message a minute per browser; STAR's phone rings)
+    async function message(m, r) {
+      const t = await token(), at = Date.now(), now = { ".sv": "timestamp" };
+      const body = { [`feedback/${t.uid}_${at}`]: { p: "owo-web", m: m.slice(0, 1000), r: r.slice(0, 120), v: "web", c: country, d: device, t: now },
+        [`fbLast/${t.uid}`]: now, fbPing: now };
+      const res = await fetch(`${DB}/.json?print=silent&auth=${t.id}`, { method: "PATCH", body: JSON.stringify(body) });
+      if (!res.ok) throw new Error(res.status === 401 || res.status === 403 ? "wait" : "net");
+    }
+    return { saw: id => add("o", id === "match-centre" ? "match" : id), message };
   })();
+  { const f = document.getElementById("msg-form"), txt = document.getElementById("msg-text"), reach = document.getElementById("msg-reach"),
+          btn = document.getElementById("msg-send"), note = document.getElementById("msg-note");
+    f.addEventListener("submit", async e => {
+      e.preventDefault();
+      const m = txt.value.trim();
+      if (m.length < 2) { note.textContent = "Write a few words first."; txt.focus(); return; }
+      btn.disabled = true; note.textContent = "Sending…";
+      try { await owoVisit.message(m, reach.value.trim()); txt.value = ""; reach.value = ""; note.textContent = "Sent! STAR will read it ♥ (and OWO is doing a happy dance)"; }
+      catch (err) { note.textContent = err.message === "wait" ? "One message a minute, please. OWO types slowly 🐢" : "Couldn't send. Check your internet and try again."; }
+      btn.disabled = false;
+    });
+  }
   { const c = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1))); if (c && c.classList.contains("app")) owoVisit.saw(c.id); }
 </script>
 </body>
