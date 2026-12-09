@@ -79,6 +79,7 @@
   }
   @media (max-width: 420px) { .app { grid-template-columns: 1fr 84px; } .app .shot { width: 84px; } }
   .details { display: none; }
+  .howto { display: block; width: 100%; max-width: 320px; height: auto; aspect-ratio: 9 / 16; margin: 10px auto 4px; border-radius: 16px; background: #14324A; }
 
   /* Detail sheet: slides up from the bottom on phones, centred card on computers */
   :where(.sheet) { --a: #888; --a-ink: #fff; }
@@ -366,6 +367,9 @@
       <img class="shot" src="shots/drop.jpg" alt="OWO DROP screen" loading="lazy">
       <div class="details">
         <p class="intro">Your phone makes its own private Wi-Fi, and files fly straight across. No internet, no data bundle, no ads, no account.</p>
+        <h4>▶ See it in a minute</h4>
+        <video class="howto" controls playsinline preload="none" poster="videos/drop-how-to.jpg" width="720" height="1280" aria-label="How to use OWO DROP, in four steps"><source src="videos/drop-how-to.mp4" type="video/mp4"></video>
+        <p class="fine">How to use OWO DROP in 4 steps · 74 s · 2.4 MB · music, no voice</p>
         <h4>📦 Drop</h4>
         <p>Pick photos, videos, music, documents or apps and tap <strong>Drop</strong>. A QR code appears.</p>
         <ul><li><strong>Friend with OWO DROP:</strong> they tap <strong>Catch</strong> and scan. Done.</li><li><strong>iPhone, laptop or any phone without the app:</strong> scan the QR with the camera to join, then open the page it shows. Files download in the browser, one by one or all in one zip, and they can send files back from the same page.</li><li>Big files carry on where they stopped if the connection drops.</li></ul>
@@ -646,7 +650,7 @@
   });
   sheet.addEventListener("click", e => { if (e.target === sheet) $("sheet-close").click(); });   // tap outside
   sheet.addEventListener("cancel", e => { e.preventDefault(); $("sheet-close").click(); });      // Esc key
-  sheet.addEventListener("close", () => document.body.classList.remove("locked"));
+  sheet.addEventListener("close", () => { document.body.classList.remove("locked"); sheet.querySelectorAll("video").forEach(v => v.pause()); });
   addEventListener("popstate", () => {
     const card = cardFromHash();
     card ? openSheet(card, false) : closeSheet();
