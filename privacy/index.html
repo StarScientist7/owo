@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy policy · OWO apps</title>
+<meta name="description" content="What the OWO phone apps (DROP, TIK, Volt, Buzz, Planner, Sentinel) collect, why, and where it goes. Short version: anonymous counts only, no accounts, no ads.">
+<link rel="canonical" href="https://starscientist7.github.io/owo/privacy/">
+<meta name="theme-color" content="#F5F3EE" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121214" media="(prefers-color-scheme: dark)">
+<style>
+  :root {
+    --bg: #F5F3EE; --card: #FFFFFF; --ink: #1D1B19; --muted: #77726B; --line: #E5E0D8; --accent: #B8755C;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Noto Serif", serif;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #121214; --card: #1B1B1F; --ink: #EEEAE4; --muted: #9A958E; --line: #2A2A30; --accent: #DDA088; }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 var(--sans); }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 36px 20px 48px; }
+  .kicker { font: 600 12px/1 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+  .kicker a { color: inherit; }
+  h1 { font: 500 clamp(36px, 9vw, 52px)/1.05 var(--serif); margin: 10px 0 12px; }
+  h1 em { color: var(--accent); }
+  .lede { font-size: 18px; color: var(--muted); margin: 0 0 8px; }
+  h2 { font: 500 24px/1.2 var(--serif); margin: 36px 0 10px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 6px 20px; margin: 12px 0; }
+  .card h3 { font: 600 18px/1.3 var(--sans); margin: 14px 0 4px; }
+  ul { padding-left: 20px; }
+  li { margin: 4px 0; }
+  a { color: var(--accent); }
+  .muted { color: var(--muted); font-size: 14px; }
+  footer { margin-top: 40px; color: var(--muted); font-size: 14px; text-align: center; }
+  footer a { color: inherit; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="kicker"><a href="../">OWO apps</a> · Privacy</div>
+  <h1>Privacy, <em>plainly</em></h1>
+  <p class="lede">The OWO apps have no accounts, no ads and no trackers. They send a few anonymous counts so I know which apps people actually use. That's it.</p>
+  <p class="muted">Applies to OWO DROP, OWO TIK, OWO Volt, OWO Buzz, OWO Planner and OWO Sentinel for Android. Last updated 10 December 2026.</p>
+
+  <h2>What every app sends</h2>
+  <div class="card">
+    <h3>Anonymous daily counts</h3>
+    <p>On first launch each install gets a random ID from an anonymous Firebase sign-in. It is not linked to your name, phone number, email or Google account. Once a day, when you're online, the app sends:</p>
+    <ul>
+      <li>app version, Android version and phone model</li>
+      <li>country (from your network or phone settings, not GPS)</li>
+      <li>how many times you opened the app, how many things you saved, and minutes on screen</li>
+      <li>which app installed it (for example a browser, WhatsApp or a file-sharing app)</li>
+    </ul>
+    <p>This goes to a Firebase database run by Google, which only I can read. I use it to see which apps are worth improving. It is never sold or shared.</p>
+    <h3>Things you choose to send</h3>
+    <ul>
+      <li><b>Feedback:</b> your message, plus a way to reach you only if you type one in.</li>
+      <li><b>Friend codes:</b> if you enter the code of the friend who told you about an app, the two anonymous IDs are linked so they can be thanked.</li>
+    </ul>
+    <h3>Update checks</h3>
+    <p>The apps ask GitHub whether a newer version exists. GitHub sees a normal web request, like any browser visit. An update is only installed when you tap to install it.</p>
+    <h3>Accessibility service (Volt and Buzz)</h3>
+    <p>Some phones (TECNO, Infinix, itel) freeze apps while the screen is locked, which would silence alarms. They leave apps with an accessibility service alone, so Volt and Buzz include one that does nothing. It reads no screen content, no typing and nothing from other apps. Turning it on is optional.</p>
+  </div>
+
+  <h2>App by app</h2>
+  <div class="card">
+    <h3>OWO DROP</h3>
+    <p>Files go directly from phone to phone (or to a browser on the same Wi-Fi), never through a server. "Nearby devices" (location on older Android) is only for creating the local Wi-Fi connection, and the camera only scans QR codes. DROP does not read your location.</p>
+    <h3>OWO TIK</h3>
+    <p>Links you paste are fetched straight from the site they belong to, and files are saved on your phone. TIK downloads updates of its yt-dlp engine from GitHub. Your download history stays on your phone.</p>
+    <h3>OWO Volt</h3>
+    <p>Battery and power-cut logs stay on your phone. If you arm anti-theft and the charger is pulled, the front camera and microphone record a short clip that is saved on your phone only and never uploaded.</p>
+    <h3>OWO Buzz</h3>
+    <p>Alarms stay on your phone.</p>
+    <h3>OWO Planner</h3>
+    <p>Your goals, steps, streaks and name stay on your phone. Nothing you write is sent anywhere.</p>
+    <h3>OWO Sentinel</h3>
+    <p>Sentinel reads your SIM card details to notice a swap. If one happens, it sends an SMS with the phone's location and battery level, only to the trusted number you chose. It can take a photo with the camera when it detects a likely thief. It answers text commands (OWO LOCATE, RING, LOCK, FOUND and ERASE) only when they carry your PIN; ERASE wipes the phone, as you'd expect. If you pair a laptop, reports and photos are encrypted on the phone before passing through the ntfy.sh relay, which can't read them. Without a paired laptop, photos stay on the phone. Your SIM details, PIN and trusted number never leave the phone otherwise.</p>
+  </div>
+
+  <h2>Your choices</h2>
+  <div class="card">
+    <ul>
+      <li>Uninstalling an app deletes everything it kept on your phone.</li>
+      <li>To have the anonymous counts from your phone deleted, send a message from the app's feedback box or email me. Include the app name and roughly when you installed it.</li>
+      <li>The apps are fine for all ages: nobody's name, contacts, photos or messages are collected, children's included.</li>
+      <li>The source code is public on <a href="https://github.com/StarScientist7">GitHub</a>, so anyone can check all of this.</li>
+    </ul>
+  </div>
+
+  <h2>Contact</h2>
+  <p>Questions: <a href="mailto:starscientist.contact@gmail.com">starscientist.contact@gmail.com</a>. If this policy changes, the date at the top changes too.</p>
+
+  <footer>
+    Made by STAR (Primeline) · <a href="../">All OWO apps</a><br>
+    Phone apps open source on <a href="https://github.com/StarScientist7">GitHub</a> · GPL-3.0
+  </footer>
+</div>
+</body>
+</html>
