@@ -59,10 +59,12 @@
   .buzz     { --a: #7D6BEA; }
   .sentinel { --a: #2E7D6F; }
   .match    { --a: #1C7ED6; }
+  .drop     { --a: #C2410C; }
   @media (prefers-color-scheme: dark) {
     .planner { --a: #93B7A0; --a-ink: #141318; } .buzz { --a: #A99DFF; --a-ink: #0E1020; }
     .sentinel { --a: #4FB3A0; --a-ink: #0C1512; } .tik { --a: #FF5A3C; }
     .match { --a: #4DABF7; --a-ink: #0B1024; }
+    .drop { --a: #FF8A4C; --a-ink: #14324A; }
   }
   @media (max-width: 420px) { .app { grid-template-columns: 1fr 84px; } .app .shot { width: 84px; } }
   .details { display: none; }
@@ -186,7 +188,7 @@
   <header>
     <div class="kicker">OWO apps</div>
     <h1>Small apps, <em>made with care.</em></h1>
-    <p class="lede">Six free apps, each built for one job: five for your Android phone and a match centre for your computer. No ads, no accounts. Tap any app to read all about it.</p>
+    <p class="lede">Seven free apps, each built for one job: six for your Android phone and a match centre for your computer. No ads, no accounts. Tap any app to read all about it.</p>
     <ul class="pills"><li>Free</li><li>No ads</li><li>No accounts</li><li>Phone apps open source</li><li>Phone apps update themselves</li></ul>
   </header>
 
@@ -203,6 +205,8 @@
       <b>The engineer</b><small>OWO Volt</small><span>Tightens screws and catches sparks. Holds up a lantern in a power cut.</span></button>
     <button class="owo sentinel" data-app="sentinel" style="--t:#13201B"><span class="pic"><img src="mascot/sentinel.png" alt="OWO in a teal officer's cap" width="110" height="110"></span>
       <b>The officer</b><small>OWO Sentinel</small><span>Inspects SIM cards and stamps them CHECKED. Salutes when you arm it.</span></button>
+    <button class="owo drop" data-app="drop" style="--t:#14324A"><span class="pic"><img src="mascot/drop.png" alt="OWO in pilot goggles and a red scarf" width="110" height="110"></span>
+      <b>The pilot</b><small>OWO DROP</small><span>Skywrites, loops and drops crates. Flies faster the faster your files go.</span></button>
   </section>
 
   <h2>The apps</h2>
@@ -338,6 +342,33 @@
         <h4>Also</h4>
         <ul><li>Follows your phone's light or dark mode</li><li><strong>Updates itself:</strong> on free Wi-Fi the next version downloads in the background, so updating is one tap</li><li>A short tour the first time you open it, plus the odd <em>"did you know?"</em> tip</li></ul>
         <p class="fine">Only use Sentinel on your own phone: it sends the phone's location to the number you pick. TECNO, Infinix or itel: switch off <strong>Background power saving</strong>.</p>
+      </div>
+    </article>
+
+    <article class="app drop" id="drop" tabindex="0" role="button" aria-label="OWO DROP: more details">
+      <div>
+        <div class="top"><img class="icon" src="icons/drop.svg" alt=""><div><h3>OWO DROP</h3><p class="tag">Send files offline, full speed</p></div></div>
+        <ul><li>Phone to phone, iPhone or laptop with no data</li><li>The other side doesn't even need the app</li><li>Party Drop: everyone's pictures in one album</li></ul>
+        <a class="dl" href="https://github.com/StarScientist7/owo-drop/releases/latest/download/owo-drop.apk">Download <small>3.0 MB</small></a><span class="more-hint">More ›</span>
+        <span class="meta">Android 10+ · <a href="https://github.com/StarScientist7/owo-drop">source</a> · <a href="#faq">help</a></span>
+      </div>
+      <img class="shot" src="shots/drop.jpg" alt="OWO DROP screen" loading="lazy">
+      <div class="details">
+        <p class="intro">Your phone makes its own private Wi-Fi, and files fly straight across. No internet, no data bundle, no ads, no account.</p>
+        <h4>📦 Drop</h4>
+        <p>Pick photos, videos, music, documents or apps and tap <strong>Drop</strong>. A QR code appears.</p>
+        <ul><li><strong>Friend with OWO DROP:</strong> they tap <strong>Catch</strong> and scan. Done.</li><li><strong>iPhone, laptop or any phone without the app:</strong> scan the QR with the camera to join, then open the page it shows. Files download in the browser, one by one or all in one zip, and they can send files back from the same page.</li><li>Big files carry on where they stopped if the connection drops.</li></ul>
+        <h4>🎉 Party Drop</h4>
+        <p>At a party, wedding or trip, everyone throws their pictures into <strong>one shared album</strong>, at full quality and with no internet. Guests use the app or just a browser, watch the pictures land and tap <strong>Get all</strong> to take the whole album home.</p>
+        <h4>⚡ Fast</h4>
+        <p>On phones with 5 GHz Wi-Fi, a 500 MB video crossed to a laptop in about 25 seconds. Your phone stays on its normal Wi-Fi while it drops.</p>
+        <h4>✈️ Send the app itself</h4>
+        <p>Friend doesn't have it? Android visitors to the sharing page get a <strong>Get app</strong> button that downloads OWO DROP straight from your phone, with no internet.</p>
+        <h4>🛩 OWO, the pilot</h4>
+        <p>A little pilot in goggles and a red scarf flies the sky on the home screen. He skywrites, loops, drops crates on the Drop card, refuels on the Catch card and naps on a cloud at night. He flies faster the faster your files move. Tap him for a loop, or grab him and fly him yourself.</p>
+        <h4>Also</h4>
+        <ul><li>Follows your phone's light or dark mode: a sunset sky by day, stars and town lights by night</li><li>Widgets: <strong>Catch</strong> in one tap, and how much data OWO DROP has saved you</li><li><strong>Updates itself:</strong> on free Wi-Fi the next version downloads in the background, so updating is one tap</li><li>A short tour the first time you open it</li></ul>
+        <p class="fine">Allow <strong>Nearby devices</strong> (Location on Android 10 to 12: Android needs it to make Wi-Fi networks; OWO DROP never reads where you are) and the camera for QR codes. Files never pass through the internet or any server.</p>
       </div>
     </article>
 
@@ -494,7 +525,7 @@
 
   // Will it work on your phone? Reads only what this browser already knows; nothing is sent.
   (async function () {
-    const APPS = [["planner", "OWO Planner", 10], ["volt", "OWO Volt", 10], ["tik", "OWO TIK", 10], ["buzz", "OWO Buzz", 8], ["sentinel", "OWO Sentinel", 11]];
+    const APPS = [["planner", "OWO Planner", 10], ["volt", "OWO Volt", 10], ["tik", "OWO TIK", 10], ["buzz", "OWO Buzz", 8], ["sentinel", "OWO Sentinel", 11], ["drop", "OWO DROP", 10]];
     const ua = navigator.userAgent, d = navigator.userAgentData;
     let os = /iPhone|iPad|iPod/.test(ua) ? "iphone" : /Android/i.test(ua) ? "android" : "computer", ver = null, model = "";
     if (d && d.getHighEntropyValues) {
@@ -541,7 +572,7 @@
     dev.textContent = (nice ? nice + " · " : "Your phone · ") + (ver ? "Android " + ver : "Android");
     sub.textContent = ver === null
       ? "This browser hides the Android version. Check Settings → About phone → Android version, and compare below."
-      : works === APPS.length ? "All 5 apps work on your phone 🎉 Your phone passed. Now check your friends' phones."
+      : works === APPS.length ? `All ${APPS.length} apps work on your phone 🎉 Your phone passed. Now check your friends' phones.`
       : works === 0 ? "Your phone is a classic. Too classic for OWO apps, sorry. Know someone with a newer one?" : `${works} of ${APPS.length} apps ${works === 1 ? "works" : "work"} on your phone.`;
     for (const [id, name, min] of APPS) {
       if (ver === null) row(id, name, "maybe", "Android " + min + "+", "Works on Android " + min + " or newer");
@@ -699,7 +730,7 @@
       return busy;
     }
     const add = (list, id) => { if (!row[list].includes(id)) { row[list].push(id); save(); send(list === "k"); } };
-    const REPOS = { "owo-planner": "planner", "owo-volt": "volt", "owo-tik": "tik", "owo-buzz": "buzz", "owo-sentinel": "sentinel", "DLS-match-centre": "match" };
+    const REPOS = { "owo-planner": "planner", "owo-volt": "volt", "owo-tik": "tik", "owo-buzz": "buzz", "owo-sentinel": "sentinel", "owo-drop": "drop", "DLS-match-centre": "match" };
     document.addEventListener("click", e => {
       const a = e.target.closest("a[href*='/releases/latest/download/']");
       const m = a && a.href.match(/StarScientist7\/([^/]+)\/releases/);
