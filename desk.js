@@ -57,7 +57,7 @@
   const hero = $(".home header");
   if (hero && !$(".flyer", hero) && window.WebGLRenderingContext) {
     const f = document.createElement("div"); f.className = "flyer"; f.setAttribute("aria-hidden", "true"); hero.prepend(f);
-    const go = () => import(new URL("pilot3d.js?v=1", BASE).href).then(m => m.start(f)).catch(() => f.remove());
+    const go = () => import(new URL("pilot3d.js?v=2", BASE).href).then(m => m.start(f)).catch(() => f.remove());
     const later = () => ("requestIdleCallback" in window ? requestIdleCallback(go, { timeout: 2000 }) : setTimeout(go, 400));
     document.readyState === "complete" ? later() : addEventListener("load", later, { once: true });
   }

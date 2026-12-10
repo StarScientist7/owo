@@ -76,8 +76,11 @@ html, body { overflow-x: clip; }                   /* nothing (blobs, OWO leavin
 .home header::after { width: 240px; height: 180px; left: 30%; top: 110px; background: radial-gradient(#7D6BEA, transparent 70%); animation: drift 20s ease-in-out infinite alternate-reverse; }
 @keyframes drift { to { transform: translate(-40px, 30px) scale(1.15); } }
 .flyer { position: absolute; inset: 0; z-index: 0; pointer-events: none; }   /* pilot3d.js widens it to the whole window */
-.flyer.front { z-index: 2; }                  /* he comes in front of the words when he flies close */
-.home header > :not(.flyer) { position: relative; z-index: 1; }   /* OWO flies behind the words */
+.flyer.front { z-index: 2; }
+.pilot-btn { position: absolute; left: 8px; top: 8px; z-index: 3; padding: 8px 14px; border-radius: 999px; border: 0; background: var(--ink); color: var(--bg);
+             font: 600 13px/1 var(--sans); clip-path: inset(50%); opacity: 0; pointer-events: none; }   /* only shows for keyboard users */
+.pilot-btn:focus-visible { clip-path: none; opacity: 1; pointer-events: auto; outline: 3px solid var(--accent); outline-offset: 2px; }                  /* he comes in front of the words when he flies close */
+.home header > :not(.flyer):not(.pilot-btn) { position: relative; z-index: 1; }   /* OWO flies behind the words */
 .flyer canvas { display: block; width: 100%; height: 100%; }
 .open-pg { display: inline-flex; align-items: center; gap: 6px; margin: 10px 0 0; padding: 11px 15px; border-radius: 999px; font: 650 14.5px/1 var(--sans);
            color: var(--a); border: 1.5px solid color-mix(in srgb, var(--a) 55%, transparent); text-decoration: none; transition: background .15s, gap .15s; }

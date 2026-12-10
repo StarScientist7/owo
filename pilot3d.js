@@ -136,7 +136,7 @@ export function start(host, opt = {}) {
   // ---- the canvas covers the whole width of the window (so he can leave and come back) and the height of the headline.
   // It is exactly as wide as the window, never wider, so the page never gets a sideways scroll.
   const hero = host.parentElement, SPAN = 7.6, ZAMP = 5, tanH = Math.tan(FOV * Math.PI / 360);
-  let W = 1, H = 1, upp = 1, s = 1, box = { x0: -1, x1: 1, y: 1 }, exitX = 10;
+  let W = 1, H = 1, upp = 1, s = 1, box = { x0: -1, x1: 1, y: 1 }, exitX = 10, bannerV = 1, placeCloud = () => {};
   const fit = () => {
     const hr = hero.getBoundingClientRect(), vw = document.documentElement.clientWidth;
     host.style.left = -hr.left + "px"; host.style.width = vw + "px";
@@ -145,9 +145,12 @@ export function start(host, opt = {}) {
     upp = 2 * D * tanH / H;
     s = (opt.span || (hr.width >= 700 ? 130 : 84)) * upp / SPAN;
     const near = D / (D - ZAMP), pad = 4.2 * s, toX = px => (px - W / 2) * upp;
-    box = { x0: toX(hr.left) / near + pad, x1: toX(hr.right) / near - pad, y: Math.max(0.1, D * tanH / near - pad) };
+    const side = document.querySelector(".side"), sr = side && getComputedStyle(side).display !== "none" ? side.getBoundingClientRect() : null;
+    const right = sr ? sr.left - 12 : W;                     // he never hides behind the side panel
+    box = { x0: toX(0) / near + pad, x1: toX(right) / near - pad, y: Math.max(0.1, D * tanH / near - pad) };
     if (box.x1 < box.x0) box.x0 = box.x1 = (box.x0 + box.x1) / 2;
-    exitX = W / 2 * upp + SPAN * s * 1.2;
+    exitX = W / 2 * upp + SPAN * s * 1.2; bannerV = Math.max(70, W / 16) * upp;   // banner passes: 70-90 px a second
+    placeCloud();
     craft.scale.setScalar(s);
   };
   fit(); new ResizeObserver(fit).observe(hero); addEventListener("resize", fit);
@@ -163,15 +166,27 @@ export function start(host, opt = {}) {
   let pi = 0, puffT = 0;
   const puff = at => { const m = puffs[pi++ % puffs.length]; m.position.copy(at); m.userData.life = 1; m.visible = true; m.scale.setScalar(0.35 * s); };
 
+  // ---- his cloud: tap or click OWO and he lands on it for a rest (everything stops); tap again and he takes off
+  const cloud = new THREE.Group(), cloudM = mat(0xffffff, { roughness: 0.95, transparent: true, opacity: 0 });
+  for (const [x, y, r] of [[0, 0, 1.6], [1.6, -0.2, 1.2], [-1.6, -0.25, 1.15], [0.8, 0.7, 1.1], [-0.7, 0.6, 1.0], [2.7, -0.45, 0.8], [-2.6, -0.45, 0.75]]) {
+    const m = new THREE.Mesh(new THREE.SphereGeometry(r, 18, 14), cloudM); m.position.set(x, y, 0); m.scale.z = 0.7; cloud.add(m); }
+  cloud.visible = false; scene.add(cloud);
+  placeCloud = () => {                                     // top right, in the clear strip: wheels just above the "OWO APPS" line
+    const ppu = s / upp, px = Math.max(bandPx() - 6 - 1.5 * ppu, 2.3 * ppu + 2);
+    cloud.scale.setScalar(s * 0.7); cloud.position.set(box.x1 - SPAN * s * 0.4, (H / 2 - px) * upp * (D + 3) / D - (1.6 * 0.7 + 1.45) * s, -3); };
+  placeCloud();
+  const seatPos = () => cloud.position.clone().add(new V3(0, (1.6 * 0.7 + 1.45) * s, 0));
+  let cloudFade = 0, asleep = false;
+
   // ---- flight state
   const P = new V3((box.x0 + box.x1) / 2, 0, 0), dir = new V3(1, 0, 0), wp = new V3();
-  const base = () => SPAN * s * 1.7;                       // ~1.7 wingspans a second, then varied
-  let speed = base(), tSpeed = speed, speedT = 0, roll = 0, extraRoll = 0, mode = "cruise", modeT = 0, nextTrick = rnd(4, 7), lastTrick = "";
+  const base = () => SPAN * s * 1.25;                      // DROP's pace: about 1.25 wingspans a second
+  let speed = base(), tSpeed = speed, speedT = 0, roll = 0, extraRoll = 0, mode = "cruise", modeT = 0, nextTrick = rnd(6, 9), lastTrick = "", tricks = 0;
   let oi = 0, loop = null, rollT = -1, exitSide = 1, awayFor = 0, then = null, banner = null, parcels = [], prevYaw = 0, front = false, headTurn = 0, wpT = 0;
   const pickWp = () => {
     for (let k = 0; k < 6; k++) {
       wp.set(rnd(box.x0, box.x1), rnd(-0.8, 0.8) * box.y, rnd(-0.9, 0.9) * ZAMP);
-      if (wp.distanceTo(P) > Math.max(SPAN * s * 2.5, (box.x1 - box.x0) * 0.3)) break;
+      if (wp.distanceTo(P) > Math.max(SPAN * s * 3, (box.x1 - box.x0) * 0.4)) break;   // far apart: long, lazy arcs
     }
     wpT = 0;
   };
@@ -184,6 +199,8 @@ export function start(host, opt = {}) {
     if (ang > 3.0) { dir.applyAxisAngle(new V3(0, 1, 0), maxA); return; }   // straight behind: swing round
     dir.lerp(want, Math.min(1, maxA / ang)).normalize();
   };
+  // wide turns: never tighter than ~1.8 wingspans, a bit tighter only if the headline is short
+  const turnRate = () => speed / clamp(0.22 * Math.min(box.x1 - box.x0, 2 * box.y), SPAN * s * 0.9, SPAN * s * 1.8);   // radius fits the screen
   const orient = (f, up) => {                                // +Z along f, +Y towards up
     const z = f.clone().normalize(), x = up.clone().cross(z).normalize(), y = z.clone().cross(x);
     craft.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(x, y, z));
@@ -192,20 +209,27 @@ export function start(host, opt = {}) {
   // ---- tricks
   const startExit = after => { mode = "exit"; modeT = 0; exitSide = P.x > (box.x0 + box.x1) / 2 ? 1 : -1; then = after; };
   const trick = () => {
-    const pool = ["loop", "loop", "roll", "roll", "drop", "drop", "banner", "banner", "banner", "away"].filter(t => t !== lastTrick);
-    let t = opt.order ? opt.order[oi++ % opt.order.length] : pool[Math.floor(Math.random() * pool.length)];   // opt.order: test-only
+    const pool = ["loop", "loop", "roll", "roll", "drop", "drop", "away"].filter(t => t !== lastTrick);
+    tricks++;
+    let t = tricks % 3 === 2 ? "banner" : null;
+    t = opt.order ? opt.order[oi++ % opt.order.length] : t || pool[Math.floor(Math.random() * pool.length)];   // opt.order: test-only
     if (t === "loop") {
-      const h = new V3(dir.x, 0, dir.z).normalize(), r = Math.min(box.y * 0.62, (box.y - P.y) / 2);
-      if (r < box.y * 0.3 || Math.abs(P.z) > ZAMP * 0.8) t = "roll";
-      else { loop = { p0: P.clone(), h, r, th: 0, dur: clamp(2 * Math.PI * r / Math.max(speed, base()), 1.8, 3.2) }; mode = "loop"; modeT = 0; }
+      const h = new V3(dir.x, 0, dir.z).normalize(), r = Math.min(box.y * 0.85, (box.y - P.y) / 2);
+      if (r < box.y * 0.45 || Math.abs(P.z) > ZAMP * 0.8) t = "roll";
+      else { loop = { p0: P.clone(), h, r, th: 0, dur: clamp(2 * Math.PI * r / base(), 2.8, 4.4) }; mode = "loop"; modeT = 0; }
     }
     if (t === "roll") rollT = 0;
     if (t === "drop") { const pc = buildParcel(s); pc.position.copy(P).add(new V3(0, -1.2 * s, 0)); pc.userData.v = dir.clone().multiplyScalar(speed * 0.5);
                         pc.userData.t = 0; pc.userData.chute.scale.setScalar(0.05); scene.add(pc); parcels.push(pc); }
     if (t === "banner") startExit("banner");
     if (t === "away") startExit("enter");
-    lastTrick = t; nextTrick = rnd(5, 10);
+    lastTrick = t; nextTrick = rnd(12, 20);
   };
+  // banner lane: the empty band between the top of the headline area and the small "OWO APPS" line
+  function bandPx() { const h1 = hero.querySelector("p, h1"); return h1 ? h1.getBoundingClientRect().top - hero.getBoundingClientRect().top : H * 0.2; }
+  function laneY() {                                          // plane centre: halfway down the band, but never clipped at the top
+    const ppu = s / upp, px = Math.max(bandPx() * 0.5, 2.4 * ppu + 2);
+    return (H / 2 - px) * upp * (D - 1.5) / D; }
   const enterFrom = side => {                                // come back in from the left (side -1) or right (+1)
     P.set(side * exitX, rnd(-0.6, 0.6) * box.y, 0); dir.set(-side, 0, 0); craft.visible = true;
   };
@@ -214,38 +238,54 @@ export function start(host, opt = {}) {
   const up = new V3(0, 1, 0);
   const animate = (t, dt) => {
     modeT += dt; speedT -= dt;
-    if (speedT <= 0) { tSpeed = base() * rnd(0.55, 1.9); speedT = rnd(2, 5); }      // variable speed: cruise, then dash
-    speed += (tSpeed - speed) * Math.min(1, dt * 0.9);
+    if (speedT <= 0) { tSpeed = base() * rnd(0.8, 1.3); speedT = rnd(3, 6); }       // variable speed, within a gentle range
+    const acc = base() * 0.3 * dt;                            // speed changes gradually (Reynolds' "max force")
+    if (mode !== "rest") speed += clamp(tSpeed - speed, -acc, acc);
     let f = dir, planeUp = up, bank = 0;
 
     if (mode === "cruise") {
-      wpT += dt; if (P.distanceTo(wp) < SPAN * s * 1.5 || wpT > 7) pickWp();
-      steer(wp, dt, Math.max(1.5, speed / (0.3 * box.y)));
+      wpT += dt; if (P.distanceTo(wp) < SPAN * s * 2 || wpT > 12) pickWp();
+      // containment (Reynolds): if he'd leave the box soon, head back towards the middle, turning a little harder
+      const ahead = P.clone().addScaledVector(dir, SPAN * s * 1.5);
+      if (ahead.x < box.x0 || ahead.x > box.x1 || Math.abs(ahead.y) > box.y || Math.abs(ahead.z) > ZAMP) {
+        steer(new V3((box.x0 + box.x1) / 2, 0, 0), dt, turnRate() * 1.8); wpT = 99;
+      } else steer(wp, dt, turnRate());
       P.addScaledVector(dir, speed * dt);
+      if (Math.abs(P.x) > exitX) { mode = "away"; modeT = 0; awayFor = rnd(0.6, 1.4); craft.visible = false; exitSide = Math.sign(P.x); then = "enter"; }   // safety net
       if ((nextTrick -= dt) <= 0) trick();
     } else if (mode === "loop") {
-      const L = loop; L.th = Math.min(2 * Math.PI, L.th + dt * 2 * Math.PI / L.dur); const th = L.th;
+      const L = loop;                                         // like a real plane: slower over the top of the loop
+      L.th = Math.min(2 * Math.PI, L.th + dt * 2 * Math.PI / L.dur * (1.25 - 0.5 * Math.sin(L.th / 2) ** 2)); const th = L.th;
       P.copy(L.p0).addScaledVector(L.h, L.r * Math.sin(th)).addScaledVector(up, L.r * (1 - Math.cos(th)));
       f = L.h.clone().multiplyScalar(Math.cos(th)).addScaledVector(up, Math.sin(th));
       planeUp = up.clone().multiplyScalar(Math.cos(th)).addScaledVector(L.h, -Math.sin(th));
       if ((puffT -= dt) <= 0) { puff(P.clone().addScaledVector(f, -3.4 * s)); puffT = 0.06; }
       if (th >= 2 * Math.PI) { dir.copy(L.h); mode = "cruise"; pickWp(); }
+    } else if (mode === "toCloud") {                          // fly to the cloud, slow down, settle on it
+      const seat = seatPos(), d = P.distanceTo(seat);
+      if (d > SPAN * s * 1.6) { steer(seat, dt, turnRate() * 2); speed = clamp(speed, base() * 0.7, base()); P.addScaledVector(dir, speed * dt); }
+      else { const k = Math.min(1, dt * 2.2); P.lerp(seat, k); dir.lerp(new V3(-1, 0, 0.15).normalize(), k).normalize(); speed *= 1 - k;
+             if (d < 0.08 * s) { P.copy(seat); mode = "rest"; modeT = 0; } }
+    } else if (mode === "rest") {
+      P.copy(seatPos()); dir.set(-1, 0, 0.15).normalize(); speed = 0;
+      if (modeT > 0.8) asleep = true;                          // fully still: the drawing loop stops
     } else if (mode === "exit") {                            // head off the nearest side, staying level
-      steer(new V3(exitSide * exitX * 1.5, P.y, 0), dt, 2.2);
+      steer(new V3(exitSide * exitX * 1.5, P.y, 0), dt, turnRate() * 1.3);
       P.z += (0 - P.z) * Math.min(1, dt * 0.8);
-      P.addScaledVector(dir, Math.max(speed, base() * 1.4) * dt);
+      P.addScaledVector(dir, speed * dt);
       if (Math.abs(P.x) > exitX) { mode = "away"; modeT = 0; awayFor = rnd(0.8, 2.2); craft.visible = false; }
     } else if (mode === "away") {
       if (modeT > awayFor) {
         const side = -exitSide;                              // back from the other side
         enterFrom(side);
         if (then === "banner") {
-          P.y = rnd(-0.55, 0.55) * box.y; P.z = Math.random() < 0.5 ? -2.5 : 2.5;
-          banner = buildBanner(facts[fi++ % facts.length], s); scene.add(banner); mode = "banner"; modeT = 0;
+          P.z = 1.5; P.y = laneY();                            // the clear strip above the headline, in front: nothing covers the words
+          banner = buildBanner(facts[fi++ % facts.length], s * Math.max(1, 26 / (1.7 * s / upp)));   // cloth at least 26 px tall on screen
+          scene.add(banner); mode = "banner"; modeT = 0;
         } else { mode = "cruise"; pickWp(); wp.x = side * -0.2 * (box.x1 - box.x0) + (box.x0 + box.x1) / 2; }
       }
     } else if (mode === "banner") {                          // a slow, level pass right across, then away again
-      P.addScaledVector(dir, base() * 0.95 * dt); P.y += Math.sin(t * 1.3) * 0.004 * box.y;
+      P.addScaledVector(dir, bannerV * dt); P.y += Math.sin(t * 0.9) * 0.002 * box.y;
       const { cloth, rope, base: bb, bw } = banner.userData, pos = cloth.geometry.attributes.position;
       const back = -Math.sign(dir.x) || 1, ropeL = 3.4 + 2.2;      // back = +1: the banner trails on the right
       for (let i = 0; i < pos.count; i++) { const x = bb[i * 3], k = back > 0 ? (x + bw) / bw : -x / bw; pos.array[i * 3 + 2] = Math.sin(t * 6 + x * 0.9) * 0.28 * k; pos.array[i * 3 + 1] = bb[i * 3 + 1] + Math.sin(t * 4 + x * 0.6) * 0.08 * k; }
@@ -253,19 +293,19 @@ export function start(host, opt = {}) {
       banner.position.set(P.x + back * ropeL * s, P.y - 0.2 * s, P.z);    // always facing you, so the words read left to right
       cloth.position.x = back > 0 ? bw : 0;
       rope.position.set(-back * 1.1, 0.1, 0); rope.rotation.z = Math.PI / 2; rope.scale.y = 2.2;
-      if (Math.abs(P.x) > exitX + banner.userData.bw * s) {
+      if (Math.abs(P.x) > exitX + banner.userData.bw * banner.scale.x) {
         scene.remove(banner); banner.userData.tex.dispose(); banner = null;
         exitSide = Math.sign(P.x); mode = "away"; modeT = 0; awayFor = rnd(0.6, 1.8); craft.visible = false; then = "enter";
       }
     }
 
     // keep him inside the headline (top and bottom), and inside the depth range
-    P.y = clamp(P.y, -box.y * 1.08, box.y * 1.08); P.z = clamp(P.z, -ZAMP, ZAMP);
+    if (mode !== "toCloud" && mode !== "rest") P.y = clamp(P.y, -box.y * 1.08, mode === "banner" ? H / 2 * upp - 2.3 * s : box.y * 1.08);   // the cloud seat is placed inside the screen already   // banners may use the strip up top P.z = clamp(P.z, -ZAMP, ZAMP);
     craft.position.copy(P); craft.position.y += Math.sin(t * 2.1) * 0.12 * s;
 
     // bank into turns (from how fast the heading swings), plus the barrel roll
     const yaw = Math.atan2(dir.x, dir.z); let dy = yaw - prevYaw; dy = Math.atan2(Math.sin(dy), Math.cos(dy)); prevYaw = yaw;
-    if (mode === "cruise" || mode === "exit") bank = clamp(-dy / Math.max(dt, 1e-3) * 0.9, -0.9, 0.9);
+    if (mode === "cruise" || mode === "exit" || mode === "toCloud") bank = clamp(-dy / Math.max(dt, 1e-3) * 0.9, -0.9, 0.9);
     roll += (bank - roll) * Math.min(1, dt * 3);
     if (rollT >= 0) {
       rollT += dt / 1.3; const e = rollT < 1 ? rollT * rollT * (3 - 2 * rollT) : 1; extraRoll = e * Math.PI * 2;
@@ -280,7 +320,9 @@ export function start(host, opt = {}) {
     if (wantFront !== front) { front = wantFront; host.classList.toggle("front", front); }
 
     // propeller, scarf, blink, a glance at you during banner passes
-    prop.rotation.z += dt * (20 + speed / (s || 1) * 2.5);
+    prop.rotation.z += dt * (speed > 0.05 * base() ? 20 + speed / (s || 1) * 2.5 : 0); blur.visible = speed > 0.3 * base();
+    cloudFade = clamp(cloudFade + dt * (mode === "toCloud" || mode === "rest" ? 1.2 : -0.8), 0, 1);
+    cloudM.opacity = cloudFade; cloud.visible = cloudFade > 0;
     for (let i = 0; i < scPos.count; i++) {
       const z = scBase[i * 3 + 2], k = -z / 1.9;
       scPos.array[i * 3 + 1] = scBase[i * 3 + 1] + Math.sin(t * 11 + z * 2.4) * 0.22 * k;
@@ -288,7 +330,7 @@ export function start(host, opt = {}) {
     }
     scPos.needsUpdate = true;
     const blink = (t % 4.3) < 0.12 ? 0.12 : 1; eyes.forEach(e => e.scale.y = blink);
-    const wantHead = mode === "banner" ? -Math.sign(dir.x) * 1.1 : 0;
+    const wantHead = mode === "banner" || mode === "toCloud" || mode === "rest" ? -Math.sign(dir.x) * 1.1 : 0;   // looks at you
     headTurn += (wantHead - headTurn) * Math.min(1, dt * 3); owo.rotation.y = headTurn;
 
     // parcels float down under their parachutes, then fade
@@ -315,10 +357,45 @@ export function start(host, opt = {}) {
 
   let on = false, running = false, last = 0, t = 0;
   const loopFrame = () => {
-    if (!on) { running = false; return; }
+    if (!on || asleep) { running = false; return; }
     const now = performance.now(), dt = Math.min(0.05, (now - last) / 1000); last = now; t += dt;
     animate(t, dt); renderer.render(scene, cam); requestAnimationFrame(loopFrame);
   };
   new IntersectionObserver(es => { on = es[0].isIntersecting;               // pauses when scrolled away
-    if (on && !running) { running = true; last = performance.now(); requestAnimationFrame(loopFrame); } }).observe(hero);
+    if (on && !running && !asleep) { running = true; last = performance.now(); requestAnimationFrame(loopFrame); } }).observe(hero);
+  const wake = () => { asleep = false; if (on && !running) { running = true; last = performance.now(); requestAnimationFrame(loopFrame); } };
+
+  // ---- tap / click OWO (or the hidden keyboard button) to give him a rest; the choice is remembered
+  const KEY = "owo-pilot-rest", btn = document.createElement("button");
+  btn.type = "button"; btn.className = "pilot-btn"; hero.append(btn);
+  const label = () => { btn.textContent = mode === "rest" || mode === "toCloud" ? "Let OWO fly again" : "Pause OWO's flight"; };
+  const toggle = () => {
+    if (mode === "rest" || mode === "toCloud") {
+      mode = "cruise"; modeT = 0; speed = base() * 0.4; tSpeed = base(); pickWp(); nextTrick = rnd(8, 12);
+      try { localStorage.removeItem(KEY); } catch (e) {}
+    } else {
+      if (banner) { scene.remove(banner); banner.userData.tex.dispose(); banner = null; }
+      if (!craft.visible) enterFrom(1);
+      loop = null; rollT = -1; extraRoll = 0; mode = "toCloud"; modeT = 0;
+      try { localStorage.setItem(KEY, "1"); } catch (e) {}
+    }
+    label(); wake();
+  };
+  btn.addEventListener("click", toggle);
+  const onOwo = (x, y) => {                                 // is the pointer on OWO (or his cloud)?
+    const hr = hero.getBoundingClientRect(), v = craft.position.clone().project(cam);
+    if (!craft.visible) return false;
+    const px = (v.x + 1) / 2 * W, py = (1 - v.y) / 2 * H + hr.top, r = SPAN * s / upp * 0.6 * D / (D - craft.position.z);
+    return Math.hypot(x - px, y - py) < r;
+  };
+  document.addEventListener("click", e => {
+    if (e.target.closest("a, button, input, textarea, select, label, summary")) return;
+    if (onOwo(e.clientX, e.clientY)) toggle();
+  });
+  let mv = 0;
+  hero.addEventListener("pointermove", e => { if (performance.now() - mv < 80) return; mv = performance.now();
+    hero.style.cursor = onOwo(e.clientX, e.clientY) ? "pointer" : ""; });
+  try { if (localStorage.getItem(KEY) === "1") { mode = "rest"; cloudFade = 1; P.copy(seatPos()); } } catch (e) {}
+  label();
+  if (opt.order) host._dbg = () => ({ mode, x: +P.x.toFixed(1), y: +P.y.toFixed(1), z: +P.z.toFixed(1), seat: seatPos().toArray().map(v => +v.toFixed(1)), sp: +(speed / base()).toFixed(2), vis: craft.visible, exitX: +exitX.toFixed(1), b: !!banner });   // test-only
 }
