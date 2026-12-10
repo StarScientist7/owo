@@ -269,6 +269,9 @@
     // 3) no referrer at all: WhatsApp (and Telegram, SMS) hide themselves, but their taps open a brand-new tab
     //    (history 1); typing or a bookmark usually starts from the browser's home page (history 2+). Tested 2026-12-08.
     if (from === "direct") from = history.length <= 1 ? "chat-app" : "typed";
+    // 4) robots (search engines, link previews, test browsers) run this page too: they check in labelled "robot",
+    //    so the stats count them separately and never as people (they used to show up as "typed or bookmark").
+    if (navigator.webdriver || /Googlebot|Google-InspectionTool|GoogleOther|Storebot-Google|AdsBot|Mediapartners|APIs-Google|bingbot|BingPreview|Applebot|DuckDuckBot|YandexBot|Baiduspider|Bytespider|PetalBot|SemrushBot|AhrefsBot|facebookexternalhit|HeadlessChrome|Lighthouse|PhantomJS|crawler|spider|\bbot\b|bot\//i.test(ua)) from = "robot";
     // today's row, kept in this browser so later events add to it
     let row = JSON.parse(LS.getItem(P + "row") || "null");
     const firstEver = !LS.getItem(P + "seen");
