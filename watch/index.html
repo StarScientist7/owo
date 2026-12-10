@@ -93,7 +93,7 @@ ol.steps { padding-left: 22px; } ol.steps li { margin: 6px 0; }
 "use strict";
 const NTFY = "https://ntfy.sh";
 const KIND = { sim_change: "SIM card changed", thief_photo: "Thief photo", lock: "Locked as lost", ring: "Ringing",
-  locate: "Locate reply", last_gasp: "Battery almost empty: last location", test: "Test alert", boot: "Phone restarted" };
+  locate: "Locate reply", erase: "Erasing the phone (last report)", last_gasp: "Battery almost empty: last location", test: "Test alert", boot: "Phone restarted" };
 const URGENT = new Set(["sim_change", "thief_photo", "last_gasp"]);
 const $ = id => document.getElementById(id);
 let cfg = null, key = null, reps = [], seen = new Set(), es = null, alarmOn = false;
