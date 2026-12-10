@@ -19,7 +19,6 @@
 .rel h3 { font: 500 20px/1.3 var(--serif); margin: 14px 0 6px; }
 .rel p { margin: 6px 0 0; font-size: 15.5px; }
 .rel, .prose { overflow-wrap: anywhere; }    /* long codes (certificate fingerprints) wrap instead of widening the page on phones */
-html, body { overflow-x: clip; }
 .rel ul { margin: 6px 0 0; padding-left: 20px; font-size: 15.5px; } .rel li { margin: 5px 0; }
 .rel a { color: var(--a, var(--accent)); }
 .filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 22px; }
@@ -70,12 +69,14 @@ body { padding-top: 56px; }
 body.drawer-open { overflow: hidden; }
 
 /* ---------- home ---------- */
-.home header { position: relative; isolation: isolate; overflow-x: clip; padding-top: 64px; }
+html, body { overflow-x: clip; }                   /* nothing (blobs, OWO leaving the screen) ever makes the page scroll sideways */
+.home header { position: relative; isolation: isolate; padding-top: 64px; }
 .home header::before, .home header::after { content: ""; position: absolute; z-index: -1; border-radius: 50%; filter: blur(50px); opacity: .45; pointer-events: none; }
 .home header::before { width: 260px; height: 200px; right: -40px; top: -10px; background: radial-gradient(#FF8A4C, transparent 70%); animation: drift 16s ease-in-out infinite alternate; }
 .home header::after { width: 240px; height: 180px; left: 30%; top: 110px; background: radial-gradient(#7D6BEA, transparent 70%); animation: drift 20s ease-in-out infinite alternate-reverse; }
 @keyframes drift { to { transform: translate(-40px, 30px) scale(1.15); } }
-.flyer { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+.flyer { position: absolute; inset: 0; z-index: 0; pointer-events: none; }   /* pilot3d.js widens it to the whole window */
+.flyer.front { z-index: 2; }                  /* he comes in front of the words when he flies close */
 .home header > :not(.flyer) { position: relative; z-index: 1; }   /* OWO flies behind the words */
 .flyer canvas { display: block; width: 100%; height: 100%; }
 .open-pg { display: inline-flex; align-items: center; gap: 6px; margin: 10px 0 0; padding: 11px 15px; border-radius: 999px; font: 650 14.5px/1 var(--sans);
