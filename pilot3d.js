@@ -158,7 +158,11 @@ export function start(host, opt = {}) {
   // ---- facts for the banners (built by site-desk.py from the real GitHub numbers)
   let facts = ["Small apps, made with care", "0 ads. 0 accounts.", "Tell a friend. I need passengers!"], fi = 0;
   fetch(new URL("facts.json", import.meta.url)).then(r => r.ok ? r.json() : null)
-    .then(j => { if (Array.isArray(j) && j.length) { facts = j.sort(() => Math.random() - 0.5); } }).catch(() => {});
+    .then(j => { if (Array.isArray(j) && j.length) { facts = j.sort(() => Math.random() - 0.5); live(); } }).catch(() => {});
+  // the downloads banner shows the same live GitHub total as the "By the numbers" box (desk.js), not the number from the last site build
+  const live = () => { const n = window.owoDownloads; if (!n) return;
+    facts = facts.map(f => /^[\d,]+ downloads and counting$/.test(f) ? `${n.toLocaleString("en")} downloads and counting` : f); };
+  addEventListener("owo:downloads", live);
 
   // ---- smoke puffs (loops and rolls)
   const puffs = [], puffM = () => new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0, depthWrite: false });

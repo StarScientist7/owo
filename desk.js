@@ -74,7 +74,8 @@
   if (totals.length && totals[0].dataset.repos) {
     Promise.all(totals[0].dataset.repos.split(",").map(r => fetch(`https://api.github.com/repos/StarScientist7/${r}/releases?per_page=100`).then(x => x.ok ? x.json() : Promise.reject())))
       .then(all => { const n = all.flat().reduce((s, rel) => s + rel.assets.reduce((a, x) => a + x.download_count, 0), 0);
-        totals.forEach(el => { if (n > +el.dataset.n) { el.dataset.n = n; count(el); } }); })
+        totals.forEach(el => { if (n > +el.dataset.n) { el.dataset.n = n; count(el); } });
+        window.owoDownloads = n; dispatchEvent(new CustomEvent("owo:downloads", { detail: n })); })   // the pilot's banner uses it too
       .catch(() => {});
   }
 
