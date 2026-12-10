@@ -764,6 +764,35 @@
       const res = await fetch(`${DB}/.json?print=silent&auth=${t.id}`, { method: "PATCH", body: JSON.stringify(body) });
       if (!res.ok) throw new Error(res.status === 401 || res.status === 403 ? "wait" : "net");
     }
+    // STAR's replies to a message sent from this browser (replies/<uid>, only this browser can read them):
+    // shown on any OWO page, one at a time, and counted as read only once "Thanks, OWO" is tapped
+    const RS = P + "rseen";
+    function showReply(r, k, next) {
+      if (!document.getElementById("owo-reply-css")) document.head.insertAdjacentHTML("beforeend", `<style id="owo-reply-css">
+.owo-reply{position:fixed;inset:0;z-index:99;display:flex;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.35);padding:12px;animation:owoRf .25s}
+.owo-reply>div{width:100%;max-width:460px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:24px;padding:22px 20px 18px;box-shadow:0 18px 50px rgba(0,0,0,.25);animation:owoRu .3s}
+.owo-reply h3{margin:0;font:500 28px/1.15 var(--serif);color:var(--accent)}
+.owo-reply .q{margin:12px 0 0;font-size:14px;color:var(--muted)} .owo-reply .m{margin:14px 0 0;font-size:17px;line-height:1.5;white-space:pre-wrap}
+.owo-reply button{margin-top:20px;width:100%;padding:13px;border:0;border-radius:999px;background:var(--btn);color:var(--btn-ink);font:600 16px var(--sans);cursor:pointer}
+@keyframes owoRf{from{opacity:0}} @keyframes owoRu{from{transform:translateY(40px)}}</style>`);
+      const box = document.createElement("div"); box.className = "owo-reply";
+      box.innerHTML = '<div role="dialog" aria-label="STAR replied"><h3>STAR replied \u2665</h3><p class="q"></p><p class="m"></p><button type="button">Thanks, OWO</button></div>';
+      const q = box.querySelector(".q"); if (r.q) q.textContent = "You wrote: \u201c" + r.q + "\u201d"; else q.remove();
+      box.querySelector(".m").textContent = r.m || "";
+      box.querySelector("button").onclick = () => {
+        const seen = JSON.parse(LS.getItem(RS) || "[]"); if (!seen.includes(k)) seen.push(k);
+        LS.setItem(RS, JSON.stringify(seen.slice(-50))); box.remove(); next();
+      };
+      document.body.appendChild(box);
+    }
+    busy.then(async () => {
+      const t = await token();
+      const res = await fetch(`${DB}/replies/${t.uid}.json?auth=${t.id}`);
+      const all = res.ok ? (await res.json()) || {} : {}, seen = JSON.parse(LS.getItem(RS) || "[]");
+      const todo = Object.keys(all).filter(k => !seen.includes(k)).sort();
+      const next = () => { const k = todo.shift(); if (k) showReply(all[k], k, next); };
+      next();
+    }).catch(() => {});
     return { saw: id => add("o", id === "match-centre" ? "match" : id), message };
   })();
   { const f = document.getElementById("msg-form"), txt = document.getElementById("msg-text"), reach = document.getElementById("msg-reach"),
