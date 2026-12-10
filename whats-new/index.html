@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What&#x27;s new in OWO apps · every update</title>
+<meta name="description" content="Every update to the OWO apps (DROP, TIK, Volt, Buzz, Planner, Sentinel and Match Centre), newest first, from the release notes.">
+<link rel="canonical" href="https://starscientist7.github.io/owo/whats-new/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="OWO apps">
+<meta property="og:title" content="What&#x27;s new in OWO apps · every update"><meta property="og:description" content="Every update to the OWO apps (DROP, TIK, Volt, Buzz, Planner, Sentinel and Match Centre), newest first, from the release notes.">
+<meta property="og:url" content="https://starscientist7.github.io/owo/whats-new/"><meta property="og:image" content="https://starscientist7.github.io/owo/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F5F3EE" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121214" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/owo/icons/drop.svg">
+<style>
+  :root {
+    --bg: #F5F3EE; --card: #FFFFFF; --ink: #1D1B19; --muted: #77726B; --line: #E5E0D8;
+    --accent: #B8755C; --btn: #1D1B19; --btn-ink: #FFFFFF;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Noto Serif", serif;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #121214; --card: #1B1B1F; --ink: #EEEAE4; --muted: #9A958E; --line: #2A2A30;
+            --accent: #DDA088; --btn: #EEEAE4; --btn-ink: #121214; }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 var(--sans); }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 28px 18px 60px; }
+  header { padding: 12px 4px 8px; }
+  .kicker { font: 600 12px/1 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+  h1 { font: 500 clamp(40px, 11vw, 64px)/1.02 var(--serif); margin: 10px 0 10px; letter-spacing: -.01em; }
+  h1 em { color: var(--accent); }
+  .lede { font-size: 18px; color: var(--muted); max-width: 34em; margin: 0; }
+  .pills { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 6px; padding: 0; list-style: none; }
+  .pills li { font-size: 14px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); }
+
+  h2 { font: 500 28px/1.2 var(--serif); margin: 44px 4px 14px; }
+  .apps { display: grid; gap: 16px; }
+  .app { --a: #888; --a-ink: #fff; display: grid; grid-template-columns: 1fr 112px; gap: 14px; cursor: pointer;
+         background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 18px; overflow: hidden;
+         transition: border-color .15s, transform .15s; -webkit-tap-highlight-color: transparent; }
+  .app:hover { border-color: var(--a); }
+  .app:active { transform: scale(.995); }
+  .app:focus-visible { outline: 3px solid var(--a); outline-offset: 2px; }
+  .app .top { display: flex; gap: 12px; align-items: center; }
+  .app .icon, .sheet .icon { width: 52px; height: 52px; border-radius: 13px; flex: none; }
+  .app h3 { margin: 0; font: 600 20px/1.2 var(--sans); }
+  .app .tag { margin: 2px 0 0; color: var(--muted); font-size: 14px; }
+  .app > div > ul { margin: 12px 0 14px; padding-left: 18px; font-size: 15px; }
+  .app > div > ul li { margin: 3px 0; }
+  .app .shot { width: 112px; border-radius: 12px; border: 1px solid var(--line); align-self: start; background: var(--bg); }
+  .more-hint { display: inline-block; margin-left: 10px; font-size: 14px; font-weight: 600; color: var(--a); }
+  .dl { display: inline-flex; align-items: center; gap: 10px; padding: 13px 20px; border-radius: 999px;
+        background: var(--a); color: var(--a-ink); font-weight: 650; text-decoration: none; font-size: 16px; }
+  .dl:active { transform: scale(.98); }
+  .dl small { font-weight: 500; opacity: .8; }
+  .meta { display: block; margin-top: 8px; font-size: 13px; color: var(--muted); }
+  .meta a { color: inherit; }
+  .planner  { --a: #6B8C77; }
+  .volt     { --a: #F2A541; --a-ink: #15110A; }
+  .tik      { --a: #FF4A2B; }
+  .buzz     { --a: #7D6BEA; }
+  .sentinel { --a: #2E7D6F; }
+  .match    { --a: #1C7ED6; }
+  .drop     { --a: #C2410C; }
+  @media (prefers-color-scheme: dark) {
+    .planner { --a: #93B7A0; --a-ink: #141318; } .buzz { --a: #A99DFF; --a-ink: #0E1020; }
+    .sentinel { --a: #4FB3A0; --a-ink: #0C1512; } .tik { --a: #FF5A3C; }
+    .match { --a: #4DABF7; --a-ink: #0B1024; }
+    .drop { --a: #FF8A4C; --a-ink: #14324A; }
+  }
+  @media (max-width: 420px) { .app { grid-template-columns: 1fr 84px; } .app .shot { width: 84px; } }
+  .details { display: none; }
+  .howto { display: block; width: 100%; max-width: 320px; height: auto; aspect-ratio: 9 / 16; margin: 10px auto 4px; border-radius: 16px; background: #14324A; }
+
+  /* Detail sheet: slides up from the bottom on phones, centred card on computers */
+  :where(.sheet) { --a: #888; --a-ink: #fff; }
+  .sheet { border: 0; padding: 0; margin: auto auto 0; width: 100%; max-width: 640px;
+           max-height: 92vh; max-height: 92dvh; border-radius: 24px 24px 0 0; background: var(--card); color: var(--ink);
+           overflow: hidden; }
+  .sheet[open] { display: flex; flex-direction: column; animation: up .25s ease-out; }
+  .sheet::backdrop { background: rgba(10,10,12,.55); }
+  @keyframes up { from { transform: translateY(40px); opacity: 0; } }
+  @media (min-width: 700px) { .sheet { margin: auto; border-radius: 24px; } }
+  .sheet .bar { display: flex; gap: 12px; align-items: center; padding: 18px 18px 14px; border-bottom: 1px solid var(--line); }
+  .sheet .bar h3 { margin: 0; font: 600 21px/1.2 var(--sans); }
+  .sheet .bar p { margin: 2px 0 0; color: var(--muted); font-size: 14px; }
+  .sheet .close { margin-left: auto; flex: none; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line);
+                  background: var(--bg); color: var(--ink); font-size: 22px; line-height: 1; cursor: pointer; }
+  .sheet .body { overflow-y: auto; padding: 4px 20px 20px; -webkit-overflow-scrolling: touch; }
+  .sheet .hero { display: grid; grid-template-columns: 1fr 150px; gap: 18px; align-items: start; margin-top: 16px; }
+  .sheet .hero img { width: 150px; border-radius: 14px; border: 1px solid var(--line); }
+  .sheet .intro { font: 400 19px/1.45 var(--serif); margin: 0; }
+  @media (max-width: 480px) { .sheet .hero { grid-template-columns: 1fr 110px; } .sheet .hero img { width: 110px; } .sheet .intro { font-size: 17px; } }
+  .sheet h4 { margin: 22px 0 4px; font: 650 16px/1.3 var(--sans); }
+  .sheet .body p { margin: 4px 0 0; font-size: 15px; }
+  .sheet .body ul, .sheet .body ol { margin: 6px 0 0; padding-left: 20px; font-size: 15px; }
+  .sheet .body li { margin: 4px 0; }
+  .sheet .fine { margin-top: 18px !important; padding: 12px 14px; border-radius: 14px; background: var(--bg); color: var(--muted); font-size: 14px !important; }
+  .sheet .foot { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; padding: 14px 18px calc(14px + env(safe-area-inset-bottom));
+                 border-top: 1px solid var(--line); }
+  .sheet .foot .meta { margin: 0; }
+  body.locked { overflow: hidden; }
+
+  .steps { counter-reset: s; display: grid; gap: 12px; padding: 0; list-style: none; }
+  .steps li { counter-increment: s; background: var(--card); border: 1px solid var(--line); border-radius: 18px;
+              padding: 16px 16px 16px 62px; position: relative; }
+  .steps li::before { content: counter(s); position: absolute; left: 16px; top: 15px; width: 32px; height: 32px; border-radius: 50%;
+              display: grid; place-items: center; background: var(--btn); color: var(--btn-ink); font-weight: 700; }
+  .steps b { display: block; font-size: 16px; margin-bottom: 2px; }
+  .steps span { color: var(--muted); font-size: 15px; }
+  .screen { display: inline-block; font: 600 13px/1 var(--sans); padding: 5px 9px; border-radius: 8px;
+            background: var(--bg); border: 1px solid var(--line); color: var(--ink); white-space: nowrap; }
+  .sheet .screen { background: var(--card); }
+  .note { background: var(--card); border: 1px dashed var(--line); border-radius: 18px; padding: 16px; font-size: 15px; margin-top: 12px; }
+  .note strong { color: var(--ink); }
+
+  .msg { background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 22px; display: grid; gap: 10px; }
+  .msg p { margin: 0; color: var(--muted); }
+  .msg textarea, .msg input { width: 100%; box-sizing: border-box; font: 16px/1.4 var(--sans); color: var(--ink); background: var(--bg);
+    border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; resize: vertical; }
+  .msg textarea:focus, .msg input:focus { outline: none; border-color: var(--accent); }
+  .msg button { justify-self: center; margin-top: 4px; background: var(--btn); color: var(--btn-ink); border: 0; border-radius: 999px;
+    padding: 12px 26px; font: 600 15px var(--sans); cursor: pointer; }
+  .msg button:disabled { opacity: .5; cursor: default; }
+  .msg a { color: inherit; text-decoration-color: var(--accent); }
+  .msg .note { font-size: 13px; text-align: center; border: 0; padding: 0; background: none; }
+  .support { background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 22px; text-align: center; }
+  .support .num { font: 500 34px/1.2 var(--serif); margin: 6px 0 2px; letter-spacing: .02em; }
+  .support .copy { margin-top: 12px; background: var(--btn); color: var(--btn-ink); border: 0; border-radius: 999px;
+                   padding: 12px 20px; font: 600 15px var(--sans); cursor: pointer; }
+  /* Meet OWO: one mascot per phone app, dressed for its job */
+  .owo-intro { margin: 0 4px 14px; color: var(--muted); font-size: 16px; max-width: 36em; }
+  .owos { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+  .owo { all: unset; box-sizing: border-box; cursor: pointer; display: flex; flex-direction: column; align-items: center; text-align: center;
+         background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 10px 8px 14px; -webkit-tap-highlight-color: transparent;
+         transition: border-color .15s, transform .15s; }
+  .owo:hover { border-color: var(--a); }
+  .owo:active { transform: scale(.98); }
+  .owo:focus-visible { outline: 3px solid var(--a); outline-offset: 2px; }
+  .owo .pic { width: 100%; max-width: 110px; aspect-ratio: 1; border-radius: 16px; background: var(--t); display: grid; place-items: center; overflow: hidden; }
+  .owo img { width: 100%; animation: bob 2.6s ease-in-out infinite; }
+  .owo:nth-child(2) img { animation-delay: -.5s; } .owo:nth-child(3) img { animation-delay: -1s; }
+  .owo:nth-child(4) img { animation-delay: -1.5s; } .owo:nth-child(5) img { animation-delay: -2s; }
+  @keyframes bob { 50% { transform: translateY(-4px); } }
+  @media (prefers-reduced-motion: reduce) { .owo img { animation: none; } }
+  .owo b { display: block; margin-top: 8px; font: 650 14px/1.2 var(--sans); }
+  .owo small { display: block; margin-top: 2px; font-size: 12px; font-weight: 600; color: var(--a); }
+  .owo span { display: block; margin-top: 6px; font-size: 13px; line-height: 1.35; color: var(--muted); }
+  @media (max-width: 640px) {
+    .owos { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 46%; overflow-x: auto; scroll-snap-type: x mandatory;
+            margin: 0 -18px; padding: 2px 18px 8px; scrollbar-width: none; }
+    .owos::-webkit-scrollbar { display: none; }
+    .owo { scroll-snap-align: start; }
+  }
+  /* Will it work on your phone? (worked out in the browser, nothing sent) */
+  .checker { background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 20px; }
+  .ck-dev { font: 500 24px/1.25 var(--serif); }
+  .ck-sub { margin-top: 4px; color: var(--muted); font-size: 14px; }
+  .ck-list { list-style: none; padding: 0; margin: 14px 0 0; display: grid; gap: 8px; }
+  .ck-list li { display: flex; gap: 12px; align-items: center; padding: 10px 12px; border-radius: 14px; background: var(--bg); cursor: pointer; }
+  .ck-list img { width: 34px; height: 34px; border-radius: 9px; flex: none; }
+  .ck-list b { display: block; font: 600 15px/1.25 var(--sans); }
+  .ck-list span { display: block; font-size: 13.5px; color: var(--muted); }
+  .ck-list .v { margin-left: auto; flex: none; font: 700 13px/1 var(--sans); padding: 6px 10px; border-radius: 999px; white-space: nowrap; }
+  .ck-list .ok { background: #2E7D4F22; color: #2E7D4F; } .ck-list .no { background: #C0392B1F; color: #C0392B; } .ck-list .maybe { background: var(--line); color: var(--muted); }
+  @media (prefers-color-scheme: dark) { .ck-list .ok { color: #6FCF97; } .ck-list .no { color: #FF8A7A; } }
+  .ck-tip { margin: 14px 0 0; padding: 12px 14px; border-radius: 14px; border: 1px dashed var(--line); font-size: 14.5px; }
+  .ck-tip:empty { display: none; }
+  .ck-tip a { color: var(--accent); font-weight: 600; }
+  .ck-share { margin-top: 14px; background: none; border: 1px solid var(--line); border-radius: 999px; padding: 10px 16px;
+              font: 600 14px var(--sans); color: var(--ink); cursor: pointer; }
+  /* FAQ: plain questions that fold open */
+  .faq { display: grid; gap: 10px; }
+  .faq details { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 0 16px; }
+  .faq details[open] { border-color: var(--accent); }
+  .faq summary { list-style: none; cursor: pointer; padding: 15px 28px 15px 0; font: 600 16px/1.35 var(--sans); position: relative; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: "+"; position: absolute; right: 0; top: 12px; font: 400 24px/1 var(--sans); color: var(--muted); transition: transform .2s; }
+  .faq details[open] summary::after { transform: rotate(45deg); color: var(--accent); }
+  .faq .a { padding: 0 0 16px; font-size: 15px; color: var(--ink); }
+  .faq .a p { margin: 0 0 8px; } .faq .a ul { margin: 0 0 8px; padding-left: 20px; } .faq .a li { margin: 3px 0; }
+  .faq .a p:last-child, .faq .a ul:last-child { margin-bottom: 0; }
+  .faq table { border-collapse: collapse; font-size: 14px; margin: 4px 0 8px; }
+  .faq td { padding: 4px 14px 4px 0; border-bottom: 1px solid var(--line); }
+  footer { margin-top: 40px; color: var(--muted); font-size: 14px; text-align: center; }
+  footer a { color: inherit; }
+</style>
+<!--desk-head--><link rel="stylesheet" href="/owo/desk.css"><script src="/owo/desk.js" defer></script><!--/desk-head-->
+</head>
+<body>
+<!--desk-nav--><nav class="topnav" aria-label="Site"><div class="in"><a class="brand" href="/owo/" aria-label="OWO apps home"><span class="o">O<i>W</i>O</span><small>apps</small></a><ul class="links"><li><a href="/owo/">Home</a></li><li class="has-menu"><button type="button" aria-expanded="false" aria-haspopup="true">Apps</button><div class="menu"><a class="drop" href="/owo/drop/"><img src="/owo/icons/drop.svg" alt=""><div><b>OWO DROP</b><span>Send files offline, full speed</span></div></a><a class="tik" href="/owo/tik/"><img src="/owo/icons/tik.svg" alt=""><div><b>OWO TIK</b><span>Grab it, keep it</span></div></a><a class="volt" href="/owo/volt/"><img src="/owo/icons/volt.svg" alt=""><div><b>OWO Volt</b><span>Battery and power-cut guardian</span></div></a><a class="buzz" href="/owo/buzz/"><img src="/owo/icons/buzz.svg" alt=""><div><b>OWO Buzz</b><span>Silent alarms, vibration only</span></div></a><a class="planner" href="/owo/planner-app/"><img src="/owo/icons/planner.svg" alt=""><div><b>OWO Planner</b><span>Goals, steps and streaks</span></div></a><a class="sentinel" href="/owo/sentinel/"><img src="/owo/icons/sentinel.svg" alt=""><div><b>OWO Sentinel</b><span>Anti-theft for your SIM cards</span></div></a><a class="match" href="/owo/match-centre/"><img src="/owo/icons/match-centre.svg" alt=""><div><b>OWO Match Centre</b><span>Live commentary for your DLS matches</span></div></a><a class="all" href="/owo/#apps">See them all on the home page</a></div></li><li><a href="/owo/whats-new/" class="on" aria-current="page">What's new</a></li><li><a href="/owo/about/">About</a></li><li><a href="/owo/contact/">Contact</a></li></ul><a class="cta" href="/owo/#apps">Download</a></div></nav><!--/desk-nav-->
+<div class="wrap xpage">
+  <header><div class="kicker">What's new</div><h1>Every update, <em>newest first.</em></h1>
+  <p class="lede">What changed in each OWO app, straight from the release notes. Your apps update themselves, so this is mostly for the curious.</p></header>
+  <div class="filters" role="group" aria-label="Show updates for"><button type="button" aria-pressed="true" data-f="">All</button><button type="button" aria-pressed="false" data-f="drop">DROP</button><button type="button" aria-pressed="false" data-f="tik">TIK</button><button type="button" aria-pressed="false" data-f="volt">Volt</button><button type="button" aria-pressed="false" data-f="buzz">Buzz</button><button type="button" aria-pressed="false" data-f="planner">Planner</button><button type="button" aria-pressed="false" data-f="sentinel">Sentinel</button><button type="button" aria-pressed="false" data-f="match-centre">Match Centre</button></div>
+  <article class="rel drop" id="drop-v1-0-2" data-app="drop"><div class="rh"><img src="/owo/icons/drop.svg" alt=""><div><b>OWO DROP v1.0.2</b><span>9 Dec 2026 · <span data-t="1796846152000"></span></span></div></div><h3>OWO DROP 1.0.2 🛬</h3><ul><li><b>Double taps forgiven.</b> Sharing files quickly one after another (or an excited double tap on Drop) no longer stops your drop. OWO now waits for his runway.</li><li><b>Tidier browser page.</b> iPhones and laptops no longer see an empty &quot;Download all&quot; button, or an Android-only &quot;Get app&quot; box.</li></ul><p>Updating keeps your history. Android 10+.</p><p class="meta"><a href="/owo/drop/">OWO DROP page</a> · <a href="https://github.com/StarScientist7/owo-drop/releases/tag/v1.0.2">on GitHub</a></p></article><article class="rel drop" id="drop-v1-0-1" data-app="drop"><div class="rh"><img src="/owo/icons/drop.svg" alt=""><div><b>OWO DROP v1.0.1</b><span>9 Dec 2026 · <span data-t="1796842381000"></span></span></div></div><h3>OWO DROP 1.0.1 🛠</h3><ul><li><b>Scan a drop works again.</b> Catch &gt; Scan a drop could close the app. Fixed. OWO apologises with a full salute.</li><li><b>Sending counts too.</b> Files you send now add to your &quot;dropped&quot; total.</li><li><b>Fewer pop-ups.</b> Reminders wait for the home screen instead of covering your drop code.</li></ul><p>Updating keeps your history. Android 10+.</p><p class="meta"><a href="/owo/drop/">OWO DROP page</a> · <a href="https://github.com/StarScientist7/owo-drop/releases/tag/v1.0.1">on GitHub</a></p></article><article class="rel drop" id="drop-v1-0" data-app="drop"><div class="rh"><img src="/owo/icons/drop.svg" alt=""><div><b>OWO DROP v1.0</b><span>9 Dec 2026 · <span data-t="1796830668000"></span></span></div></div><h3>OWO DROP 1.0 ✈️</h3><p>Send files offline at full speed. No data, no ads, no account.</p><ul><li><b>Drop:</b> pick photos, videos, music, documents or apps. A friend with OWO DROP taps <b>Catch</b> and scans. Done.</li><li><b>iPhone or laptop?</b> No app needed. They scan the code with the camera and download from the browser, and can send files back.</li><li><b>Party Drop:</b> everyone throws their pictures into one full-quality album. No more &quot;send me the pics&quot; in the group chat.</li><li><b>Send the app itself:</b> friends get OWO DROP straight from your phone, with zero data.</li><li><b>Day flight / night flight:</b> follows your phone&#x27;s light or dark mode. OWO the pilot flies faster the faster your files move.</li></ul><p>Android 10+.</p><p class="meta"><a href="/owo/drop/">OWO DROP page</a> · <a href="https://github.com/StarScientist7/owo-drop/releases/tag/v1.0">on GitHub</a></p></article><article class="rel tik" id="tik-v2-1-2" data-app="tik"><div class="rh"><img src="/owo/icons/tik.svg" alt=""><div><b>OWO TIK v2.1.2</b><span>9 Dec 2026 · <span data-t="1796830621000"></span></span></div></div><h3>New in 2.1.2</h3><ul><li><b>Prefer email?</b> Support &amp; feedback now shows an email address too. Tap it to write to STAR.</li><li><b>Meet the newest OWO app:</b> <a href="https://starscientist7.github.io/owo/#drop">OWO DROP</a> sends files offline, phone to phone or iPhone, with zero data.</li></ul><p>Updating keeps your settings.</p><p class="meta"><a href="/owo/tik/">OWO TIK page</a> · <a href="https://github.com/StarScientist7/owo-tik/releases/tag/v2.1.2">on GitHub</a></p></article><article class="rel sentinel" id="sentinel-v2-1-1" data-app="sentinel"><div class="rh"><img src="/owo/icons/sentinel.svg" alt=""><div><b>OWO Sentinel v2.1.1</b><span>9 Dec 2026 · <span data-t="1796830283000"></span></span></div></div><h3>New in 2.1.1</h3><ul><li><b>Prefer email?</b> Support &amp; feedback now shows an email address too. Tap it to write to STAR.</li><li><b>Meet the newest OWO app:</b> <a href="https://starscientist7.github.io/owo/#drop">OWO DROP</a> sends files offline, phone to phone or iPhone, with zero data.</li></ul><p>Updating keeps your settings.</p><p class="meta"><a href="/owo/sentinel/">OWO Sentinel page</a> · <a href="https://github.com/StarScientist7/owo-sentinel/releases/tag/v2.1.1">on GitHub</a></p></article><article class="rel planner" id="planner-v2-1-1" data-app="planner"><div class="rh"><img src="/owo/icons/planner.svg" alt=""><div><b>OWO Planner v2.1.1</b><span>9 Dec 2026 · <span data-t="1796830268000"></span></span></div></div><h3>New in 2.1.1</h3><ul><li><b>Prefer email?</b> Support &amp; feedback now shows an email address too. Tap it to write to STAR.</li><li><b>Meet the newest OWO app:</b> <a href="https://starscientist7.github.io/owo/#drop">OWO DROP</a> sends files offline, phone to phone or iPhone, with zero data.</li></ul><p>Updating keeps your settings.</p><p class="meta"><a href="/owo/planner-app/">OWO Planner page</a> · <a href="https://github.com/StarScientist7/owo-planner/releases/tag/v2.1.1">on GitHub</a></p></article><article class="rel buzz" id="buzz-v2-1-1" data-app="buzz"><div class="rh"><img src="/owo/icons/buzz.svg" alt=""><div><b>OWO Buzz v2.1.1</b><span>9 Dec 2026 · <span data-t="1796830253000"></span></span></div></div><h3>New in 2.1.1</h3><ul><li><b>Prefer email?</b> Support &amp; feedback now shows an email address too. Tap it to write to STAR.</li><li><b>Meet the newest OWO app:</b> <a href="https://starscientist7.github.io/owo/#drop">OWO DROP</a> sends files offline, phone to phone or iPhone, with zero data.</li></ul><p>Updating keeps your settings.</p><p class="meta"><a href="/owo/buzz/">OWO Buzz page</a> · <a href="https://github.com/StarScientist7/owo-buzz/releases/tag/v2.1.1">on GitHub</a></p></article><article class="rel volt" id="volt-v2-1-1" data-app="volt"><div class="rh"><img src="/owo/icons/volt.svg" alt=""><div><b>OWO Volt v2.1.1</b><span>9 Dec 2026 · <span data-t="1796830236000"></span></span></div></div><h3>New in 2.1.1</h3><ul><li><b>Prefer email?</b> Support &amp; feedback now shows an email address too. Tap it to write to STAR.</li><li><b>Meet the newest OWO app:</b> <a href="https://starscientist7.github.io/owo/#drop">OWO DROP</a> sends files offline, phone to phone or iPhone, with zero data.</li></ul><p>Updating keeps your settings.</p><p class="meta"><a href="/owo/volt/">OWO Volt page</a> · <a href="https://github.com/StarScientist7/owo-volt/releases/tag/v2.1.1">on GitHub</a></p></article><article class="rel tik" id="tik-v2-1-1" data-app="tik"><div class="rh"><img src="/owo/icons/tik.svg" alt=""><div><b>OWO TIK v2.1.1</b><span>9 Dec 2026 · <span data-t="1796803910000"></span></span></div></div><h3>Fixes in 2.1.1</h3><ul><li><b>Instagram photo posts:</b> no more failed download. TIK tells you it&#x27;s a photo post and offers the picture instead.</li><li><b>Data before you tap:</b> Instagram, Pinterest, Twitch, Streamable and more now show how much data a download will use (no more &quot;unknown&quot;).</li><li><b>Link didn&#x27;t work?</b> TIK says why in plain words, and a small box lets you tell STAR about the link in two taps.</li><li>Fixed a rare hiccup when TIK updated its downloader while checking a link.</li></ul><p>Updating keeps your shelf and settings.</p><p class="meta"><a href="/owo/tik/">OWO TIK page</a> · <a href="https://github.com/StarScientist7/owo-tik/releases/tag/v2.1.1">on GitHub</a></p></article><article class="rel planner" id="planner-v2-1" data-app="planner"><div class="rh"><img src="/owo/icons/planner.svg" alt=""><div><b>OWO Planner v2.1</b><span>8 Dec 2026 · <span data-t="1796772063000"></span></span></div></div><h3>New in 2.1</h3><ul><li><b>To-dos with alarms</b> that ring like the real thing.</li><li><b>Plans with steps:</b> a goal finishes itself when you tick the last step, then asks how it went.</li><li><b>25 keepsakes</b> (five new ones, earned with to-dos).</li><li><b>Widgets:</b> to-dos, your next goal and your streak on the home screen.</li><li><b>Send the app itself:</b> the paper plane now sends the whole app (Bluetooth, Quick Share, any chat), even with zero bars. Your <b>invite code</b> rides along, and OWO tells you when a friend joins.</li><li><b>Show it off:</b> hit a milestone and OWO makes you a square card for your socials.</li><li><b>Back up &amp; restore</b> for a new phone, and a <b>message box</b> to talk to STAR (who replies right in the app)</li><li><b>Smoother:</b> crash fixes, and a quiet &quot;what went wrong&quot; note so bugs get fixed faster</li></ul><p>Updating keeps your goals, to-dos and keepsakes.</p><p class="meta"><a href="/owo/planner-app/">OWO Planner page</a> · <a href="https://github.com/StarScientist7/owo-planner/releases/tag/v2.1">on GitHub</a></p></article><article class="rel tik" id="tik-v2-1" data-app="tik"><div class="rh"><img src="/owo/icons/tik.svg" alt=""><div><b>OWO TIK v2.1</b><span>8 Dec 2026 · <span data-t="1796772008000"></span></span></div></div><h3>New in 2.1</h3><ul><li><b>Whole playlists:</b> paste a playlist link, tick what you want, or grab the lot. On mobile data it can wait for free Wi-Fi.</li><li><b>Best quality by default:</b> downloads take the sharpest quality your link has.</li><li><b>Widgets:</b> paste-and-grab, your lab and your queue on the home screen.</li><li><b>Send the app itself:</b> the paper plane now sends the whole app (Bluetooth, Quick Share, any chat), even with zero bars. Your <b>invite code</b> rides along, and OWO tells you when a friend joins.</li><li><b>Show it off:</b> hit a milestone and OWO makes you a square card for your socials.</li><li><b>Talk to STAR:</b> a message box in Support &amp; feedback. STAR reads every one and can reply in the app.</li><li>The downloader keeps itself up to date, quietly.</li></ul><p>Updating keeps your shelf and settings.</p><p class="meta"><a href="/owo/tik/">OWO TIK page</a> · <a href="https://github.com/StarScientist7/owo-tik/releases/tag/v2.1">on GitHub</a></p></article><article class="rel volt" id="volt-v2-1" data-app="volt"><div class="rh"><img src="/owo/icons/volt.svg" alt=""><div><b>OWO Volt v2.1</b><span>8 Dec 2026 · <span data-t="1796771944000"></span></span></div></div><h3>New in 2.1</h3><ul><li><b>Widgets:</b> the gauge, mains status and your power cuts on the home screen.</li><li><b>Send the app itself:</b> the paper plane now sends the whole app (Bluetooth, Quick Share, any chat), even with zero bars. Your <b>invite code</b> rides along, and OWO tells you when a friend joins.</li><li><b>Show it off:</b> hit a milestone and OWO makes you a square card for your socials.</li><li><b>Back up &amp; restore</b> for a new phone, and a <b>message box</b> to talk to STAR (who replies right in the app)</li><li><b>Smoother:</b> crash fixes, and a quiet &quot;what went wrong&quot; note so bugs get fixed faster</li></ul><p>Updating keeps your settings and outage log.</p><p class="meta"><a href="/owo/volt/">OWO Volt page</a> · <a href="https://github.com/StarScientist7/owo-volt/releases/tag/v2.1">on GitHub</a></p></article><article class="rel sentinel" id="sentinel-v2-1" data-app="sentinel"><div class="rh"><img src="/owo/icons/sentinel.svg" alt=""><div><b>OWO Sentinel v2.1</b><span>8 Dec 2026 · <span data-t="1796771930000"></span></span></div></div><h3>New in 2.1</h3><ul><li><b>Find your phone by SMS:</b> from your trusted number, text <b>OWO RING</b>, <b>OWO LOCK</b> (with a message on the lock screen) or <b>OWO FOUND</b>.</li><li><b>Thief photo:</b> too many wrong PINs and Sentinel quietly takes a photo for you.</li><li><b>More ways to get it back:</b> location at 10% battery, a live <b>watch page</b> on your computer, auto-lock on SIM swap, and remote erase (off unless you switch it on).</li><li><b>Widgets:</b> guard status, SIM cards and &quot;found&quot; mode on the home screen.</li><li><b>Send the app itself:</b> the paper plane now sends the whole app (Bluetooth, Quick Share, any chat), even with zero bars. Your <b>invite code</b> rides along, and OWO tells you when a friend joins.</li><li><b>Show it off:</b> hit a milestone and OWO makes you a square card for your socials.</li><li><b>Back up &amp; restore</b> for a new phone, and a <b>message box</b> to talk to STAR (who replies right in the app)</li><li><b>Smoother:</b> crash fixes, and a quiet &quot;what went wrong&quot; note so bugs get fixed faster</li></ul><p>Updating keeps your trusted number and settings.</p><p class="meta"><a href="/owo/sentinel/">OWO Sentinel page</a> · <a href="https://github.com/StarScientist7/owo-sentinel/releases/tag/v2.1">on GitHub</a></p></article><article class="rel buzz" id="buzz-v2-1" data-app="buzz"><div class="rh"><img src="/owo/icons/buzz.svg" alt=""><div><b>OWO Buzz v2.1</b><span>8 Dec 2026 · <span data-t="1796771922000"></span></span></div></div><h3>New in 2.1</h3><ul><li><b>Widgets:</b> your next buzz, tonight&#x27;s list, and a 20-minute nap button on the home screen.</li><li><b>Send the app itself:</b> the paper plane now sends the whole app (Bluetooth, Quick Share, any chat), even with zero bars. Your <b>invite code</b> rides along, and OWO tells you when a friend joins.</li><li><b>Show it off:</b> hit a milestone and OWO makes you a square card for your socials.</li><li><b>Back up &amp; restore</b> for a new phone, and a <b>message box</b> to talk to STAR (who replies right in the app)</li><li><b>Smoother:</b> crash fixes, and a quiet &quot;what went wrong&quot; note so bugs get fixed faster</li></ul><p>Updating keeps your buzzes and settings.</p><p class="meta"><a href="/owo/buzz/">OWO Buzz page</a> · <a href="https://github.com/StarScientist7/owo-buzz/releases/tag/v2.1">on GitHub</a></p></article><article class="rel sentinel" id="sentinel-v2-0" data-app="sentinel"><div class="rh"><img src="/owo/icons/sentinel.svg" alt=""><div><b>OWO Sentinel v2.0</b><span>4 Dec 2026 · <span data-t="1796375667000"></span></span></div></div><h3>Meet OWO 🛂</h3><p>A little border officer in a peaked cap now patrols the top of Sentinel. He inspects SIM cards through a magnifying glass, stamps <b>CHECKED</b>, keeps lookout with binoculars, radios in, and dozes on the night shift.</p><p>He&#x27;s on the job too: he <b>salutes</b> when you arm Sentinel, a <b>red light flashes on his cap</b> in lost mode, and he cheers when your SIM is back. <b>Tap him</b> to say hi, or <b>pick him up and drop him</b>.</p><ul><li><b>A short tour</b> on first open, plus occasional &quot;did you know?&quot; tips</li><li><b>Smarter updates:</b> on free Wi-Fi the next update downloads in the background, so installing is one tap</li><li>A tidier About screen, with &quot;Show me around again&quot;</li><li>Uses less data while the app is open</li></ul><p>Updating keeps your armed SIM cards, trusted number and PIN.</p><p class="meta"><a href="/owo/sentinel/">OWO Sentinel page</a> · <a href="https://github.com/StarScientist7/owo-sentinel/releases/tag/v2.0">on GitHub</a></p></article><article class="rel volt" id="volt-v2-0" data-app="volt"><div class="rh"><img src="/owo/icons/volt.svg" alt=""><div><b>OWO Volt v2.0</b><span>4 Dec 2026 · <span data-t="1796372828000"></span></span></div></div><h3>Meet OWO ⛑</h3><p>A little engineer in an amber hard hat now lives at the top of Volt. He tightens the panel&#x27;s screws, checks the dial with his multimeter, recharges himself, catches sparks in a jar and naps late at night with his headlamp off.</p><p>He keeps an eye on things too: he cheers when you plug in, tells you when it&#x27;s time to unplug, fans himself when the phone gets hot, holds up a <b>lantern during a power cut</b>, and <b>stands guard</b> while the charger guard is armed. <b>Tap him</b> to say hi, or <b>pick him up and drop him</b>.</p><ul><li><b>A short tour</b> on first open, plus occasional &quot;did you know?&quot; tips</li><li><b>Smarter updates:</b> on free Wi-Fi the next update downloads in the background, so installing is one tap</li><li>A tidier About screen, with &quot;Show me around again&quot;</li><li>Uses less data while the app is open</li></ul><p>Updating keeps your settings and outage log.</p><p class="meta"><a href="/owo/volt/">OWO Volt page</a> · <a href="https://github.com/StarScientist7/owo-volt/releases/tag/v2.0">on GitHub</a></p></article><article class="rel planner" id="planner-v2-0" data-app="planner"><div class="rh"><img src="/owo/icons/planner.svg" alt=""><div><b>OWO Planner v2.0</b><span>4 Dec 2026 · <span data-t="1796371232000"></span></span></div></div><h3>Meet OWO 📖</h3><p>A little scholar with round gold glasses and a pencil behind his ear now lives at the top of Planner. He plans in his notebook, waters a seedling, builds steps to plant a flag, reads, warms his hands by your streak&#x27;s ember, and naps over his book late at night. Tick a step and he notices; finish a goal, grow a streak or earn a keepsake and he cheers. He greets you by name. <b>Tap him</b> to say hi, or <b>pick him up and drop him</b>.</p><ul><li><b>A short tour</b> on first open, plus occasional &quot;did you know?&quot; tips</li><li><b>Smarter updates:</b> on free Wi-Fi the next update downloads in the background, so installing is one tap</li><li>A tidier About screen, with &quot;Show me around again&quot;</li><li>Uses less data while the app is open</li></ul><p>Updating keeps all your goals, streaks and keepsakes.</p><p class="meta"><a href="/owo/planner-app/">OWO Planner page</a> · <a href="https://github.com/StarScientist7/owo-planner/releases/tag/v2.0">on GitHub</a></p></article><article class="rel buzz" id="buzz-v2-0" data-app="buzz"><div class="rh"><img src="/owo/icons/buzz.svg" alt=""><div><b>OWO Buzz v2.0</b><span>4 Dec 2026 · <span data-t="1796369463000"></span></span></div></div><h3>Meet OWO 🌙</h3><p>A sleepy little character now lives at the top of Buzz, wearing a lavender sleep mask. He dozes, practises buzzing with his pocket watch, counts sheep, stargazes at night and stretches with a cup of tea in the morning. Set a buzz and he cheers; remove one and he&#x27;s happy about the extra sleep. <b>Tap him</b> to say hi, or <b>pick him up and drop him</b>. He never shows up on the buzz screen, so it stays dim and calm.</p><ul><li><b>A short tour</b> on first open, plus occasional &quot;did you know?&quot; tips</li><li><b>Smarter updates:</b> on free Wi-Fi the next update downloads in the background, so installing is one tap</li><li>A tidier About screen</li><li>Uses less data while the app is open</li></ul><p>Updating keeps all your buzzes.</p><p class="meta"><a href="/owo/buzz/">OWO Buzz page</a> · <a href="https://github.com/StarScientist7/owo-buzz/releases/tag/v2.0">on GitHub</a></p></article><article class="rel tik" id="tik-v2-0" data-app="tik"><div class="rh"><img src="/owo/icons/tik.svg" alt=""><div><b>OWO TIK v2.0</b><span>3 Dec 2026 · <span data-t="1796338860000"></span></span></div></div><h3>Meet OWO 👋</h3><p>A little character now lives at the top of TIK. He hums, naps at night, DJs, takes photos and looks at your favourite downloads on a hologram. He reacts when you paste a link, says &quot;enjoy your song 🎧&quot; when a download lands, celebrates every 5th download, and shares a fun fact if you&#x27;re idle. <b>Tap him</b> to say hi, or <b>pick him up and drop him</b>.</p><ul><li><b>A short tour</b> on first launch, plus occasional &quot;did you know?&quot; tips</li><li><b>Sounds</b> for paste, saved and failed (quiet on silent; switch off in About)</li><li><b>Smarter updates:</b> on free Wi-Fi the next update downloads in the background, so installing is one tap. yt-dlp now keeps itself fresh too</li><li><b>Songs on your shelf show their cover art</b></li><li>Files you deleted from the gallery no longer linger on the shelf</li><li>A more colourful &quot;your lab&quot; card, a white record on dark mode, and a simpler love tracker</li><li>Uses less data while the app is open</li></ul><p>Pick <b>arm64-v8a</b> (most phones) or <b>armeabi-v7a</b> (older 32-bit phones). Updating keeps all your data.</p><p class="meta"><a href="/owo/tik/">OWO TIK page</a> · <a href="https://github.com/StarScientist7/owo-tik/releases/tag/v2.0">on GitHub</a></p></article><article class="rel sentinel" id="sentinel-v1-3" data-app="sentinel"><div class="rh"><img src="/owo/icons/sentinel.svg" alt=""><div><b>OWO Sentinel v1.3</b><span>3 Dec 2026 · <span data-t="1796294716000"></span></span></div></div><h3>v1.3</h3><ul><li><b>The love tracker ♥</b> in About: how many phones are using OWO Sentinel right now, and how many have ever used it. Counted anonymously (a random ID, no name, number or location). See <b>Privacy</b> in the README for exactly what&#x27;s sent.</li></ul><p>Updating keeps all your data.</p><p class="meta"><a href="/owo/sentinel/">OWO Sentinel page</a> · <a href="https://github.com/StarScientist7/owo-sentinel/releases/tag/v1.3">on GitHub</a></p></article><article class="rel planner" id="planner-v1-7" data-app="planner"><div class="rh"><img src="/owo/icons/planner.svg" alt=""><div><b>OWO Planner v1.7</b><span>3 Dec 2026 · <span data-t="1796294706000"></span></span></div></div><h3>v1.7</h3><ul><li><b>The love tracker ♥</b> in About: how many phones are using OWO Planner right now, and how many have ever used it. Counted anonymously (a random ID, no name, number or location). See <b>Privacy</b> in the README for exactly what&#x27;s sent.</li></ul><p>Updating keeps all your data.</p><p class="meta"><a href="/owo/planner-app/">OWO Planner page</a> · <a href="https://github.com/StarScientist7/owo-planner/releases/tag/v1.7">on GitHub</a></p></article><article class="rel volt" id="volt-v1-8" data-app="volt"><div class="rh"><img src="/owo/icons/volt.svg" alt=""><div><b>OWO Volt v1.8</b><span>3 Dec 2026 · <span data-t="1796294696000"></span></span></div></div><h3>v1.8</h3><ul><li><b>The love tracker ♥</b> in About: how many phones are using OWO VOLT right now, and how many have ever used it. Counted anonymously (a random ID, no name, number or location). See <b>Privacy</b> in the README for exactly what&#x27;s sent.</li></ul><p>Updating keeps all your data.</p><p class="meta"><a href="/owo/volt/">OWO Volt page</a> · <a href="https://github.com/StarScientist7/owo-volt/releases/tag/v1.8">on GitHub</a></p></article><article class="rel buzz" id="buzz-v1-9" data-app="buzz"><div class="rh"><img src="/owo/icons/buzz.svg" alt=""><div><b>OWO Buzz v1.9</b><span>3 Dec 2026 · <span data-t="1796294682000"></span></span></div></div><h3>v1.9</h3><ul><li><b>The love tracker ♥</b> in About: how many phones are using OWO BUZZ right now, and how many have ever used it. Counted anonymously (a random ID, no name, number or location). See <b>Privacy</b> in the README for exactly what&#x27;s sent.</li></ul><p>Updating keeps all your data.</p><p class="meta"><a href="/owo/buzz/">OWO Buzz page</a> · <a href="https://github.com/StarScientist7/owo-buzz/releases/tag/v1.9">on GitHub</a></p></article><article class="rel tik" id="tik-v1-9" data-app="tik"><div class="rh"><img src="/owo/icons/tik.svg" alt=""><div><b>OWO TIK v1.9</b><span>3 Dec 2026 · <span data-t="1796294673000"></span></span></div></div><h3>v1.9</h3><ul><li><b>The love tracker ♥</b> in About: how many phones are using OWO TIK right now, and how many have ever used it. Counted anonymously (a random ID, no name, number or location). See <b>Privacy</b> in the README for exactly what&#x27;s sent.</li></ul><p>Pick arm64-v8a (most phones) or armeabi-v7a (older 32-bit phones) below. Updating keeps all your data.</p><p class="meta"><a href="/owo/tik/">OWO TIK page</a> · <a href="https://github.com/StarScientist7/owo-tik/releases/tag/v1.9">on GitHub</a></p></article><article class="rel tik" id="tik-v1-8" data-app="tik"><div class="rh"><img src="/owo/icons/tik.svg" alt=""><div><b>OWO TIK v1.8</b><span>3 Dec 2026 · <span data-t="1796292707000"></span></span></div></div><h3>v1.8</h3><ul><li><b>The love tracker ♥</b> in About: how many phones are using OWO TIK right now, and how many have ever used it. Counted anonymously (a random ID, no name, no number, no account).</li></ul><p>Pick arm64-v8a (most phones) or armeabi-v7a (older 32-bit phones) below. Updating keeps all your data.</p><p class="meta"><a href="/owo/tik/">OWO TIK page</a> · <a href="https://github.com/StarScientist7/owo-tik/releases/tag/v1.8">on GitHub</a></p></article><article class="rel sentinel" id="sentinel-v1-2" data-app="sentinel"><div class="rh"><img src="/owo/icons/sentinel.svg" alt=""><div><b>OWO Sentinel v1.2</b><span>2 Dec 2026 · <span data-t="1796220037000"></span></span></div></div><h3>v1.2</h3><p>First public release.</p><ul><li>Watches your SIM cards; a new SIM means an SMS to your trusted number with the phone&#x27;s location, then reports for 24 hours.</li><li>Text OWO LOCATE and your PIN to the phone to find it.</li><li>Security-document look, light and dark.</li><li>Updates itself from now on.</li></ul><p>Download the APK below. Android 11 or newer.</p><p class="meta"><a href="/owo/sentinel/">OWO Sentinel page</a> · <a href="https://github.com/StarScientist7/owo-sentinel/releases/tag/v1.2">on GitHub</a></p></article><article class="rel buzz" id="buzz-v1-8" data-app="buzz"><div class="rh"><img src="/owo/icons/buzz.svg" alt=""><div><b>OWO Buzz v1.8</b><span>2 Dec 2026 · <span data-t="1796217938000"></span></span></div></div><h3>v1.8</h3><ul><li><b>Support OWO ♥</b> in About: a tip by MTN Mobile Money (0780 449828). One tap copies the number and opens the MoMo menu.</li></ul><p>Download the APK below. Updating keeps all your data.</p><p class="meta"><a href="/owo/buzz/">OWO Buzz page</a> · <a href="https://github.com/StarScientist7/owo-buzz/releases/tag/v1.8">on GitHub</a></p></article><article class="rel tik" id="tik-v1-7" data-app="tik"><div class="rh"><img src="/owo/icons/tik.svg" alt=""><div><b>OWO TIK v1.7</b><span>2 Dec 2026 · <span data-t="1796217930000"></span></span></div></div><h3>v1.7</h3><ul><li><b>Support OWO ♥</b> in About: a tip by MTN Mobile Money (0780 449828). One tap copies the number and opens the MoMo menu.</li></ul><p>Pick arm64-v8a (most phones) or armeabi-v7a (older 32-bit phones) below. Updating keeps all your data.</p><p class="meta"><a href="/owo/tik/">OWO TIK page</a> · <a href="https://github.com/StarScientist7/owo-tik/releases/tag/v1.7">on GitHub</a></p></article><article class="rel volt" id="volt-v1-7" data-app="volt"><div class="rh"><img src="/owo/icons/volt.svg" alt=""><div><b>OWO Volt v1.7</b><span>2 Dec 2026 · <span data-t="1796217889000"></span></span></div></div><h3>v1.7</h3><ul><li><b>Support OWO ♥</b> in About: a tip by MTN Mobile Money (0780 449828). One tap copies the number and opens the MoMo menu.</li></ul><p>Download the APK below. Updating keeps all your data.</p><p class="meta"><a href="/owo/volt/">OWO Volt page</a> · <a href="https://github.com/StarScientist7/owo-volt/releases/tag/v1.7">on GitHub</a></p></article><article class="rel planner" id="planner-v1-6" data-app="planner"><div class="rh"><img src="/owo/icons/planner.svg" alt=""><div><b>OWO Planner v1.6</b><span>2 Dec 2026 · <span data-t="1796217877000"></span></span></div></div><h3>v1.6</h3><ul><li><b>Support OWO ♥</b> in About: a tip by MTN Mobile Money (0780 449828). One tap copies the number and opens the MoMo menu.</li></ul><p>Download the APK below. Updating keeps all your data.</p><p class="meta"><a href="/owo/planner-app/">OWO Planner page</a> · <a href="https://github.com/StarScientist7/owo-planner/releases/tag/v1.6">on GitHub</a></p></article><article class="rel buzz" id="buzz-v1-7" data-app="buzz"><div class="rh"><img src="/owo/icons/buzz.svg" alt=""><div><b>OWO Buzz v1.7</b><span>2 Dec 2026 · <span data-t="1796216778000"></span></span></div></div><h3>v1.7</h3><p>First public release.</p><ul><li>Vibration only, never a sound. For meetings, class and church.</li><li>Big thin watch-face times, waveforms, quick picks (+15 min … +2 h).</li><li>Dim buzz screen with ripples in step with the vibration; big Stop / Snooze.</li><li>TECNO / Infinix / itel: a banner helps you switch off HiOS &quot;Background power saving&quot;, which otherwise delays alarms while locked.</li><li><b>Updates itself</b> from now on.</li></ul><p>Download <b>OWO-BUZZ-v1.7.apk</b> below. Android 8 or newer.</p><p class="meta"><a href="/owo/buzz/">OWO Buzz page</a> · <a href="https://github.com/StarScientist7/owo-buzz/releases/tag/v1.7">on GitHub</a></p></article><article class="rel tik" id="tik-v1-6" data-app="tik"><div class="rh"><img src="/owo/icons/tik.svg" alt=""><div><b>OWO TIK v1.6</b><span>2 Dec 2026 · <span data-t="1796216763000"></span></span></div></div><h3>v1.6</h3><ul><li><b>Updates itself:</b> OWO TIK now tells you when a new version is out, picks the right file for your phone and installs it in a couple of taps.</li><li>About has a <b>Check for updates</b> button.</li></ul><p>Pick <b>arm64-v8a</b> (most phones) or <b>armeabi-v7a</b> (older 32-bit phones) below. Updating keeps your history and queue.</p><p class="meta"><a href="/owo/tik/">OWO TIK page</a> · <a href="https://github.com/StarScientist7/owo-tik/releases/tag/v1.6">on GitHub</a></p></article><article class="rel volt" id="volt-v1-6" data-app="volt"><div class="rh"><img src="/owo/icons/volt.svg" alt=""><div><b>OWO Volt v1.6</b><span>2 Dec 2026 · <span data-t="1796216716000"></span></span></div></div><h3>v1.6</h3><ul><li><b>Updates itself:</b> OWO Volt now tells you when a new version is out and installs it in a couple of taps.</li><li>About has a <b>Check for updates</b> button.</li></ul><p>Download <b>OWO-VOLT-v1.6.apk</b> below. Updating keeps your settings and outage log.</p><p class="meta"><a href="/owo/volt/">OWO Volt page</a> · <a href="https://github.com/StarScientist7/owo-volt/releases/tag/v1.6">on GitHub</a></p></article><article class="rel planner" id="planner-v1-5" data-app="planner"><div class="rh"><img src="/owo/icons/planner.svg" alt=""><div><b>OWO Planner v1.5</b><span>2 Dec 2026 · <span data-t="1796216706000"></span></span></div></div><h3>v1.5</h3><ul><li><b>Updates itself:</b> from now on, OWO Planner tells you when a new version is out and installs it in a couple of taps. No more hunting on GitHub.</li><li>About has a <b>Check for updates</b> button.</li></ul><p>Download <b>OWO-PLANNER-v1.5.apk</b> below. Updating keeps your goals and keepsakes.</p><p class="meta"><a href="/owo/planner-app/">OWO Planner page</a> · <a href="https://github.com/StarScientist7/owo-planner/releases/tag/v1.5">on GitHub</a></p></article><article class="rel tik" id="tik-v1-5" data-app="tik"><div class="rh"><img src="/owo/icons/tik.svg" alt=""><div><b>OWO TIK v1.5</b><span>2 Dec 2026 · <span data-t="1796209700000"></span></span></div></div><h3>v1.5</h3><ul><li><b>New look:</b> video is a film strip that rolls, audio a vinyl record that spins with its cover (the tonearm shows progress), and a picture a Polaroid that develops.</li><li><b>Preview</b> shows the real thumbnail and how much data it will use, in big type.</li><li><b>Your shelf:</b> recent downloads with real thumbnails. Tap to open.</li><li>Follows your phone&#x27;s <b>light / dark</b> mode. New <b>About</b> page.</li></ul><p>Pick <b>arm64-v8a</b> (most phones) or <b>armeabi-v7a</b> (older 32-bit phones). Updating from v1.3 keeps your history and queue.</p><p class="meta"><a href="/owo/tik/">OWO TIK page</a> · <a href="https://github.com/StarScientist7/owo-tik/releases/tag/v1.5">on GitHub</a></p></article><article class="rel planner" id="planner-v1-4" data-app="planner"><div class="rh"><img src="/owo/icons/planner.svg" alt=""><div><b>OWO Planner v1.4</b><span>2 Dec 2026 · <span data-t="1796208213000"></span></span></div></div><h3>v1.4</h3><ul><li><b>Gentle sounds:</b> a pencil tap for steps, a marimba chime for finished goals, a bell arpeggio for new keepsakes, and a soft swoosh for delete. All synthesised from scratch, quiet on silent, and switchable in About.</li><li>About now links to the source code.</li></ul><p>Download <b>OWO-PLANNER-v1.4.apk</b> below. Updating from v1.3 keeps your goals and keepsakes.</p><p class="meta"><a href="/owo/planner-app/">OWO Planner page</a> · <a href="https://github.com/StarScientist7/owo-planner/releases/tag/v1.4">on GitHub</a></p></article><article class="rel volt" id="volt-v1-5" data-app="volt"><div class="rh"><img src="/owo/icons/volt.svg" alt=""><div><b>OWO Volt v1.5</b><span>2 Dec 2026 · <span data-t="1796208194000"></span></span></div></div><h3>v1.5</h3><ul><li><b>New look:</b> a dark instrument panel with an analogue battery meter (the needle swings in on a spring), amber accents and the B612 cockpit font.</li><li><b>Lightning when something electrical happens:</b> a strike when you plug in, sparks at the needle while charging, a storm behind the panels during a power cut.</li><li><b>Power cuts:</b> every unplug asks <i>&quot;Was that a power cut?&quot;</i> No answer in 5 minutes counts as one, except right after the <i>battery full</i> alarm. Tap a log entry to remove it.</li><li><b>About</b> page.</li></ul><p>Download <b>OWO-VOLT-v1.5.apk</b> below. Android 10 or newer. Updating from v1.1 keeps your settings and log.</p><p class="meta"><a href="/owo/volt/">OWO Volt page</a> · <a href="https://github.com/StarScientist7/owo-volt/releases/tag/v1.5">on GitHub</a></p></article><article class="rel planner" id="planner-v1-3" data-app="planner"><div class="rh"><img src="/owo/icons/planner.svg" alt=""><div><b>OWO Planner v1.3</b><span>2 Dec 2026 · <span data-t="1796204579000"></span></span></div></div><h3>v1.3</h3><p>First public release.</p><ul><li>Short-term and long-term goals with target dates</li><li>Steps that fill a progress ring</li><li>Repeating goals (daily / weekly / monthly) with 🔥 streaks</li><li>20 collectable keepsakes for discipline</li><li>Light and dark paper theme</li></ul><p>Download <b>OWO-PLANNER-v1.3.apk</b> below. Android 10 or newer.</p><p class="meta"><a href="/owo/planner-app/">OWO Planner page</a> · <a href="https://github.com/StarScientist7/owo-planner/releases/tag/v1.3">on GitHub</a></p></article><article class="rel volt" id="volt-v1-1" data-app="volt"><div class="rh"><img src="/owo/icons/volt.svg" alt=""><div><b>OWO Volt v1.1</b><span>30 Nov 2026 · <span data-t="1796049272000"></span></span></div></div><h3>v1.1</h3><p>⚡ <b>The storm update</b></p><ul><li><b>Real lightning in the background:</b> jagged bolts with forks strike down the screen every 5–14 s, and the whole sky flashes in your theme&#x27;s colour</li><li><b>Lightning on the title:</b> bolts crackle across &quot;OWO//VOLT&quot; with white-hot flashes and the odd double strike</li><li>Both follow your theme and switch off in <b>STILL</b> mode to save battery</li></ul><p>Updating from v1.0: install over it. Your settings stay, and the keep-alive reconnects by itself after a few seconds.</p><p>Signing certificate SHA-256: `bb5e2a18dea777ca35707161505b7f2f9f3a2235a2d6de090b5f8d245d8e1807`</p><p class="meta"><a href="/owo/volt/">OWO Volt page</a> · <a href="https://github.com/StarScientist7/owo-volt/releases/tag/v1.1">on GitHub</a></p></article><article class="rel volt" id="volt-v1-0" data-app="volt"><div class="rh"><img src="/owo/icons/volt.svg" alt=""><div><b>OWO Volt v1.0</b><span>30 Nov 2026 · <span data-t="1796048699000"></span></span></div></div><h3>v1.0</h3><p>First release of <b>OWO VOLT</b> ⚡: one APK for all phones, Android 10+.</p><ul><li>🔌 <b>Unplug alarm</b> at 100% (adjustable), spoken by a neural voice that works offline</li><li>⚡ <b>Power-cut timer</b>: notices when the charger loses power, times the outage, keeps a weekly log</li><li>🚨 <b>Anti-theft</b>: charger pulled while locked → harsh siren, strobe and flash, <b>front camera films the thief</b>; only your unlock stops it (it asks you to arm it every time you plug in)</li><li>🔋 low (20/10%) and 🌡 hot (45 °C) warnings, live mA / W / temperature gauge, 5 themes</li></ul><p>1. Allow notifications.</p><p>2. Tap the banner → <b>Accessibility → OWO VOLT keep-alive → ON</b>. It reads nothing; it just stops phones like TECNO / Infinix / itel freezing the app.</p><p>3. Anti-theft needs a PIN, pattern or password screen lock, plus camera and microphone permission.</p><p>Signing certificate SHA-256: `bb5e2a18dea777ca35707161505b7f2f9f3a2235a2d6de090b5f8d245d8e1807` (same key as OWO TIK)</p><p class="meta"><a href="/owo/volt/">OWO Volt page</a> · <a href="https://github.com/StarScientist7/owo-volt/releases/tag/v1.0">on GitHub</a></p></article><article class="rel tik" id="tik-v1-3" data-app="tik"><div class="rh"><img src="/owo/icons/tik.svg" alt=""><div><b>OWO TIK v1.3</b><span>30 Nov 2026 · <span data-t="1796031992000"></span></span></div></div><h3>v1.3</h3><p>First public release of <b>OWO TIK</b> 🎉</p><ul><li><b>`arm64-v8a`</b>: almost every phone from the last ~6 years. Pick this one if unsure.</li><li><b>`armeabi-v7a`</b>: older 32-bit phones.</li></ul><p>Android 10+. First launch takes a few seconds while the engine unpacks. If downloads fail, tap <b>UPDATE yt-dlp</b> first.</p><ul><li>Data-cost preview before every download, with LOWER quality</li><li>Video (≤1080p MP4) · MP3 with cover art · full-quality pictures</li><li>Queue for unmetered Wi-Fi, resumes half-finished downloads</li><li>&quot;Already downloaded&quot; warning, live progress with speed/ETA, ▶ OPEN when done</li><li>5 theme packs with a live animated background</li></ul><p>On TECNO / Infinix / itel phones: <b>App info → Battery → No restrictions</b> so the queue isn&#x27;t killed.</p><p>Signing certificate SHA-256: `bb5e2a18dea777ca35707161505b7f2f9f3a2235a2d6de090b5f8d245d8e1807`</p><p class="meta"><a href="/owo/tik/">OWO TIK page</a> · <a href="https://github.com/StarScientist7/owo-tik/releases/tag/v1.3">on GitHub</a></p></article><article class="rel match" id="match-centre-v0-1-beta" data-app="match-centre"><div class="rh"><img src="/owo/icons/match-centre.svg" alt=""><div><b>OWO Match Centre v0.1-beta</b><span>27 Nov 2026 · <span data-t="1795783035000"></span></span></div></div><h3>v0.1-beta</h3><p>First public beta. Pick your download in the README: Windows 10/11 or Linux (64-bit).</p><p class="meta"><a href="/owo/match-centre/">OWO Match Centre page</a> · <a href="https://github.com/StarScientist7/DLS-match-centre/releases/tag/v0.1-beta">on GitHub</a></p></article>
+  <footer>Made by STAR (Primeline) · <a href="/owo/">All OWO apps</a> · <a href="/owo/about/">About</a> · <a href="/owo/contact/">Contact</a><br>Phone apps open source on <a href="https://github.com/StarScientist7">GitHub</a> · GPL-3.0 · <a href="/owo/privacy/">Privacy</a></footer>
+</div>
+<script>
+  // Anonymous visit counts for the OWO stats dashboard (same Firebase project as the apps' love tracker).
+  // One row per browser per day: page loads, where from, device, country guess (time zone), apps opened, downloads tapped.
+  window.owoVisit = (() => {
+    const DB = "https://owo-stats-default-rtdb.europe-west1.firebasedatabase.app";
+    const KEY = "AIzaSyCLVbj9ldx5mRm_Bxtjl1fmqnthWth8ZNc";
+    const WHERE = location.hostname === "starscientist7.github.io" ? "owo" : "dev";
+    const LS = localStorage, P = "owo-visit-";
+    const ZONES = { "Africa/Kampala": "UG", "Africa/Nairobi": "KE", "Africa/Dar_es_Salaam": "TZ", "Africa/Kigali": "RW", "Africa/Juba": "SS",
+      "Africa/Kinshasa": "CD", "Africa/Lubumbashi": "CD", "Africa/Addis_Ababa": "ET", "Africa/Mogadishu": "SO", "Africa/Bujumbura": "BI",
+      "Africa/Lagos": "NG", "Africa/Accra": "GH", "Africa/Johannesburg": "ZA", "Africa/Cairo": "EG", "Africa/Lusaka": "ZM",
+      "Africa/Harare": "ZW", "Africa/Khartoum": "SD", "Europe/London": "GB", "Asia/Kolkata": "IN", "Asia/Calcutta": "IN", "Asia/Dubai": "AE" };
+    const day = new Intl.DateTimeFormat("en-CA", { timeZone: "Africa/Kampala", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
+    const tz = (Intl.DateTimeFormat().resolvedOptions().timeZone || "");
+    const country = ZONES[tz] || (tz.startsWith("America/") && /New_York|Chicago|Denver|Los_Angeles|Phoenix|Detroit/.test(tz) ? "US" : "") ||
+      ((navigator.language || "").split("-")[1] || "?").toUpperCase().slice(0, 3);
+    const ua = navigator.userAgent;
+    const device = /Android/i.test(ua) ? "android" : /iPhone|iPad|iPod/i.test(ua) ? "iphone" : "computer";
+    // Where the visitor came from, detected automatically (one link for everyone, nothing to tag):
+    // 1) apps that open links in their own built-in browser say so in the user agent;
+    // 2) otherwise the referrer: a website, or android-app://<package> when an Android app opened the link.
+    let from = "direct";
+    const INAPP = [[/Instagram/i, "instagram"], [/FBAN|FBAV|FB_IAB|FBIOS/i, "facebook"], [/MessengerForiOS|Orca-Android|FB_IAB\/Orca/i, "messenger"],
+      [/musical_ly|BytedanceWebview|TikTok|trill_/i, "tiktok"], [/Snapchat/i, "snapchat"], [/LinkedInApp/i, "linkedin"],
+      [/Twitter|TwitterAndroid/i, "x"], [/Telegram/i, "telegram"], [/Pinterest/i, "pinterest"], [/ Line\//i, "line"],
+      [/WhatsApp/i, "whatsapp"], [/GSA\/|GoogleApp/i, "google-app"]];
+    const APPS = { "com.whatsapp": "whatsapp", "com.whatsapp.w4b": "whatsapp", "com.instagram.android": "instagram",
+      "com.facebook.katana": "facebook", "com.facebook.lite": "facebook", "com.facebook.orca": "messenger", "com.facebook.mlite": "messenger",
+      "com.zhiliaoapp.musically": "tiktok", "com.ss.android.ugc.trill": "tiktok", "com.snapchat.android": "snapchat",
+      "com.twitter.android": "x", "org.telegram.messenger": "telegram", "com.linkedin.android": "linkedin",
+      "com.google.android.gm": "gmail", "com.google.android.googlequicksearchbox": "google-app", "com.android.chrome": "chrome" };
+    const HOSTS = [[/(^|\.)wa\.me$|whatsapp/i, "whatsapp"], [/instagram\.com$/i, "instagram"], [/facebook\.com$|fb\.me$/i, "facebook"],
+      [/tiktok\.com$/i, "tiktok"], [/^t\.co$|(^|\.)x\.com$|twitter\.com$/i, "x"], [/t\.me$|telegram/i, "telegram"],
+      [/(^|\.)google\./i, "google"], [/youtube\.com$/i, "youtube"], [/github\.com$/i, "github"], [/linkedin\.com$|lnkd\.in$/i, "linkedin"]];
+    const hit = INAPP.find(([re]) => re.test(ua));
+    if (hit) from = hit[1];
+    else try {
+      const ref = document.referrer || "";
+      if (ref.startsWith("android-app://")) { const pkg = ref.slice(14).split("/")[0]; from = APPS[pkg] || ("app:" + pkg).slice(0, 40); }
+      else if (ref) { const h = new URL(ref).hostname.replace(/^www\.|^m\.|^l\.|^lm\./, "");
+        if (h && h !== location.hostname) from = ((HOSTS.find(([re]) => re.test(h)) || [])[1] || h).slice(0, 40); }
+    } catch (e) {}
+    // 3) no referrer at all: WhatsApp (and Telegram, SMS) hide themselves, but their taps open a brand-new tab
+    //    (history 1); typing or a bookmark usually starts from the browser's home page (history 2+). Tested 2026-12-08.
+    if (from === "direct") from = history.length <= 1 ? "chat-app" : "typed";
+    // today's row, kept in this browser so later events add to it
+    let row = JSON.parse(LS.getItem(P + "row") || "null");
+    const firstEver = !LS.getItem(P + "seen");
+    if (!row || row.day !== day) row = { day, n: 0, r: from, o: [], k: [], f: firstEver };
+    row.n = Math.min(row.n + 1, 1000);
+    LS.setItem(P + "seen", "1");
+    const save = () => LS.setItem(P + "row", JSON.stringify(row));
+    save();
+
+    async function token() {
+      const t = JSON.parse(LS.getItem(P + "auth") || "null");
+      if (t && t.until > Date.now()) return t;
+      let r, j;
+      if (t && t.refresh) {
+        r = await fetch("https://securetoken.googleapis.com/v1/token?key=" + KEY, { method: "POST",
+          headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: "grant_type=refresh_token&refresh_token=" + encodeURIComponent(t.refresh) });
+        if (r.ok) { j = await r.json(); j = { idToken: j.id_token, localId: j.user_id, refreshToken: j.refresh_token, expiresIn: j.expires_in }; }
+      }
+      if (!j) {
+        r = await fetch("https://identitytoolkit.googleapis.com/v1/accounts:signUp?key=" + KEY, { method: "POST",
+          headers: { "Content-Type": "application/json" }, body: '{"returnSecureToken":true}' });
+        if (!r.ok) throw new Error("auth " + r.status);
+        j = await r.json();
+      }
+      const out = { id: j.idToken, uid: j.localId, refresh: j.refreshToken, until: Date.now() + (Number(j.expiresIn || 3600) - 120) * 1000 };
+      LS.setItem(P + "auth", JSON.stringify(out));
+      return out;
+    }
+    let busy = Promise.resolve();
+    function send(keepalive) {
+      busy = busy.then(async () => {
+        const t = await token();
+        const body = { n: row.n, r: row.r, d: device, c: country, o: row.o.join(",").slice(0, 80), k: row.k.join(",").slice(0, 80), f: !!row.f, t: { ".sv": "timestamp" } };
+        await fetch(`${DB}/web/${WHERE}/days/${day}/${t.uid}.json?print=silent&auth=${t.id}`, { method: "PUT", keepalive, body: JSON.stringify(body) });
+      }).catch(() => {});
+      return busy;
+    }
+    const add = (list, id) => { if (!row[list].includes(id)) { row[list].push(id); save(); send(list === "k"); } };
+    const REPOS = { "owo-planner": "planner", "owo-volt": "volt", "owo-tik": "tik", "owo-buzz": "buzz", "owo-sentinel": "sentinel", "owo-drop": "drop", "DLS-match-centre": "match" };
+    document.addEventListener("click", e => {
+      const a = e.target.closest("a[href*='/releases/latest/download/']");
+      const m = a && a.href.match(/StarScientist7\/([^/]+)\/releases/);
+      if (m && REPOS[m[1]]) add("k", REPOS[m[1]]);
+    }, true);
+    send(false);
+    // "Message STAR": the same letterbox the apps use (one message a minute per browser; STAR's phone rings)
+    async function message(m, r) {
+      const t = await token(), at = Date.now(), now = { ".sv": "timestamp" };
+      const body = { [`feedback/${t.uid}_${at}`]: { p: "owo-web", m: m.slice(0, 1000), r: r.slice(0, 120), v: "web", c: country, d: device, t: now },
+        [`fbLast/${t.uid}`]: now, fbPing: now };
+      const res = await fetch(`${DB}/.json?print=silent&auth=${t.id}`, { method: "PATCH", body: JSON.stringify(body) });
+      if (!res.ok) throw new Error(res.status === 401 || res.status === 403 ? "wait" : "net");
+    }
+    // STAR's replies to a message sent from this browser (replies/<uid>, only this browser can read them):
+    // shown on any OWO page, one at a time, and counted as read only once "Thanks, OWO" is tapped
+    const RS = P + "rseen";
+    function showReply(r, k, next) {
+      if (!document.getElementById("owo-reply-css")) document.head.insertAdjacentHTML("beforeend", `<style id="owo-reply-css">
+.owo-reply{position:fixed;inset:0;z-index:99;display:flex;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.35);padding:12px;animation:owoRf .25s}
+.owo-reply>div{width:100%;max-width:460px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:24px;padding:22px 20px 18px;box-shadow:0 18px 50px rgba(0,0,0,.25);animation:owoRu .3s}
+.owo-reply h3{margin:0;font:500 28px/1.15 var(--serif);color:var(--accent)}
+.owo-reply .q{margin:12px 0 0;font-size:14px;color:var(--muted)} .owo-reply .m{margin:14px 0 0;font-size:17px;line-height:1.5;white-space:pre-wrap}
+.owo-reply button{margin-top:20px;width:100%;padding:13px;border:0;border-radius:999px;background:var(--btn);color:var(--btn-ink);font:600 16px var(--sans);cursor:pointer}
+@keyframes owoRf{from{opacity:0}} @keyframes owoRu{from{transform:translateY(40px)}}</style>`);
+      const box = document.createElement("div"); box.className = "owo-reply";
+      box.innerHTML = '<div role="dialog" aria-label="STAR replied"><h3>STAR replied \u2665</h3><p class="q"></p><p class="m"></p><button type="button">Thanks, OWO</button></div>';
+      const q = box.querySelector(".q"); if (r.q) q.textContent = "You wrote: \u201c" + r.q + "\u201d"; else q.remove();
+      box.querySelector(".m").textContent = r.m || "";
+      box.querySelector("button").onclick = () => {
+        const seen = JSON.parse(LS.getItem(RS) || "[]"); if (!seen.includes(k)) seen.push(k);
+        LS.setItem(RS, JSON.stringify(seen.slice(-50))); box.remove(); next();
+      };
+      document.body.appendChild(box);
+    }
+    busy.then(async () => {
+      const t = await token();
+      const res = await fetch(`${DB}/replies/${t.uid}.json?auth=${t.id}`);
+      const all = res.ok ? (await res.json()) || {} : {}, seen = JSON.parse(LS.getItem(RS) || "[]");
+      const todo = Object.keys(all).filter(k => !seen.includes(k)).sort();
+      const next = () => { const k = todo.shift(); if (k) showReply(all[k], k, next); };
+      next();
+    }).catch(() => {});
+    return { saw: id => add("o", id === "match-centre" ? "match" : id), message };
+  })();
+
+  { const bs = [...document.querySelectorAll(".filters button")];
+    bs.forEach(b => b.addEventListener("click", () => { bs.forEach(x => x.setAttribute("aria-pressed", x === b));
+      document.querySelectorAll(".rel").forEach(r => r.hidden = b.dataset.f && r.dataset.app !== b.dataset.f); })); }
+</script>
+</body>
+</html>
