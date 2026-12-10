@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OWO CONNECT · One inbox for WhatsApp, Instagram, TikTok and more, switch apps in one swipe</title>
+<meta name="description" content="Read and reply to WhatsApp, Instagram, TikTok, Facebook, X and Telegram messages from one inbox, and jump between your apps with one swipe. Free, no ads, messages never leave your phone.">
+<link rel="canonical" href="https://starscientist7.github.io/owo/connect/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OWO apps">
+<meta property="og:title" content="OWO CONNECT · Every chat, one inbox">
+<meta property="og:description" content="Read and reply to WhatsApp, Instagram, TikTok, Facebook, X and Telegram messages from one inbox, and jump between your apps with one swipe. Free, no ads, messages never leave your phone.">
+<meta property="og:url" content="https://starscientist7.github.io/owo/connect/">
+<meta property="og:image" content="https://starscientist7.github.io/owo/og/connect.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F5F3EE" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121214" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../icons/connect.svg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "name": "OWO CONNECT", "url": "https://starscientist7.github.io/owo/connect/", "applicationCategory": "CommunicationApplication", "operatingSystem": "Android 9+", "description": "Read and reply to WhatsApp, Instagram, TikTok, Facebook, X and Telegram messages from one inbox, and jump between your apps with one swipe. Free, no ads, messages never leave your phone.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "downloadUrl": "https://github.com/StarScientist7/owo-connect/releases/latest/download/owo-connect.apk", "image": "https://starscientist7.github.io/owo/icons/connect.svg", "screenshot": "https://starscientist7.github.io/owo/shots/connect.jpg", "author": {"@type": "Person", "name": "STAR (Primeline)", "url": "https://github.com/StarScientist7"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "OWO apps", "item": "https://starscientist7.github.io/owo/"}, {"@type": "ListItem", "position": 2, "name": "OWO CONNECT", "item": "https://starscientist7.github.io/owo/connect/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can I reply to WhatsApp and Instagram messages from one app?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. OWO CONNECT collects your chat notifications into one inbox, and your reply goes out through the real app's own Reply button, just like replying from a notification."}}, {"@type": "Question", "name": "Is it safe? Will WhatsApp ban me?", "acceptedAnswer": {"@type": "Answer", "text": "CONNECT never logs in to your accounts, never asks for passwords and doesn't change the other apps. It only reads the notifications Android shows you, after you allow it, and keeps them on your phone."}}, {"@type": "Question", "name": "How do I switch between apps faster?", "acceptedAnswer": {"@type": "Answer", "text": "Swipe the slim bar on the edge of your screen up or down to jump to your next app instantly, or tap it to see all of them with their unread counts."}}]}]}</script>
+<style>
+  :root {
+    --bg: #F5F3EE; --card: #FFFFFF; --ink: #1D1B19; --muted: #77726B; --line: #E5E0D8;
+    --accent: #B8755C; --btn: #1D1B19; --btn-ink: #FFFFFF;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Noto Serif", serif;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #121214; --card: #1B1B1F; --ink: #EEEAE4; --muted: #9A958E; --line: #2A2A30;
+            --accent: #DDA088; --btn: #EEEAE4; --btn-ink: #121214; }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 var(--sans); }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 28px 18px 60px; }
+  header { padding: 12px 4px 8px; }
+  .kicker { font: 600 12px/1 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+  h1 { font: 500 clamp(40px, 11vw, 64px)/1.02 var(--serif); margin: 10px 0 10px; letter-spacing: -.01em; }
+  h1 em { color: var(--accent); }
+  .lede { font-size: 18px; color: var(--muted); max-width: 34em; margin: 0; }
+  .pills { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 6px; padding: 0; list-style: none; }
+  .pills li { font-size: 14px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); }
+
+  h2 { font: 500 28px/1.2 var(--serif); margin: 44px 4px 14px; }
+  .apps { display: grid; gap: 16px; }
+  .app { --a: #888; --a-ink: #fff; display: grid; grid-template-columns: 1fr 112px; gap: 14px; cursor: pointer;
+         background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 18px; overflow: hidden;
+         transition: border-color .15s, transform .15s; -webkit-tap-highlight-color: transparent; }
+  .app:hover { border-color: var(--a); }
+  .app:active { transform: scale(.995); }
+  .app:focus-visible { outline: 3px solid var(--a); outline-offset: 2px; }
+  .app .top { display: flex; gap: 12px; align-items: center; }
+  .app .icon, .sheet .icon { width: 52px; height: 52px; border-radius: 13px; flex: none; }
+  .app h3 { margin: 0; font: 600 20px/1.2 var(--sans); }
+  .app .tag { margin: 2px 0 0; color: var(--muted); font-size: 14px; }
+  .app > div > ul { margin: 12px 0 14px; padding-left: 18px; font-size: 15px; }
+  .app > div > ul li { margin: 3px 0; }
+  .app .shot { width: 112px; border-radius: 12px; border: 1px solid var(--line); align-self: start; background: var(--bg); }
+  .more-hint { display: inline-block; margin-left: 10px; font-size: 14px; font-weight: 600; color: var(--a); }
+  .dl { display: inline-flex; align-items: center; gap: 10px; padding: 13px 20px; border-radius: 999px;
+        background: var(--a); color: var(--a-ink); font-weight: 650; text-decoration: none; font-size: 16px; }
+  .dl:active { transform: scale(.98); }
+  .dl small { font-weight: 500; opacity: .8; }
+  .meta { display: block; margin-top: 8px; font-size: 13px; color: var(--muted); }
+  .meta a { color: inherit; }
+  .planner  { --a: #6B8C77; }
+  .volt     { --a: #F2A541; --a-ink: #15110A; }
+  .tik      { --a: #FF4A2B; }
+  .buzz     { --a: #7D6BEA; }
+  .sentinel { --a: #2E7D6F; }
+  .match    { --a: #1C7ED6; }
+  .drop     { --a: #C2410C; }
+  .connect  { --a: #5B46F0; --a-ink: #FFFFFF; }
+  @media (prefers-color-scheme: dark) {
+    .planner { --a: #93B7A0; --a-ink: #141318; } .buzz { --a: #A99DFF; --a-ink: #0E1020; }
+    .sentinel { --a: #4FB3A0; --a-ink: #0C1512; } .tik { --a: #FF5A3C; }
+    .match { --a: #4DABF7; --a-ink: #0B1024; }
+    .drop { --a: #FF8A4C; --a-ink: #14324A; }
+    .connect { --a: #8B7BFF; --a-ink: #0B0E17; }
+  }
+  @media (max-width: 420px) { .app { grid-template-columns: 1fr 84px; } .app .shot { width: 84px; } }
+  .app:has(.shot.wide) { grid-template-columns: 1fr; }   /* computer app: the laptop picture sits on top, full width */
+  .app .shot.wide { order: -1; width: 100%; max-width: 380px; justify-self: center; border: 0; border-radius: 0; background: none; }
+  .details { display: none; }
+  .howto { display: block; width: 100%; max-width: 320px; height: auto; aspect-ratio: 9 / 16; margin: 10px auto 4px; border-radius: 16px; background: #14324A; }
+
+  /* Detail sheet: slides up from the bottom on phones, centred card on computers */
+  :where(.sheet) { --a: #888; --a-ink: #fff; }
+  .sheet { border: 0; padding: 0; margin: auto auto 0; width: 100%; max-width: 640px;
+           max-height: 92vh; max-height: 92dvh; border-radius: 24px 24px 0 0; background: var(--card); color: var(--ink);
+           overflow: hidden; }
+  .sheet[open] { display: flex; flex-direction: column; animation: up .25s ease-out; }
+  .sheet::backdrop { background: rgba(10,10,12,.55); }
+  @keyframes up { from { transform: translateY(40px); opacity: 0; } }
+  @media (min-width: 700px) { .sheet { margin: auto; border-radius: 24px; } }
+  .sheet .bar { display: flex; gap: 12px; align-items: center; padding: 18px 18px 14px; border-bottom: 1px solid var(--line); }
+  .sheet .bar h3 { margin: 0; font: 600 21px/1.2 var(--sans); }
+  .sheet .bar p { margin: 2px 0 0; color: var(--muted); font-size: 14px; }
+  .sheet .close { margin-left: auto; flex: none; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line);
+                  background: var(--bg); color: var(--ink); font-size: 22px; line-height: 1; cursor: pointer; }
+  .sheet .body { overflow-y: auto; padding: 4px 20px 20px; -webkit-overflow-scrolling: touch; }
+  .sheet .hero { display: grid; grid-template-columns: 1fr 150px; gap: 18px; align-items: start; margin-top: 16px; }
+  .sheet .hero img { width: 150px; border-radius: 14px; border: 1px solid var(--line); }
+  .sheet .hero:has(.wide) { grid-template-columns: 1fr 240px; } .sheet .hero img.wide { width: 240px; border: 0; border-radius: 0; }
+  .sheet .intro { font: 400 19px/1.45 var(--serif); margin: 0; }
+  @media (max-width: 480px) { .sheet .hero { grid-template-columns: 1fr 110px; } .sheet .hero img { width: 110px; } .sheet .intro { font-size: 17px; }
+    .sheet .hero:has(.wide) { grid-template-columns: 1fr; } .sheet .hero img.wide { width: 100%; max-width: 360px; } }
+  .sheet h4 { margin: 22px 0 4px; font: 650 16px/1.3 var(--sans); }
+  .sheet .body p { margin: 4px 0 0; font-size: 15px; }
+  .sheet .body ul, .sheet .body ol { margin: 6px 0 0; padding-left: 20px; font-size: 15px; }
+  .sheet .body li { margin: 4px 0; }
+  .sheet .fine { margin-top: 18px !important; padding: 12px 14px; border-radius: 14px; background: var(--bg); color: var(--muted); font-size: 14px !important; }
+  .sheet .foot { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; padding: 14px 18px calc(14px + env(safe-area-inset-bottom));
+                 border-top: 1px solid var(--line); }
+  .sheet .foot .meta { margin: 0; }
+  body.locked { overflow: hidden; }
+
+  .steps { counter-reset: s; display: grid; gap: 12px; padding: 0; list-style: none; }
+  .steps li { counter-increment: s; background: var(--card); border: 1px solid var(--line); border-radius: 18px;
+              padding: 16px 16px 16px 62px; position: relative; }
+  .steps li::before { content: counter(s); position: absolute; left: 16px; top: 15px; width: 32px; height: 32px; border-radius: 50%;
+              display: grid; place-items: center; background: var(--btn); color: var(--btn-ink); font-weight: 700; }
+  .steps b { display: block; font-size: 16px; margin-bottom: 2px; }
+  .steps span { color: var(--muted); font-size: 15px; }
+  .screen { display: inline-block; font: 600 13px/1 var(--sans); padding: 5px 9px; border-radius: 8px;
+            background: var(--bg); border: 1px solid var(--line); color: var(--ink); white-space: nowrap; }
+  .sheet .screen { background: var(--card); }
+  .note { background: var(--card); border: 1px dashed var(--line); border-radius: 18px; padding: 16px; font-size: 15px; margin-top: 12px; }
+  .note strong { color: var(--ink); }
+
+  .msg { background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 22px; display: grid; gap: 10px; }
+  .msg p { margin: 0; color: var(--muted); }
+  .msg textarea, .msg input { width: 100%; box-sizing: border-box; font: 16px/1.4 var(--sans); color: var(--ink); background: var(--bg);
+    border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; resize: vertical; }
+  .msg textarea:focus, .msg input:focus { outline: none; border-color: var(--accent); }
+  .msg button { justify-self: center; margin-top: 4px; background: var(--btn); color: var(--btn-ink); border: 0; border-radius: 999px;
+    padding: 12px 26px; font: 600 15px var(--sans); cursor: pointer; }
+  .msg button:disabled { opacity: .5; cursor: default; }
+  .msg a { color: inherit; text-decoration-color: var(--accent); }
+  .msg .note { font-size: 13px; text-align: center; border: 0; padding: 0; background: none; }
+  .support { background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 22px; text-align: center; }
+  .support .num { font: 500 34px/1.2 var(--serif); margin: 6px 0 2px; letter-spacing: .02em; }
+  .support .copy { margin-top: 12px; background: var(--btn); color: var(--btn-ink); border: 0; border-radius: 999px;
+                   padding: 12px 20px; font: 600 15px var(--sans); cursor: pointer; }
+  /* Meet OWO: one mascot per phone app, dressed for its job */
+  .owo-intro { margin: 0 4px 14px; color: var(--muted); font-size: 16px; max-width: 36em; }
+  .owos { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+  .owo { all: unset; box-sizing: border-box; cursor: pointer; display: flex; flex-direction: column; align-items: center; text-align: center;
+         background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 10px 8px 14px; -webkit-tap-highlight-color: transparent;
+         transition: border-color .15s, transform .15s; }
+  .owo:hover { border-color: var(--a); }
+  .owo:active { transform: scale(.98); }
+  .owo:focus-visible { outline: 3px solid var(--a); outline-offset: 2px; }
+  .owo .pic { width: 100%; max-width: 110px; aspect-ratio: 1; border-radius: 16px; background: var(--t); display: grid; place-items: center; overflow: hidden; }
+  .owo img { width: 100%; animation: bob 2.6s ease-in-out infinite; }
+  .owo:nth-child(2) img { animation-delay: -.5s; } .owo:nth-child(3) img { animation-delay: -1s; }
+  .owo:nth-child(4) img { animation-delay: -1.5s; } .owo:nth-child(5) img { animation-delay: -2s; }
+  @keyframes bob { 50% { transform: translateY(-4px); } }
+  @media (prefers-reduced-motion: reduce) { .owo img { animation: none; } }
+  .owo b { display: block; margin-top: 8px; font: 650 14px/1.2 var(--sans); }
+  .owo small { display: block; margin-top: 2px; font-size: 12px; font-weight: 600; color: var(--a); }
+  .owo span { display: block; margin-top: 6px; font-size: 13px; line-height: 1.35; color: var(--muted); }
+  @media (max-width: 640px) {
+    .owos { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 46%; overflow-x: auto; scroll-snap-type: x mandatory;
+            margin: 0 -18px; padding: 2px 18px 8px; scrollbar-width: none; }
+    .owos::-webkit-scrollbar { display: none; }
+    .owo { scroll-snap-align: start; }
+  }
+  /* Will it work on your phone? (worked out in the browser, nothing sent) */
+  .checker { background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 20px; }
+  .ck-dev { font: 500 24px/1.25 var(--serif); }
+  .ck-sub { margin-top: 4px; color: var(--muted); font-size: 14px; }
+  .ck-list { list-style: none; padding: 0; margin: 14px 0 0; display: grid; gap: 8px; }
+  .ck-list li { display: flex; gap: 12px; align-items: center; padding: 10px 12px; border-radius: 14px; background: var(--bg); cursor: pointer; }
+  .ck-list img { width: 34px; height: 34px; border-radius: 9px; flex: none; }
+  .ck-list b { display: block; font: 600 15px/1.25 var(--sans); }
+  .ck-list span { display: block; font-size: 13.5px; color: var(--muted); }
+  .ck-list .v { margin-left: auto; flex: none; font: 700 13px/1 var(--sans); padding: 6px 10px; border-radius: 999px; white-space: nowrap; }
+  .ck-list .ok { background: #2E7D4F22; color: #2E7D4F; } .ck-list .no { background: #C0392B1F; color: #C0392B; } .ck-list .maybe { background: var(--line); color: var(--muted); }
+  @media (prefers-color-scheme: dark) { .ck-list .ok { color: #6FCF97; } .ck-list .no { color: #FF8A7A; } }
+  .ck-tip { margin: 14px 0 0; padding: 12px 14px; border-radius: 14px; border: 1px dashed var(--line); font-size: 14.5px; }
+  .ck-tip:empty { display: none; }
+  .ck-tip a { color: var(--accent); font-weight: 600; }
+  .ck-share { margin-top: 14px; background: none; border: 1px solid var(--line); border-radius: 999px; padding: 10px 16px;
+              font: 600 14px var(--sans); color: var(--ink); cursor: pointer; }
+  /* FAQ: plain questions that fold open */
+  .faq { display: grid; gap: 10px; }
+  .faq details { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 0 16px; }
+  .faq details[open] { border-color: var(--accent); }
+  .faq summary { list-style: none; cursor: pointer; padding: 15px 28px 15px 0; font: 600 16px/1.35 var(--sans); position: relative; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: "+"; position: absolute; right: 0; top: 12px; font: 400 24px/1 var(--sans); color: var(--muted); transition: transform .2s; }
+  .faq details[open] summary::after { transform: rotate(45deg); color: var(--accent); }
+  .faq .a { padding: 0 0 16px; font-size: 15px; color: var(--ink); }
+  .faq .a p { margin: 0 0 8px; } .faq .a ul { margin: 0 0 8px; padding-left: 20px; } .faq .a li { margin: 3px 0; }
+  .faq .a p:last-child, .faq .a ul:last-child { margin-bottom: 0; }
+  .faq table { border-collapse: collapse; font-size: 14px; margin: 4px 0 8px; }
+  .faq td { padding: 4px 14px 4px 0; border-bottom: 1px solid var(--line); }
+  footer { margin-top: 40px; color: var(--muted); font-size: 14px; text-align: center; }
+  footer a { color: inherit; }
+
+  .crumb { margin: 0 4px 10px; font-size: 15px; } .crumb a { color: var(--muted); text-decoration: none; } .crumb a:hover { color: var(--ink); }
+  .ahero { display: flex; gap: 16px; align-items: center; padding: 8px 4px 4px; }
+  .ahero .icon { width: 84px; height: 84px; border-radius: 20px; flex: none; }
+  .ahero h1 { font-size: clamp(36px, 9vw, 54px); margin: 4px 0 2px; }
+  .ahero .lede { font-size: 17px; }
+  .agrid { display: grid; grid-template-columns: 1fr 190px; gap: 22px; align-items: start; margin-top: 20px;
+           background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 20px; }
+  .agrid .shot { width: 190px; border-radius: 14px; border: 1px solid var(--line); }
+  .agrid:has(.shot.wide) { grid-template-columns: 1fr 340px; } .agrid .shot.wide { width: 340px; border: 0; border-radius: 0; }
+  .agrid .intro { font: 400 20px/1.45 var(--serif); margin: 0; }
+  .agrid > div > ul { margin: 12px 0 16px; padding-left: 18px; font-size: 15.5px; } .agrid > div > ul li { margin: 3px 0; }
+  @media (max-width: 520px) { .agrid { grid-template-columns: 1fr 110px; gap: 14px; } .agrid .shot { width: 110px; } .agrid .intro { font-size: 17px; }
+    .agrid:has(.shot.wide) { grid-template-columns: 1fr; } .agrid .shot.wide { width: 100%; max-width: 420px; order: -1; } }
+  .adetails { margin-top: 8px; padding: 0 4px; }
+  .adetails h4 { margin: 26px 0 4px; font: 650 17px/1.3 var(--sans); }
+  .adetails p { margin: 4px 0 0; font-size: 16px; }
+  .adetails ul, .adetails ol { margin: 6px 0 0; padding-left: 20px; font-size: 16px; } .adetails li { margin: 4px 0; }
+  .adetails .fine { margin-top: 20px; padding: 12px 14px; border-radius: 14px; background: var(--card); border: 1px solid var(--line); color: var(--muted); font-size: 14.5px; }
+  .adetails a { color: var(--a); }
+  .getbar { margin: 28px 0 0; display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; padding: 18px; border-radius: 22px; background: var(--card); border: 1px solid var(--line); }
+  .getbar .meta { margin: 0; }
+  .others { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+  .others a { display: flex; gap: 12px; align-items: center; padding: 10px 12px; border-radius: 16px; background: var(--card); border: 1px solid var(--line); color: var(--ink); text-decoration: none; }
+  .others a:hover { border-color: var(--accent); }
+  .others img { width: 38px; height: 38px; border-radius: 10px; flex: none; }
+  .others b { display: block; font: 600 15px/1.25 var(--sans); } .others span { display: block; font-size: 13px; color: var(--muted); }
+</style>
+<!--desk-head--><link rel="stylesheet" href="/owo/desk.css"><script src="/owo/desk.js" defer></script><!--/desk-head-->
+</head>
+<body>
+<!--desk-nav--><nav class="topnav" aria-label="Site"><div class="in"><a class="brand" href="/owo/" aria-label="OWO apps home"><span class="o">O<i>W</i>O</span><small>apps</small></a><ul class="links"><li><a href="/owo/">Home</a></li><li class="has-menu"><button type="button" aria-expanded="false" aria-haspopup="true" class="on">Apps</button><div class="menu"><a class="connect" href="/owo/connect/"><img src="/owo/icons/connect.svg" alt=""><div><b>OWO CONNECT</b><span>Every chat, one inbox</span></div></a><a class="drop" href="/owo/drop/"><img src="/owo/icons/drop.svg" alt=""><div><b>OWO DROP</b><span>Send files offline, full speed</span></div></a><a class="tik" href="/owo/tik/"><img src="/owo/icons/tik.svg" alt=""><div><b>OWO TIK</b><span>Grab it, keep it</span></div></a><a class="volt" href="/owo/volt/"><img src="/owo/icons/volt.svg" alt=""><div><b>OWO Volt</b><span>Battery and power-cut guardian</span></div></a><a class="buzz" href="/owo/buzz/"><img src="/owo/icons/buzz.svg" alt=""><div><b>OWO Buzz</b><span>Silent alarms, vibration only</span></div></a><a class="planner" href="/owo/planner-app/"><img src="/owo/icons/planner.svg" alt=""><div><b>OWO Planner</b><span>Goals, steps and streaks</span></div></a><a class="sentinel" href="/owo/sentinel/"><img src="/owo/icons/sentinel.svg" alt=""><div><b>OWO Sentinel</b><span>Anti-theft for your SIM cards</span></div></a><a class="match" href="/owo/match-centre/"><img src="/owo/icons/match-centre.svg" alt=""><div><b>OWO Match Centre</b><span>Live commentary for your DLS matches</span></div></a><a class="all" href="/owo/#apps">See them all on the home page</a></div></li><li><a href="/owo/whats-new/">What's new</a></li><li><a href="/owo/about/">About</a></li><li><a href="/owo/contact/">Contact</a></li></ul><a class="cta" href="/owo/#apps">Download</a><button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="drawer"><span></span></button></div></nav><div class="drawer" id="drawer"><ul class="dl-links"><li><a href="/owo/">Home</a></li><li><a href="/owo/whats-new/">What's new</a></li><li><a href="/owo/about/">About</a></li><li><a href="/owo/contact/">Contact</a></li></ul><h4>The apps</h4><div class="apps-list"><a class="connect" href="/owo/connect/"><img src="/owo/icons/connect.svg" alt="">CONNECT</a><a class="drop" href="/owo/drop/"><img src="/owo/icons/drop.svg" alt="">DROP</a><a class="tik" href="/owo/tik/"><img src="/owo/icons/tik.svg" alt="">TIK</a><a class="volt" href="/owo/volt/"><img src="/owo/icons/volt.svg" alt="">Volt</a><a class="buzz" href="/owo/buzz/"><img src="/owo/icons/buzz.svg" alt="">Buzz</a><a class="planner" href="/owo/planner-app/"><img src="/owo/icons/planner.svg" alt="">Planner</a><a class="sentinel" href="/owo/sentinel/"><img src="/owo/icons/sentinel.svg" alt="">Sentinel</a><a class="match" href="/owo/match-centre/"><img src="/owo/icons/match-centre.svg" alt="">Match Centre</a></div></div><!--/desk-nav-->
+<div class="wrap connect">
+  <nav class="crumb"><a href="../">‹ All OWO apps</a></nav>
+  <header class="ahero">
+    <img class="icon" src="../icons/connect.svg" alt="OWO CONNECT icon">
+    <div><div class="kicker">OWO apps · free, no ads</div><h1>OWO CONNECT</h1><p class="lede">Every chat, one inbox</p></div>
+  </header>
+  <section class="agrid">
+    <div>
+      <p class="intro">Stop hopping between five apps. Every message lands in one inbox, you answer from there, and the real apps are one swipe away. No ads, no account, and your messages never leave your phone.</p>
+      <ul><li>WhatsApp, Instagram, TikTok, X and more in one place</li><li>Reply right from the inbox</li><li>Swipe the screen edge to switch apps instantly</li></ul>
+      <a class="dl" href="https://github.com/StarScientist7/owo-connect/releases/latest/download/owo-connect.apk">Download <small>2.4 MB</small></a>
+      <span class="meta">Android 9+ · <a href="https://github.com/StarScientist7/owo-connect">source</a> · <a href="../#faq">help</a></span>
+    </div>
+    <img class="shot" src="../shots/connect.jpg" alt="OWO CONNECT inbox screen">
+  </section>
+  <section class="adetails">
+
+        <h4>📥 One inbox</h4>
+        <p>Messages from WhatsApp, Instagram, TikTok, Facebook, Messenger, X, Telegram, Snapchat and more, newest first, with unread counts per app. Tap an app to see only its chats.</p>
+        <h4>💬 Reply right here</h4>
+        <p>Open a chat and answer. Your reply goes out through the real app's own Reply button, just like replying from a notification.</p>
+        <h4>⚡ The swipe bar</h4>
+        <ul><li><strong>Swipe up or down</strong> on the slim handle at the screen edge to jump to your next or previous app, instantly</li><li><strong>Tap it</strong> to see all your apps with their unread counts</li><li><strong>Hold and drag</strong> to move it</li></ul>
+        <p>Status, feeds and calls stay in the real apps, one swipe away.</p>
+        <h4>🎧 OWO, the operator</h4>
+        <p>A little operator in an iris headset lives in the header. He juggles chat bubbles, types, plugs cables together, takes selfies, catches every new message as it lands, cheers when you reply and naps after 22:00. Tap him or pick him up.</p>
+        <h4>Also</h4>
+        <ul><li>Switch any app off and choose the swipe bar's order</li><li><strong>Unread</strong> widget with a glow in the colours of the apps waiting for you</li><li>Follows your phone's light or dark mode</li><li><strong>Updates itself:</strong> on free Wi-Fi the next version downloads in the background</li></ul>
+        <p class="fine">CONNECT reads your chat notifications (only after you allow it) and keeps them on your phone for 30 days. It never logs in to your accounts or asks for passwords. On Android 13+, if the switch is greyed out: App info › ⋮ › Allow restricted settings.</p>
+  </section>
+  <div class="getbar"><a class="dl" href="https://github.com/StarScientist7/owo-connect/releases/latest/download/owo-connect.apk">Download <small>2.4 MB</small></a><span class="meta">Android 9+ · <a href="https://github.com/StarScientist7/owo-connect">source</a> · <a href="../#faq">help</a></span></div>
+  <h2>Questions people ask</h2>
+  <section class="faq">
+    <details><summary>Can I reply to WhatsApp and Instagram messages from one app?</summary><div class="a"><p>Yes. OWO CONNECT collects your chat notifications into one inbox, and your reply goes out through the real app&#x27;s own Reply button, just like replying from a notification.</p></div></details>
+    <details><summary>Is it safe? Will WhatsApp ban me?</summary><div class="a"><p>CONNECT never logs in to your accounts, never asks for passwords and doesn&#x27;t change the other apps. It only reads the notifications Android shows you, after you allow it, and keeps them on your phone.</p></div></details>
+    <details><summary>How do I switch between apps faster?</summary><div class="a"><p>Swipe the slim bar on the edge of your screen up or down to jump to your next app instantly, or tap it to see all of them with their unread counts.</p></div></details>
+  </section>
+  <h2>More OWO apps</h2>
+  <ul class="others"><li><a href="../drop/"><img src="../icons/drop.svg" alt=""><div><b>OWO DROP</b><span>Send files offline, full speed</span></div></a></li><li><a href="../tik/"><img src="../icons/tik.svg" alt=""><div><b>OWO TIK</b><span>Grab it, keep it</span></div></a></li><li><a href="../volt/"><img src="../icons/volt.svg" alt=""><div><b>OWO Volt</b><span>Battery and power-cut guardian</span></div></a></li><li><a href="../buzz/"><img src="../icons/buzz.svg" alt=""><div><b>OWO Buzz</b><span>Silent alarms, vibration only</span></div></a></li><li><a href="../planner-app/"><img src="../icons/planner.svg" alt=""><div><b>OWO Planner</b><span>Goals, steps and streaks</span></div></a></li><li><a href="../sentinel/"><img src="../icons/sentinel.svg" alt=""><div><b>OWO Sentinel</b><span>Anti-theft for your SIM cards</span></div></a></li><li><a href="../match-centre/"><img src="../icons/match-centre.svg" alt=""><div><b>OWO Match Centre</b><span>Live commentary for your DLS matches</span></div></a></li></ul>
+  <footer>
+    Made by STAR (Primeline) · <a href="../">All OWO apps</a> · <a href="../#faq">Questions</a> · <a href="../#message">Message STAR</a><br>
+    Phone apps open source on <a href="https://github.com/StarScientist7">GitHub</a> · GPL-3.0 · <a href="../privacy/">Privacy</a>
+  </footer>
+</div>
+<script>
+
+</script>
+<script>
+  // Anonymous visit counts for the OWO stats dashboard (same Firebase project as the apps' love tracker).
+  // One row per browser per day: page loads, where from, device, country guess (time zone), apps opened, downloads tapped.
+  window.owoVisit = (() => {
+    const DB = "https://owo-stats-default-rtdb.europe-west1.firebasedatabase.app";
+    const KEY = "AIzaSyCLVbj9ldx5mRm_Bxtjl1fmqnthWth8ZNc";
+    const WHERE = location.hostname === "starscientist7.github.io" ? "owo" : "dev";
+    const LS = localStorage, P = "owo-visit-";
+    const ZONES = { "Africa/Kampala": "UG", "Africa/Nairobi": "KE", "Africa/Dar_es_Salaam": "TZ", "Africa/Kigali": "RW", "Africa/Juba": "SS",
+      "Africa/Kinshasa": "CD", "Africa/Lubumbashi": "CD", "Africa/Addis_Ababa": "ET", "Africa/Mogadishu": "SO", "Africa/Bujumbura": "BI",
+      "Africa/Lagos": "NG", "Africa/Accra": "GH", "Africa/Johannesburg": "ZA", "Africa/Cairo": "EG", "Africa/Lusaka": "ZM",
+      "Africa/Harare": "ZW", "Africa/Khartoum": "SD", "Europe/London": "GB", "Asia/Kolkata": "IN", "Asia/Calcutta": "IN", "Asia/Dubai": "AE" };
+    const day = new Intl.DateTimeFormat("en-CA", { timeZone: "Africa/Kampala", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
+    const tz = (Intl.DateTimeFormat().resolvedOptions().timeZone || "");
+    const country = ZONES[tz] || (tz.startsWith("America/") && /New_York|Chicago|Denver|Los_Angeles|Phoenix|Detroit/.test(tz) ? "US" : "") ||
+      ((navigator.language || "").split("-")[1] || "?").toUpperCase().slice(0, 3);
+    const ua = navigator.userAgent;
+    const device = /Android/i.test(ua) ? "android" : /iPhone|iPad|iPod/i.test(ua) ? "iphone" : "computer";
+    // Where the visitor came from, detected automatically (one link for everyone, nothing to tag):
+    // 1) apps that open links in their own built-in browser say so in the user agent;
+    // 2) otherwise the referrer: a website, or android-app://<package> when an Android app opened the link.
+    let from = "direct";
+    const INAPP = [[/Instagram/i, "instagram"], [/FBAN|FBAV|FB_IAB|FBIOS/i, "facebook"], [/MessengerForiOS|Orca-Android|FB_IAB\/Orca/i, "messenger"],
+      [/musical_ly|BytedanceWebview|TikTok|trill_/i, "tiktok"], [/Snapchat/i, "snapchat"], [/LinkedInApp/i, "linkedin"],
+      [/Twitter|TwitterAndroid/i, "x"], [/Telegram/i, "telegram"], [/Pinterest/i, "pinterest"], [/ Line\//i, "line"],
+      [/WhatsApp/i, "whatsapp"], [/GSA\/|GoogleApp/i, "google-app"]];
+    const APPS = { "com.whatsapp": "whatsapp", "com.whatsapp.w4b": "whatsapp", "com.instagram.android": "instagram",
+      "com.facebook.katana": "facebook", "com.facebook.lite": "facebook", "com.facebook.orca": "messenger", "com.facebook.mlite": "messenger",
+      "com.zhiliaoapp.musically": "tiktok", "com.ss.android.ugc.trill": "tiktok", "com.snapchat.android": "snapchat",
+      "com.twitter.android": "x", "org.telegram.messenger": "telegram", "com.linkedin.android": "linkedin",
+      "com.google.android.gm": "gmail", "com.google.android.googlequicksearchbox": "google-app", "com.android.chrome": "chrome" };
+    const HOSTS = [[/(^|\.)wa\.me$|whatsapp/i, "whatsapp"], [/instagram\.com$/i, "instagram"], [/facebook\.com$|fb\.me$/i, "facebook"],
+      [/tiktok\.com$/i, "tiktok"], [/^t\.co$|(^|\.)x\.com$|twitter\.com$/i, "x"], [/t\.me$|telegram/i, "telegram"],
+      [/(^|\.)google\./i, "google"], [/youtube\.com$/i, "youtube"], [/github\.com$/i, "github"], [/linkedin\.com$|lnkd\.in$/i, "linkedin"]];
+    const hit = INAPP.find(([re]) => re.test(ua));
+    if (hit) from = hit[1];
+    else try {
+      const ref = document.referrer || "";
+      if (ref.startsWith("android-app://")) { const pkg = ref.slice(14).split("/")[0]; from = APPS[pkg] || ("app:" + pkg).slice(0, 40); }
+      else if (ref) { const h = new URL(ref).hostname.replace(/^www\.|^m\.|^l\.|^lm\./, "");
+        if (h && h !== location.hostname) from = ((HOSTS.find(([re]) => re.test(h)) || [])[1] || h).slice(0, 40); }
+    } catch (e) {}
+    // 3) no referrer at all: WhatsApp (and Telegram, SMS) hide themselves, but their taps open a brand-new tab
+    //    (history 1); typing or a bookmark usually starts from the browser's home page (history 2+). Tested 2026-12-08.
+    if (from === "direct") from = history.length <= 1 ? "chat-app" : "typed";
+    // 4) robots (search engines, link previews, test browsers) run this page too: they check in labelled "robot",
+    //    so the stats count them separately and never as people (they used to show up as "typed or bookmark").
+    if (navigator.webdriver || /Googlebot|Google-InspectionTool|GoogleOther|Storebot-Google|AdsBot|Mediapartners|APIs-Google|bingbot|BingPreview|Applebot|DuckDuckBot|YandexBot|Baiduspider|Bytespider|PetalBot|SemrushBot|AhrefsBot|facebookexternalhit|HeadlessChrome|Lighthouse|PhantomJS|crawler|spider|\bbot\b|bot\//i.test(ua)) from = "robot";
+    // today's row, kept in this browser so later events add to it
+    let row = JSON.parse(LS.getItem(P + "row") || "null");
+    const firstEver = !LS.getItem(P + "seen");
+    if (!row || row.day !== day) row = { day, n: 0, r: from, o: [], k: [], f: firstEver };
+    row.n = Math.min(row.n + 1, 1000);
+    LS.setItem(P + "seen", "1");
+    const save = () => LS.setItem(P + "row", JSON.stringify(row));
+    save();
+
+    async function token() {
+      const t = JSON.parse(LS.getItem(P + "auth") || "null");
+      if (t && t.until > Date.now()) return t;
+      let r, j;
+      if (t && t.refresh) {
+        r = await fetch("https://securetoken.googleapis.com/v1/token?key=" + KEY, { method: "POST",
+          headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: "grant_type=refresh_token&refresh_token=" + encodeURIComponent(t.refresh) });
+        if (r.ok) { j = await r.json(); j = { idToken: j.id_token, localId: j.user_id, refreshToken: j.refresh_token, expiresIn: j.expires_in }; }
+      }
+      if (!j) {
+        r = await fetch("https://identitytoolkit.googleapis.com/v1/accounts:signUp?key=" + KEY, { method: "POST",
+          headers: { "Content-Type": "application/json" }, body: '{"returnSecureToken":true}' });
+        if (!r.ok) throw new Error("auth " + r.status);
+        j = await r.json();
+      }
+      const out = { id: j.idToken, uid: j.localId, refresh: j.refreshToken, until: Date.now() + (Number(j.expiresIn || 3600) - 120) * 1000 };
+      LS.setItem(P + "auth", JSON.stringify(out));
+      return out;
+    }
+    let busy = Promise.resolve();
+    function send(keepalive) {
+      busy = busy.then(async () => {
+        const t = await token();
+        const body = { n: row.n, r: row.r, d: device, c: country, o: row.o.join(",").slice(0, 80), k: row.k.join(",").slice(0, 80), f: !!row.f, t: { ".sv": "timestamp" } };
+        await fetch(`${DB}/web/${WHERE}/days/${day}/${t.uid}.json?print=silent&auth=${t.id}`, { method: "PUT", keepalive, body: JSON.stringify(body) });
+      }).catch(() => {});
+      return busy;
+    }
+    const add = (list, id) => { if (!row[list].includes(id)) { row[list].push(id); save(); send(list === "k"); } };
+    const REPOS = { "owo-planner": "planner", "owo-volt": "volt", "owo-tik": "tik", "owo-buzz": "buzz", "owo-sentinel": "sentinel", "owo-drop": "drop", "owo-connect": "connect", "DLS-match-centre": "match" };
+    document.addEventListener("click", e => {
+      const a = e.target.closest("a[href*='/releases/latest/download/']");
+      const m = a && a.href.match(/StarScientist7\/([^/]+)\/releases/);
+      if (m && REPOS[m[1]]) add("k", REPOS[m[1]]);
+    }, true);
+    send(false);
+    // "Message STAR": the same letterbox the apps use (one message a minute per browser; STAR's phone rings)
+    async function message(m, r) {
+      const t = await token(), at = Date.now(), now = { ".sv": "timestamp" };
+      const body = { [`feedback/${t.uid}_${at}`]: { p: "owo-web", m: m.slice(0, 1000), r: r.slice(0, 120), v: "web", c: country, d: device, t: now },
+        [`fbLast/${t.uid}`]: now, fbPing: now };
+      const res = await fetch(`${DB}/.json?print=silent&auth=${t.id}`, { method: "PATCH", body: JSON.stringify(body) });
+      if (!res.ok) throw new Error(res.status === 401 || res.status === 403 ? "wait" : "net");
+    }
+    // STAR's replies to a message sent from this browser (replies/<uid>, only this browser can read them):
+    // shown on any OWO page, one at a time, and counted as read only once "Thanks, OWO" is tapped
+    const RS = P + "rseen";
+    function showReply(r, k, next) {
+      if (!document.getElementById("owo-reply-css")) document.head.insertAdjacentHTML("beforeend", `<style id="owo-reply-css">
+.owo-reply{position:fixed;inset:0;z-index:99;display:flex;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.35);padding:12px;animation:owoRf .25s}
+.owo-reply>div{width:100%;max-width:460px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:24px;padding:22px 20px 18px;box-shadow:0 18px 50px rgba(0,0,0,.25);animation:owoRu .3s}
+.owo-reply h3{margin:0;font:500 28px/1.15 var(--serif);color:var(--accent)}
+.owo-reply .q{margin:12px 0 0;font-size:14px;color:var(--muted)} .owo-reply .m{margin:14px 0 0;font-size:17px;line-height:1.5;white-space:pre-wrap}
+.owo-reply button{margin-top:20px;width:100%;padding:13px;border:0;border-radius:999px;background:var(--btn);color:var(--btn-ink);font:600 16px var(--sans);cursor:pointer}
+@keyframes owoRf{from{opacity:0}} @keyframes owoRu{from{transform:translateY(40px)}}</style>`);
+      const box = document.createElement("div"); box.className = "owo-reply";
+      box.innerHTML = '<div role="dialog" aria-label="STAR replied"><h3>STAR replied \u2665</h3><p class="q"></p><p class="m"></p><button type="button">Thanks, OWO</button></div>';
+      const q = box.querySelector(".q"); if (r.q) q.textContent = "You wrote: \u201c" + r.q + "\u201d"; else q.remove();
+      box.querySelector(".m").textContent = r.m || "";
+      box.querySelector("button").onclick = () => {
+        const seen = JSON.parse(LS.getItem(RS) || "[]"); if (!seen.includes(k)) seen.push(k);
+        LS.setItem(RS, JSON.stringify(seen.slice(-50))); box.remove(); next();
+      };
+      document.body.appendChild(box);
+    }
+    busy.then(async () => {
+      const t = await token();
+      const res = await fetch(`${DB}/replies/${t.uid}.json?auth=${t.id}`);
+      const all = res.ok ? (await res.json()) || {} : {}, seen = JSON.parse(LS.getItem(RS) || "[]");
+      const todo = Object.keys(all).filter(k => !seen.includes(k)).sort();
+      const next = () => { const k = todo.shift(); if (k) showReply(all[k], k, next); };
+      next();
+    }).catch(() => {});
+    return { saw: id => add("o", id === "match-centre" ? "match" : id), message };
+  })();
+  owoVisit.saw("connect");
+</script>
+</body>
+</html>
