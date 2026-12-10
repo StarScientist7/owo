@@ -340,6 +340,8 @@
     let row = JSON.parse(LS.getItem(P + "row") || "null");
     const firstEver = !LS.getItem(P + "seen");
     if (!row || row.day !== day) row = { day, n: 0, r: from, o: [], k: [], f: firstEver };
+    // 5) "human" mark: robots load the page but almost never touch, scroll or stay. h = how this browser showed a person
+    //    is here today: t touch/click, w wheel scroll, k key, m mouse moved, v page on screen 5 s (weakest). Unset = unsure.
     row.n = Math.min(row.n + 1, 1000);
     LS.setItem(P + "seen", "1");
     const save = () => LS.setItem(P + "row", JSON.stringify(row));
@@ -369,6 +371,7 @@
       busy = busy.then(async () => {
         const t = await token();
         const body = { n: row.n, r: row.r, d: device, c: country, o: row.o.join(",").slice(0, 80), k: row.k.join(",").slice(0, 80), f: !!row.f, t: { ".sv": "timestamp" } };
+        if (row.h) body.h = row.h;
         await fetch(`${DB}/web/${WHERE}/days/${day}/${t.uid}.json?print=silent&auth=${t.id}`, { method: "PUT", keepalive, body: JSON.stringify(body) });
       }).catch(() => {});
       return busy;
@@ -380,6 +383,17 @@
       const m = a && a.href.match(/StarScientist7\/([^/]+)\/releases/);
       if (m && REPOS[m[1]]) add("k", REPOS[m[1]]);
     }, true);
+    const human = h => { if (row.h && (row.h !== "v" || h === "v")) return; row.h = h; save(); send(true); };
+    if (!row.h || row.h === "v") {
+      let mv = 0;
+      const on = (ev, h, test) => addEventListener(ev, e => { if (e.isTrusted && (!test || test(e))) human(h); }, { passive: true, capture: true });
+      on("pointerdown", "t"); on("touchstart", "t"); on("wheel", "w"); on("keydown", "k");
+      on("pointermove", "m", e => e.pointerType === "mouse" && ++mv >= 5);
+      let seen = 0, at = document.visibilityState === "visible" ? Date.now() : 0;
+      const tick = () => { if (at) { seen += Date.now() - at; at = 0; } if (document.visibilityState === "visible") at = Date.now(); };
+      document.addEventListener("visibilitychange", tick);
+      const stay = setInterval(() => { tick(); if (seen >= 5000) { clearInterval(stay); if (!row.h) human("v"); } }, 1000);
+    }
     send(false);
     // "Message STAR": the same letterbox the apps use (one message a minute per browser; STAR's phone rings)
     async function message(m, r) {

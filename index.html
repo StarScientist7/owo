@@ -215,7 +215,7 @@
   </header>
 <!--desk-strip--><section class="strip" aria-label="What's happening">
     <h4><span class="live"></span>What's new</h4><ul class="wn-strip"><li class="connect"><a href="whats-new/#connect-v1-0-1"><img src="icons/connect.svg" alt=""><div><b>OWO CONNECT v1.0.1</b><span>The swipe bar gets a scoreboard · <span class="ago" data-t="1796933631000"></span></span></div></a></li><li class="drop"><a href="whats-new/#drop-v1-0-3"><img src="icons/drop.svg" alt=""><div><b>OWO DROP v1.0.3</b><span>Joins more patiently · <span class="ago" data-t="1796915824000"></span></span></div></a></li><li class="sentinel"><a href="whats-new/#sentinel-v2-1-2"><img src="icons/sentinel.svg" alt=""><div><b>OWO Sentinel v2.1.2</b><span>Replies from STAR wait for you · <span class="ago" data-t="1796915812000"></span></span></div></a></li><li class="planner"><a href="whats-new/#planner-v2-1-2"><img src="icons/planner.svg" alt=""><div><b>OWO Planner v2.1.2</b><span>Replies from STAR wait for you · <span class="ago" data-t="1796915802000"></span></span></div></a></li><li class="volt"><a href="whats-new/#volt-v2-1-2"><img src="icons/volt.svg" alt=""><div><b>OWO Volt v2.1.2</b><span>Replies from STAR wait for you · <span class="ago" data-t="1796915790000"></span></span></div></a></li><li class="buzz"><a href="whats-new/#buzz-v2-1-2"><img src="icons/buzz.svg" alt=""><div><b>OWO Buzz v2.1.2</b><span>Replies from STAR wait for you · <span class="ago" data-t="1796915773000"></span></span></div></a></li><li class="tik"><a href="whats-new/#tik-v2-1-3"><img src="icons/tik.svg" alt=""><div><b>OWO TIK v2.1.3</b><span>Replies from STAR wait for you · <span class="ago" data-t="1796915762000"></span></span></div></a></li><li class="match"><a href="whats-new/#match-centre-v0-1-beta"><img src="icons/match-centre.svg" alt=""><div><b>OWO Match Centre v0.1-beta</b><span>v0.1-beta · <span class="ago" data-t="1795783035000"></span></span></div></a></li></ul><a class="more" href="whats-new/">All updates →</a>
-    <div class="nums"><div><b class="dl-total" data-n="392" data-repos="owo-connect,owo-drop,owo-tik,owo-volt,owo-buzz,owo-planner,owo-sentinel,DLS-match-centre">392</b><span>downloads</span></div>
+    <div class="nums"><div><b class="dl-total" data-n="452" data-repos="owo-connect,owo-drop,owo-tik,owo-volt,owo-buzz,owo-planner,owo-sentinel,DLS-match-centre">452</b><span>downloads</span></div>
       <div><b data-n="8">8</b><span>apps</span></div><div><b>0</b><span>ads</span></div></div>
   </section><!--/desk-strip-->
 
@@ -543,7 +543,7 @@
 <!--desk-aside--><aside class="side" aria-label="What's happening">
   <div class="box"><h4><span class="live"></span>What's new</h4><ul class="wn"><li class="connect"><a href="whats-new/#connect-v1-0-1"><img src="icons/connect.svg" alt=""><div><b>OWO CONNECT v1.0.1</b><span>The swipe bar gets a scoreboard · <span class="ago" data-t="1796933631000"></span></span></div></a></li><li class="drop"><a href="whats-new/#drop-v1-0-3"><img src="icons/drop.svg" alt=""><div><b>OWO DROP v1.0.3</b><span>Joins more patiently · <span class="ago" data-t="1796915824000"></span></span></div></a></li><li class="sentinel"><a href="whats-new/#sentinel-v2-1-2"><img src="icons/sentinel.svg" alt=""><div><b>OWO Sentinel v2.1.2</b><span>Replies from STAR wait for you · <span class="ago" data-t="1796915812000"></span></span></div></a></li><li class="planner"><a href="whats-new/#planner-v2-1-2"><img src="icons/planner.svg" alt=""><div><b>OWO Planner v2.1.2</b><span>Replies from STAR wait for you · <span class="ago" data-t="1796915802000"></span></span></div></a></li></ul><a class="more" href="whats-new/">All updates →</a></div>
   <div class="box"><h4>By the numbers</h4><div class="nums">
-    <div><b class="dl-total" data-n="392" data-repos="owo-connect,owo-drop,owo-tik,owo-volt,owo-buzz,owo-planner,owo-sentinel,DLS-match-centre">392</b><span>downloads</span></div>
+    <div><b class="dl-total" data-n="452" data-repos="owo-connect,owo-drop,owo-tik,owo-volt,owo-buzz,owo-planner,owo-sentinel,DLS-match-centre">452</b><span>downloads</span></div>
     <div><b data-n="8">8</b><span>apps</span></div><div><b>0</b><span>ads</span></div></div></div>
   <div class="box newest"><h4>Newest app</h4><b>OWO CONNECT</b><p>Every chat in one inbox, and every app one swipe away.</p><a href="connect/">Meet CONNECT →</a><img src="mascot/connect-cut.png" alt=""></div>
   <div class="box hi"><h4>Say hi</h4><p>A bug, an idea or just hello? STAR reads every message.</p><a href="contact/">Message STAR</a></div>
@@ -768,6 +768,8 @@
     let row = JSON.parse(LS.getItem(P + "row") || "null");
     const firstEver = !LS.getItem(P + "seen");
     if (!row || row.day !== day) row = { day, n: 0, r: from, o: [], k: [], f: firstEver };
+    // 5) "human" mark: robots load the page but almost never touch, scroll or stay. h = how this browser showed a person
+    //    is here today: t touch/click, w wheel scroll, k key, m mouse moved, v page on screen 5 s (weakest). Unset = unsure.
     row.n = Math.min(row.n + 1, 1000);
     LS.setItem(P + "seen", "1");
     const save = () => LS.setItem(P + "row", JSON.stringify(row));
@@ -797,6 +799,7 @@
       busy = busy.then(async () => {
         const t = await token();
         const body = { n: row.n, r: row.r, d: device, c: country, o: row.o.join(",").slice(0, 80), k: row.k.join(",").slice(0, 80), f: !!row.f, t: { ".sv": "timestamp" } };
+        if (row.h) body.h = row.h;
         await fetch(`${DB}/web/${WHERE}/days/${day}/${t.uid}.json?print=silent&auth=${t.id}`, { method: "PUT", keepalive, body: JSON.stringify(body) });
       }).catch(() => {});
       return busy;
@@ -808,6 +811,17 @@
       const m = a && a.href.match(/StarScientist7\/([^/]+)\/releases/);
       if (m && REPOS[m[1]]) add("k", REPOS[m[1]]);
     }, true);
+    const human = h => { if (row.h && (row.h !== "v" || h === "v")) return; row.h = h; save(); send(true); };
+    if (!row.h || row.h === "v") {
+      let mv = 0;
+      const on = (ev, h, test) => addEventListener(ev, e => { if (e.isTrusted && (!test || test(e))) human(h); }, { passive: true, capture: true });
+      on("pointerdown", "t"); on("touchstart", "t"); on("wheel", "w"); on("keydown", "k");
+      on("pointermove", "m", e => e.pointerType === "mouse" && ++mv >= 5);
+      let seen = 0, at = document.visibilityState === "visible" ? Date.now() : 0;
+      const tick = () => { if (at) { seen += Date.now() - at; at = 0; } if (document.visibilityState === "visible") at = Date.now(); };
+      document.addEventListener("visibilitychange", tick);
+      const stay = setInterval(() => { tick(); if (seen >= 5000) { clearInterval(stay); if (!row.h) human("v"); } }, 1000);
+    }
     send(false);
     // "Message STAR": the same letterbox the apps use (one message a minute per browser; STAR's phone rings)
     async function message(m, r) {
