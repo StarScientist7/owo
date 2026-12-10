@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>OWO Planner · Goals, steps and streaks, a calm free planner for Android</title>
-<meta name="description" content="Short- and long-term goals broken into steps, daily, weekly or monthly streaks and 20 keepsakes for discipline. Your goals stay on your phone. Free, no ads, no account.">
+<meta name="description" content="Short- and long-term goals broken into steps, daily, weekly or monthly streaks and 25 keepsakes for discipline. Your goals stay on your phone. Free, no ads, no account.">
 <link rel="canonical" href="https://starscientist7.github.io/owo/planner-app/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="OWO apps">
 <meta property="og:title" content="OWO Planner · Goals, steps and streaks">
-<meta property="og:description" content="Short- and long-term goals broken into steps, daily, weekly or monthly streaks and 20 keepsakes for discipline. Your goals stay on your phone. Free, no ads, no account.">
+<meta property="og:description" content="Short- and long-term goals broken into steps, daily, weekly or monthly streaks and 25 keepsakes for discipline. Your goals stay on your phone. Free, no ads, no account.">
 <meta property="og:url" content="https://starscientist7.github.io/owo/planner-app/">
 <meta property="og:image" content="https://starscientist7.github.io/owo/og/planner-app.png">
 <meta property="og:image:width" content="1200">
@@ -18,7 +18,7 @@
 <meta name="theme-color" content="#F5F3EE" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#121214" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="../icons/planner.svg">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "name": "OWO Planner", "url": "https://starscientist7.github.io/owo/planner-app/", "applicationCategory": "LifestyleApplication", "operatingSystem": "Android 10+", "description": "Short- and long-term goals broken into steps, daily, weekly or monthly streaks and 20 keepsakes for discipline. Your goals stay on your phone. Free, no ads, no account.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "downloadUrl": "https://github.com/StarScientist7/owo-planner/releases/latest/download/owo-planner.apk", "image": "https://starscientist7.github.io/owo/icons/planner.svg", "screenshot": "https://starscientist7.github.io/owo/shots/planner.jpg", "author": {"@type": "Person", "name": "STAR (Primeline)", "url": "https://github.com/StarScientist7"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "OWO apps", "item": "https://starscientist7.github.io/owo/"}, {"@type": "ListItem", "position": 2, "name": "OWO Planner", "item": "https://starscientist7.github.io/owo/planner-app/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I break a big goal into small steps?", "acceptedAnswer": {"@type": "Answer", "text": "Add the goal with why it matters and a target date, then add steps. Each tick fills the goal's progress ring."}}, {"@type": "Question", "name": "Can I track a daily or weekly habit?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Make a goal repeat daily, weekly or monthly; its steps reset each period and your streak keeps count."}}, {"@type": "Question", "name": "Are my goals private?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. There's no account, and your goals stay on your phone."}}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "name": "OWO Planner", "url": "https://starscientist7.github.io/owo/planner-app/", "applicationCategory": "LifestyleApplication", "operatingSystem": "Android 10+", "description": "Short- and long-term goals broken into steps, daily, weekly or monthly streaks and 25 keepsakes for discipline. Your goals stay on your phone. Free, no ads, no account.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "downloadUrl": "https://github.com/StarScientist7/owo-planner/releases/latest/download/owo-planner.apk", "image": "https://starscientist7.github.io/owo/icons/planner.svg", "screenshot": "https://starscientist7.github.io/owo/shots/planner.jpg", "author": {"@type": "Person", "name": "STAR (Primeline)", "url": "https://github.com/StarScientist7"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "OWO apps", "item": "https://starscientist7.github.io/owo/"}, {"@type": "ListItem", "position": 2, "name": "OWO Planner", "item": "https://starscientist7.github.io/owo/planner-app/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I break a big goal into small steps?", "acceptedAnswer": {"@type": "Answer", "text": "Add the goal with why it matters and a target date, then add steps. Each tick fills the goal's progress ring."}}, {"@type": "Question", "name": "Can I track a daily or weekly habit?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Make a goal repeat daily, weekly or monthly; its steps reset each period and your streak keeps count."}}, {"@type": "Question", "name": "Are my goals private?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. There's no account, and your goals stay on your phone."}}]}]}</script>
 <style>
   :root {
     --bg: #F5F3EE; --card: #FFFFFF; --ink: #1D1B19; --muted: #77726B; --line: #E5E0D8;
@@ -78,6 +78,8 @@
     .drop { --a: #FF8A4C; --a-ink: #14324A; }
   }
   @media (max-width: 420px) { .app { grid-template-columns: 1fr 84px; } .app .shot { width: 84px; } }
+  .app:has(.shot.wide) { grid-template-columns: 1fr; }   /* computer app: the laptop picture sits on top, full width */
+  .app .shot.wide { order: -1; width: 100%; max-width: 380px; justify-self: center; border: 0; border-radius: 0; background: none; }
   .details { display: none; }
   .howto { display: block; width: 100%; max-width: 320px; height: auto; aspect-ratio: 9 / 16; margin: 10px auto 4px; border-radius: 16px; background: #14324A; }
 
@@ -98,8 +100,10 @@
   .sheet .body { overflow-y: auto; padding: 4px 20px 20px; -webkit-overflow-scrolling: touch; }
   .sheet .hero { display: grid; grid-template-columns: 1fr 150px; gap: 18px; align-items: start; margin-top: 16px; }
   .sheet .hero img { width: 150px; border-radius: 14px; border: 1px solid var(--line); }
+  .sheet .hero:has(.wide) { grid-template-columns: 1fr 240px; } .sheet .hero img.wide { width: 240px; border: 0; border-radius: 0; }
   .sheet .intro { font: 400 19px/1.45 var(--serif); margin: 0; }
-  @media (max-width: 480px) { .sheet .hero { grid-template-columns: 1fr 110px; } .sheet .hero img { width: 110px; } .sheet .intro { font-size: 17px; } }
+  @media (max-width: 480px) { .sheet .hero { grid-template-columns: 1fr 110px; } .sheet .hero img { width: 110px; } .sheet .intro { font-size: 17px; }
+    .sheet .hero:has(.wide) { grid-template-columns: 1fr; } .sheet .hero img.wide { width: 100%; max-width: 360px; } }
   .sheet h4 { margin: 22px 0 4px; font: 650 16px/1.3 var(--sans); }
   .sheet .body p { margin: 4px 0 0; font-size: 15px; }
   .sheet .body ul, .sheet .body ol { margin: 6px 0 0; padding-left: 20px; font-size: 15px; }
@@ -202,9 +206,11 @@
   .agrid { display: grid; grid-template-columns: 1fr 190px; gap: 22px; align-items: start; margin-top: 20px;
            background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 20px; }
   .agrid .shot { width: 190px; border-radius: 14px; border: 1px solid var(--line); }
+  .agrid:has(.shot.wide) { grid-template-columns: 1fr 340px; } .agrid .shot.wide { width: 340px; border: 0; border-radius: 0; }
   .agrid .intro { font: 400 20px/1.45 var(--serif); margin: 0; }
   .agrid > div > ul { margin: 12px 0 16px; padding-left: 18px; font-size: 15.5px; } .agrid > div > ul li { margin: 3px 0; }
-  @media (max-width: 520px) { .agrid { grid-template-columns: 1fr 110px; gap: 14px; } .agrid .shot { width: 110px; } .agrid .intro { font-size: 17px; } }
+  @media (max-width: 520px) { .agrid { grid-template-columns: 1fr 110px; gap: 14px; } .agrid .shot { width: 110px; } .agrid .intro { font-size: 17px; }
+    .agrid:has(.shot.wide) { grid-template-columns: 1fr; } .agrid .shot.wide { width: 100%; max-width: 420px; order: -1; } }
   .adetails { margin-top: 8px; padding: 0 4px; }
   .adetails h4 { margin: 26px 0 4px; font: 650 17px/1.3 var(--sans); }
   .adetails p { margin: 4px 0 0; font-size: 16px; }
@@ -232,7 +238,7 @@
   <section class="agrid">
     <div>
       <p class="intro">A calm planner for the things you actually want to get done. Set a goal, break it into small steps, and watch it fill up.</p>
-      <ul><li>Short-term and long-term goals, broken into steps</li><li>Daily, weekly or monthly goals with 🔥 streaks</li><li>Collect 20 keepsakes for discipline</li></ul>
+      <ul><li>Short-term and long-term goals, broken into steps</li><li>Daily, weekly or monthly goals with 🔥 streaks</li><li>Collect 25 keepsakes for discipline</li></ul>
       <a class="dl" href="https://github.com/StarScientist7/owo-planner/releases/latest/download/owo-planner.apk">Download <small>3.7 MB</small></a>
       <span class="meta">Android 10+ · <a href="https://github.com/StarScientist7/owo-planner">source</a> · <a href="../#faq">help</a></span>
     </div>
@@ -246,7 +252,7 @@
         <p>Break a goal into steps. Every tick fills the goal's ring. Mark the goal complete and the ring turns gold and moves to <strong>Done</strong>. Deleted something by mistake? Every delete, complete and reopen has an <strong>Undo</strong>.</p>
         <h4>🔁 Repeating goals and streaks</h4>
         <p>Make a goal repeat <strong>daily, weekly or monthly</strong> (reading, gym, prayer, revision). Its steps reset each new period and it keeps a 🔥 streak. Miss a period and the streak starts again.</p>
-        <h4>🪶 20 keepsakes</h4>
+        <h4>🪶 25 keepsakes</h4>
         <p>Collectable fine-line drawings for your discipline, from <strong>The Seed</strong> (your first goal) to <strong>Blaze</strong> (a 30-day streak) and <strong>Laurel</strong> (50 goals finished). Locked ones show how close you are. Once you've earned a keepsake, you keep it.</p>
         <h4>🎵 Gentle sounds</h4>
         <p>A soft pencil tap when you tick a step, a marimba chime when a goal is done, a bell for a new keepsake. They stay quiet when your phone is on silent, and you can switch them off.</p>

@@ -1,5 +1,6 @@
 // OWO apps · site layer for every screen (see desk.css).
 (() => {
+  const BASE = (document.currentScript && document.currentScript.src) || location.href;
   const big = matchMedia("(min-width: 760px)"), calm = matchMedia("(prefers-reduced-motion: reduce)");
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
@@ -52,11 +53,13 @@
     if (card && (e.key === "Enter" || e.key === " ") && big.matches) toPage(card, e);
   }, true);
 
-  // OWO the pilot flies across the home headline
+  // OWO the pilot flies his 3D biplane round the home headline (three.js, loaded after the page)
   const hero = $(".home header");
-  if (hero && !$(".flyer", hero)) {
-    const f = document.createElement("div"); f.className = "flyer"; f.setAttribute("aria-hidden", "true");
-    f.innerHTML = '<img src="mascot/drop-cut.png" alt="">'; hero.prepend(f);
+  if (hero && !$(".flyer", hero) && window.WebGLRenderingContext) {
+    const f = document.createElement("div"); f.className = "flyer"; f.setAttribute("aria-hidden", "true"); hero.prepend(f);
+    const go = () => import(new URL("pilot3d.js?v=1", BASE).href).then(m => m.start(f)).catch(() => f.remove());
+    const later = () => ("requestIdleCallback" in window ? requestIdleCallback(go, { timeout: 2000 }) : setTimeout(go, 400));
+    document.readyState === "complete" ? later() : addEventListener("load", later, { once: true });
   }
 
   // numbers count up when they come into view; the download total is refreshed from GitHub

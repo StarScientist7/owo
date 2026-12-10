@@ -79,6 +79,8 @@
     .drop { --a: #FF8A4C; --a-ink: #14324A; }
   }
   @media (max-width: 420px) { .app { grid-template-columns: 1fr 84px; } .app .shot { width: 84px; } }
+  .app:has(.shot.wide) { grid-template-columns: 1fr; }   /* computer app: the laptop picture sits on top, full width */
+  .app .shot.wide { order: -1; width: 100%; max-width: 380px; justify-self: center; border: 0; border-radius: 0; background: none; }
   .details { display: none; }
   .howto { display: block; width: 100%; max-width: 320px; height: auto; aspect-ratio: 9 / 16; margin: 10px auto 4px; border-radius: 16px; background: #14324A; }
 
@@ -99,8 +101,10 @@
   .sheet .body { overflow-y: auto; padding: 4px 20px 20px; -webkit-overflow-scrolling: touch; }
   .sheet .hero { display: grid; grid-template-columns: 1fr 150px; gap: 18px; align-items: start; margin-top: 16px; }
   .sheet .hero img { width: 150px; border-radius: 14px; border: 1px solid var(--line); }
+  .sheet .hero:has(.wide) { grid-template-columns: 1fr 240px; } .sheet .hero img.wide { width: 240px; border: 0; border-radius: 0; }
   .sheet .intro { font: 400 19px/1.45 var(--serif); margin: 0; }
-  @media (max-width: 480px) { .sheet .hero { grid-template-columns: 1fr 110px; } .sheet .hero img { width: 110px; } .sheet .intro { font-size: 17px; } }
+  @media (max-width: 480px) { .sheet .hero { grid-template-columns: 1fr 110px; } .sheet .hero img { width: 110px; } .sheet .intro { font-size: 17px; }
+    .sheet .hero:has(.wide) { grid-template-columns: 1fr; } .sheet .hero img.wide { width: 100%; max-width: 360px; } }
   .sheet h4 { margin: 22px 0 4px; font: 650 16px/1.3 var(--sans); }
   .sheet .body p { margin: 4px 0 0; font-size: 15px; }
   .sheet .body ul, .sheet .body ol { margin: 6px 0 0; padding-left: 20px; font-size: 15px; }
@@ -209,7 +213,7 @@
   </header>
 <!--desk-strip--><section class="strip" aria-label="What's happening">
     <h4><span class="live"></span>What's new</h4><ul class="wn-strip"><li class="drop"><a href="whats-new/#drop-v1-0-2"><img src="icons/drop.svg" alt=""><div><b>OWO DROP v1.0.2</b><span>Double taps forgiven · <span class="ago" data-t="1796846152000"></span></span></div></a></li><li class="tik"><a href="whats-new/#tik-v2-1-2"><img src="icons/tik.svg" alt=""><div><b>OWO TIK v2.1.2</b><span>Prefer email? · <span class="ago" data-t="1796830621000"></span></span></div></a></li><li class="sentinel"><a href="whats-new/#sentinel-v2-1-1"><img src="icons/sentinel.svg" alt=""><div><b>OWO Sentinel v2.1.1</b><span>Prefer email? · <span class="ago" data-t="1796830283000"></span></span></div></a></li><li class="planner"><a href="whats-new/#planner-v2-1-1"><img src="icons/planner.svg" alt=""><div><b>OWO Planner v2.1.1</b><span>Prefer email? · <span class="ago" data-t="1796830268000"></span></span></div></a></li><li class="buzz"><a href="whats-new/#buzz-v2-1-1"><img src="icons/buzz.svg" alt=""><div><b>OWO Buzz v2.1.1</b><span>Prefer email? · <span class="ago" data-t="1796830253000"></span></span></div></a></li><li class="volt"><a href="whats-new/#volt-v2-1-1"><img src="icons/volt.svg" alt=""><div><b>OWO Volt v2.1.1</b><span>Prefer email? · <span class="ago" data-t="1796830236000"></span></span></div></a></li><li class="match"><a href="whats-new/#match-centre-v0-1-beta"><img src="icons/match-centre.svg" alt=""><div><b>OWO Match Centre v0.1-beta</b><span>v0.1-beta · <span class="ago" data-t="1795783035000"></span></span></div></a></li></ul><a class="more" href="whats-new/">All updates →</a>
-    <div class="nums"><div><b class="dl-total" data-n="372" data-repos="owo-drop,owo-tik,owo-volt,owo-buzz,owo-planner,owo-sentinel,DLS-match-centre">372</b><span>downloads</span></div>
+    <div class="nums"><div><b class="dl-total" data-n="373" data-repos="owo-drop,owo-tik,owo-volt,owo-buzz,owo-planner,owo-sentinel,DLS-match-centre">373</b><span>downloads</span></div>
       <div><b data-n="7">7</b><span>apps</span></div><div><b>0</b><span>ads</span></div></div>
   </section><!--/desk-strip-->
 
@@ -236,7 +240,7 @@
     <article class="app planner" id="planner" tabindex="0" role="button" aria-label="OWO Planner: more details">
       <div>
         <div class="top"><img class="icon" src="icons/planner.svg" alt=""><div><h3>OWO Planner</h3><p class="tag">Goals, steps and streaks</p></div></div>
-        <ul><li>Short-term and long-term goals, broken into steps</li><li>Daily, weekly or monthly goals with 🔥 streaks</li><li>Collect 20 keepsakes for discipline</li></ul>
+        <ul><li>Short-term and long-term goals, broken into steps</li><li>Daily, weekly or monthly goals with 🔥 streaks</li><li>Collect 25 keepsakes for discipline</li></ul>
         <a class="dl" href="https://github.com/StarScientist7/owo-planner/releases/latest/download/owo-planner.apk">Download <small>3.7 MB</small></a><span class="more-hint">More ›</span>
         <span class="meta">Android 10+ · <a href="https://github.com/StarScientist7/owo-planner">source</a> · <a href="#faq">help</a> · <a class="pg" href="planner-app/">app page</a></span>
       </div>
@@ -249,7 +253,7 @@
         <p>Break a goal into steps. Every tick fills the goal's ring. Mark the goal complete and the ring turns gold and moves to <strong>Done</strong>. Deleted something by mistake? Every delete, complete and reopen has an <strong>Undo</strong>.</p>
         <h4>🔁 Repeating goals and streaks</h4>
         <p>Make a goal repeat <strong>daily, weekly or monthly</strong> (reading, gym, prayer, revision). Its steps reset each new period and it keeps a 🔥 streak. Miss a period and the streak starts again.</p>
-        <h4>🪶 20 keepsakes</h4>
+        <h4>🪶 25 keepsakes</h4>
         <p>Collectable fine-line drawings for your discipline, from <strong>The Seed</strong> (your first goal) to <strong>Blaze</strong> (a 30-day streak) and <strong>Laurel</strong> (50 goals finished). Locked ones show how close you are. Once you've earned a keepsake, you keep it.</p>
         <h4>🎵 Gentle sounds</h4>
         <p>A soft pencil tap when you tick a step, a marimba chime when a goal is done, a bell for a new keepsake. They stay quiet when your phone is on silent, and you can switch them off.</p>
@@ -403,7 +407,7 @@
         <a class="dl" id="mc-dl" href="https://github.com/StarScientist7/DLS-match-centre/releases/latest/download/DLS-match-centre-windows-beta.zip">Download for Windows <small>31 MB</small></a><span class="more-hint">More ›</span>
         <span class="meta">For your computer · Windows 10/11 or Linux · <a id="mc-alt" href="https://github.com/StarScientist7/DLS-match-centre/releases/latest/download/DLS-match-centre-linux-beta.tar.gz">Linux version</a> · beta · <a class="pg" href="match-centre/">app page</a></span>
       </div>
-      <img class="shot" src="shots/match-centre.jpg" alt="OWO Match Centre screen" loading="lazy">
+      <img class="shot wide" src="shots/match-centre-laptop.png" alt="OWO Match Centre on a laptop" loading="lazy">
       <div class="details">
         <p class="intro">Play Dream League Soccer on your phone like always. Plug it into your computer and you get a live match centre, like the big football apps have, but for <em>your</em> matches.</p>
         <h4>🎙 Live commentary</h4>
@@ -510,7 +514,7 @@
 <!--desk-aside--><aside class="side" aria-label="What's happening">
   <div class="box"><h4><span class="live"></span>What's new</h4><ul class="wn"><li class="drop"><a href="whats-new/#drop-v1-0-2"><img src="icons/drop.svg" alt=""><div><b>OWO DROP v1.0.2</b><span>Double taps forgiven · <span class="ago" data-t="1796846152000"></span></span></div></a></li><li class="tik"><a href="whats-new/#tik-v2-1-2"><img src="icons/tik.svg" alt=""><div><b>OWO TIK v2.1.2</b><span>Prefer email? · <span class="ago" data-t="1796830621000"></span></span></div></a></li><li class="sentinel"><a href="whats-new/#sentinel-v2-1-1"><img src="icons/sentinel.svg" alt=""><div><b>OWO Sentinel v2.1.1</b><span>Prefer email? · <span class="ago" data-t="1796830283000"></span></span></div></a></li><li class="planner"><a href="whats-new/#planner-v2-1-1"><img src="icons/planner.svg" alt=""><div><b>OWO Planner v2.1.1</b><span>Prefer email? · <span class="ago" data-t="1796830268000"></span></span></div></a></li></ul><a class="more" href="whats-new/">All updates →</a></div>
   <div class="box"><h4>By the numbers</h4><div class="nums">
-    <div><b class="dl-total" data-n="372" data-repos="owo-drop,owo-tik,owo-volt,owo-buzz,owo-planner,owo-sentinel,DLS-match-centre">372</b><span>downloads</span></div>
+    <div><b class="dl-total" data-n="373" data-repos="owo-drop,owo-tik,owo-volt,owo-buzz,owo-planner,owo-sentinel,DLS-match-centre">373</b><span>downloads</span></div>
     <div><b data-n="7">7</b><span>apps</span></div><div><b>0</b><span>ads</span></div></div></div>
   <div class="box newest"><h4>Newest app</h4><b>OWO DROP</b><p>Send files offline, phone to phone or iPhone, with zero data.</p><a href="drop/">Meet DROP →</a><img src="mascot/drop-cut.png" alt=""></div>
   <div class="box hi"><h4>Say hi</h4><p>A bug, an idea or just hello? STAR reads every message.</p><a href="contact/">Message STAR</a></div>
