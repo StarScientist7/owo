@@ -18,6 +18,8 @@
 .rel .rh span { font-size: 13px; color: var(--muted); }
 .rel h3 { font: 500 20px/1.3 var(--serif); margin: 14px 0 6px; }
 .rel p { margin: 6px 0 0; font-size: 15.5px; }
+.rel, .prose { overflow-wrap: anywhere; }    /* long codes (certificate fingerprints) wrap instead of widening the page on phones */
+html, body { overflow-x: clip; }
 .rel ul { margin: 6px 0 0; padding-left: 20px; font-size: 15.5px; } .rel li { margin: 5px 0; }
 .rel a { color: var(--a, var(--accent)); }
 .filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 22px; }
