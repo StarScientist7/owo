@@ -242,3 +242,5 @@ html, body { overflow-x: clip; }                   /* nothing (blobs, OWO leavin
   .busy b { text-align: right; }
 }
 @media (min-width: 1180px) and (prefers-reduced-motion: reduce) { .mbox .pic img { animation: none; } }
+/* OWO Lab: side projects, set apart from the main apps */
+.labnote { margin: -6px 0 14px; opacity: .75; }
