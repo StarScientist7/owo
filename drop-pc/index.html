@@ -225,6 +225,11 @@
   footer { margin-top: 40px; color: var(--muted); font-size: 14px; text-align: center; }
   footer a { color: inherit; }
 
+.sha { margin: 14px 0 0; font-size: 13px; opacity: .85; }
+.sha summary { cursor: pointer; font-weight: 600; }
+.sha p { margin: 6px 0; }
+.sharow { margin: 6px 0; } .sharow b { display: block; font-weight: 600; }
+.sharow code, .sha p code { word-break: break-all; font-size: 12px; user-select: all; }
   .crumb { margin: 0 4px 10px; font-size: 15px; } .crumb a { color: var(--muted); text-decoration: none; } .crumb a:hover { color: var(--ink); }
   .ahero { display: flex; gap: 16px; align-items: center; padding: 8px 4px 4px; }
   .ahero .icon { width: 84px; height: 84px; border-radius: 20px; flex: none; }
@@ -271,6 +276,7 @@
       <a class="dl" href="https://github.com/StarScientist7/owo-drop-pc/releases/latest/download/owo-drop-pc.deb">Download for Linux <small>0.3 MB</small></a>
       <span class="meta">For your computer · Ubuntu, Mint, Debian · Windows coming soon · <a href="https://github.com/StarScientist7/owo-drop-pc">source</a></span>
       <button class="adsticker" type="button" onclick="var v=document.querySelector('.adfig video');v.scrollIntoView({block:'center',behavior:'smooth'});v.play()"><span class="face"><img src="../mascot/drop.png" alt="" width="76" height="76"></span><span class="say"><b>▶ It's a video!</b>Watch me beam files phone to laptop in 25 seconds!</span><span class="arrow" aria-hidden="true">➜</span></button>
+      <details class="sha"><summary>🔒 Check the download (SHA-256)</summary><p>Your copy should give exactly this code. On a computer: <code>sha256sum file</code> (Linux) or <code>certutil -hashfile file SHA256</code> (Windows).</p><div class="sharow"><b>owo-drop-pc.deb</b><code>09376053bb963fb2400f80eeec0627144a130d395ba05f402603cd7772b0e8a4</code></div></details>
     </div>
     <figure class="adfig"><video controls playsinline preload="none" poster="../videos/drop-pc-ad.jpg" width="720" height="1280" aria-label="OWO DROP for PC in 25 seconds"><source src="../videos/drop-pc-ad.mp4" type="video/mp4"></video><figcaption>25 s · 1.8 MB · Music: “Easy Lemon” by Kevin MacLeod (<a href="https://incompetech.com">incompetech.com</a>), licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></figcaption></figure>
   </section>
