@@ -146,7 +146,7 @@
                    padding: 12px 20px; font: 600 15px var(--sans); cursor: pointer; }
   /* Meet OWO: one mascot per phone app, dressed for its job */
   .owo-intro { margin: 0 4px 14px; color: var(--muted); font-size: 16px; max-width: 36em; }
-  .owos { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+  .owos { display: grid; grid-template-columns: repeat(7, 1fr); gap: 10px; }
   .owo { all: unset; box-sizing: border-box; cursor: pointer; display: flex; flex-direction: column; align-items: center; text-align: center;
          background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 10px 8px 14px; -webkit-tap-highlight-color: transparent;
          transition: border-color .15s, transform .15s; }
@@ -162,8 +162,13 @@
   .owo b { display: block; margin-top: 8px; font: 650 14px/1.2 var(--sans); }
   .owo small { display: block; margin-top: 2px; font-size: 12px; font-weight: 600; color: var(--a); }
   .owo span { display: block; margin-top: 6px; font-size: 13px; line-height: 1.35; color: var(--muted); }
+  /* square cards, all seven in one row: picture, name and app; the job line shows on hover (title) */
+  .owo { aspect-ratio: 1; justify-content: center; padding: 8px 6px; min-width: 0; }
+  .owo .pic { width: 64%; max-width: 104px; margin: 0; }
+  .owo b { margin-top: 6px; font-size: clamp(11px, 1.15vw, 14px); } .owo small { font-size: clamp(9.5px, .95vw, 12px); white-space: nowrap; }
+  .owo > span:last-child { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   @media (max-width: 640px) {
-    .owos { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 46%; overflow-x: auto; scroll-snap-type: x mandatory;
+    .owos { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 31%; overflow-x: auto; scroll-snap-type: x mandatory;
             margin: 0 -18px; padding: 2px 18px 8px; scrollbar-width: none; }
     .owos::-webkit-scrollbar { display: none; }
     .owo { scroll-snap-align: start; }
@@ -222,19 +227,19 @@
   <h2>Meet OWO</h2>
   <p class="owo-intro">A little mascot lives at the top of every OWO phone app, dressed for the job. He wanders about, reacts to what you do, shares a true fact when you're idle, and you can pick him up and drop him. Tap one to meet his app.</p>
   <section class="owos" aria-label="Meet OWO">
-    <button class="owo connect" data-app="connect" style="--t:#161C2C"><span class="pic"><img src="mascot/connect.png" alt="OWO in an iris headset with a mic" width="110" height="110"></span>
+    <button class="owo connect" data-app="connect" style="--t:#161C2C" title="Juggles chat bubbles, catches every new message and cheers your replies."><span class="pic"><img src="mascot/connect.png" alt="OWO in an iris headset with a mic" width="110" height="110"></span>
       <b>The operator</b><small>OWO CONNECT</small><span>Juggles chat bubbles, catches every new message and cheers your replies.</span></button>
-    <button class="owo tik" data-app="tik" style="--t:#1F1F1F"><span class="pic"><img src="mascot/tik.png" alt="OWO in red headphones" width="110" height="110"></span>
+    <button class="owo tik" data-app="tik" style="--t:#1F1F1F" title="Scratches records, hums along and snaps Polaroids. Cheers every save."><span class="pic"><img src="mascot/tik.png" alt="OWO in red headphones" width="110" height="110"></span>
       <b>The DJ</b><small>OWO TIK</small><span>Scratches records, hums along and snaps Polaroids. Cheers every save.</span></button>
-    <button class="owo buzz" data-app="buzz" style="--t:#171A2E"><span class="pic"><img src="mascot/buzz.png" alt="OWO in a lavender sleep mask" width="110" height="110"></span>
+    <button class="owo buzz" data-app="buzz" style="--t:#171A2E" title="Counts sheep, practises the silent buzz and sips morning tea."><span class="pic"><img src="mascot/buzz.png" alt="OWO in a lavender sleep mask" width="110" height="110"></span>
       <b>The dreamer</b><small>OWO Buzz</small><span>Counts sheep, practises the silent buzz and sips morning tea.</span></button>
-    <button class="owo planner" data-app="planner" style="--t:#1E1C24"><span class="pic"><img src="mascot/planner.png" alt="OWO in round gold glasses" width="110" height="110"></span>
+    <button class="owo planner" data-app="planner" style="--t:#1E1C24" title="Reads, waters a seedling and climbs to plant a flag. Greets you by name."><span class="pic"><img src="mascot/planner.png" alt="OWO in round gold glasses" width="110" height="110"></span>
       <b>The scholar</b><small>OWO Planner</small><span>Reads, waters a seedling and climbs to plant a flag. Greets you by name.</span></button>
-    <button class="owo volt" data-app="volt" style="--t:#16181B"><span class="pic"><img src="mascot/volt.png" alt="OWO in an amber hard hat" width="110" height="110"></span>
+    <button class="owo volt" data-app="volt" style="--t:#16181B" title="Tightens screws and catches sparks. Holds up a lantern in a power cut."><span class="pic"><img src="mascot/volt.png" alt="OWO in an amber hard hat" width="110" height="110"></span>
       <b>The engineer</b><small>OWO Volt</small><span>Tightens screws and catches sparks. Holds up a lantern in a power cut.</span></button>
-    <button class="owo sentinel" data-app="sentinel" style="--t:#13201B"><span class="pic"><img src="mascot/sentinel.png" alt="OWO in a teal officer's cap" width="110" height="110"></span>
+    <button class="owo sentinel" data-app="sentinel" style="--t:#13201B" title="Inspects SIM cards and stamps them CHECKED. Salutes when you arm it."><span class="pic"><img src="mascot/sentinel.png" alt="OWO in a teal officer's cap" width="110" height="110"></span>
       <b>The officer</b><small>OWO Sentinel</small><span>Inspects SIM cards and stamps them CHECKED. Salutes when you arm it.</span></button>
-    <button class="owo drop" data-app="drop" style="--t:#14324A"><span class="pic"><img src="mascot/drop.png" alt="OWO in pilot goggles and a red scarf" width="110" height="110"></span>
+    <button class="owo drop" data-app="drop" style="--t:#14324A" title="Skywrites, loops and drops crates. Flies faster the faster your files go."><span class="pic"><img src="mascot/drop.png" alt="OWO in pilot goggles and a red scarf" width="110" height="110"></span>
       <b>The pilot</b><small>OWO DROP</small><span>Skywrites, loops and drops crates. Flies faster the faster your files go.</span></button>
   </section>
 

@@ -139,7 +139,7 @@
                    padding: 12px 20px; font: 600 15px var(--sans); cursor: pointer; }
   /* Meet OWO: one mascot per phone app, dressed for its job */
   .owo-intro { margin: 0 4px 14px; color: var(--muted); font-size: 16px; max-width: 36em; }
-  .owos { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+  .owos { display: grid; grid-template-columns: repeat(7, 1fr); gap: 10px; }
   .owo { all: unset; box-sizing: border-box; cursor: pointer; display: flex; flex-direction: column; align-items: center; text-align: center;
          background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 10px 8px 14px; -webkit-tap-highlight-color: transparent;
          transition: border-color .15s, transform .15s; }
@@ -155,8 +155,13 @@
   .owo b { display: block; margin-top: 8px; font: 650 14px/1.2 var(--sans); }
   .owo small { display: block; margin-top: 2px; font-size: 12px; font-weight: 600; color: var(--a); }
   .owo span { display: block; margin-top: 6px; font-size: 13px; line-height: 1.35; color: var(--muted); }
+  /* square cards, all seven in one row: picture, name and app; the job line shows on hover (title) */
+  .owo { aspect-ratio: 1; justify-content: center; padding: 8px 6px; min-width: 0; }
+  .owo .pic { width: 64%; max-width: 104px; margin: 0; }
+  .owo b { margin-top: 6px; font-size: clamp(11px, 1.15vw, 14px); } .owo small { font-size: clamp(9.5px, .95vw, 12px); white-space: nowrap; }
+  .owo > span:last-child { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   @media (max-width: 640px) {
-    .owos { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 46%; overflow-x: auto; scroll-snap-type: x mandatory;
+    .owos { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 31%; overflow-x: auto; scroll-snap-type: x mandatory;
             margin: 0 -18px; padding: 2px 18px 8px; scrollbar-width: none; }
     .owos::-webkit-scrollbar { display: none; }
     .owo { scroll-snap-align: start; }

@@ -145,7 +145,7 @@
                    padding: 12px 20px; font: 600 15px var(--sans); cursor: pointer; }
   /* Meet OWO: one mascot per phone app, dressed for its job */
   .owo-intro { margin: 0 4px 14px; color: var(--muted); font-size: 16px; max-width: 36em; }
-  .owos { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+  .owos { display: grid; grid-template-columns: repeat(7, 1fr); gap: 10px; }
   .owo { all: unset; box-sizing: border-box; cursor: pointer; display: flex; flex-direction: column; align-items: center; text-align: center;
          background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 10px 8px 14px; -webkit-tap-highlight-color: transparent;
          transition: border-color .15s, transform .15s; }
@@ -161,8 +161,13 @@
   .owo b { display: block; margin-top: 8px; font: 650 14px/1.2 var(--sans); }
   .owo small { display: block; margin-top: 2px; font-size: 12px; font-weight: 600; color: var(--a); }
   .owo span { display: block; margin-top: 6px; font-size: 13px; line-height: 1.35; color: var(--muted); }
+  /* square cards, all seven in one row: picture, name and app; the job line shows on hover (title) */
+  .owo { aspect-ratio: 1; justify-content: center; padding: 8px 6px; min-width: 0; }
+  .owo .pic { width: 64%; max-width: 104px; margin: 0; }
+  .owo b { margin-top: 6px; font-size: clamp(11px, 1.15vw, 14px); } .owo small { font-size: clamp(9.5px, .95vw, 12px); white-space: nowrap; }
+  .owo > span:last-child { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   @media (max-width: 640px) {
-    .owos { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 46%; overflow-x: auto; scroll-snap-type: x mandatory;
+    .owos { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 31%; overflow-x: auto; scroll-snap-type: x mandatory;
             margin: 0 -18px; padding: 2px 18px 8px; scrollbar-width: none; }
     .owos::-webkit-scrollbar { display: none; }
     .owo { scroll-snap-align: start; }
@@ -213,6 +218,10 @@
   .agrid > div > ul { margin: 12px 0 16px; padding-left: 18px; font-size: 15.5px; } .agrid > div > ul li { margin: 3px 0; }
   @media (max-width: 520px) { .agrid { grid-template-columns: 1fr 110px; gap: 14px; } .agrid .shot { width: 110px; } .agrid .intro { font-size: 17px; }
     .agrid:has(.shot.wide) { grid-template-columns: 1fr; } .agrid .shot.wide { width: 100%; max-width: 420px; order: -1; } }
+  .agrid:has(.adfig) { grid-template-columns: 1fr 240px; }
+  .adfig { margin: 0; width: 240px; } .adfig video { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; border-radius: 16px; background: #111; }
+  .adfig figcaption { margin-top: 6px; font-size: 11.5px; line-height: 1.35; color: var(--muted); } .adfig figcaption a { color: inherit; }
+  @media (max-width: 520px) { .agrid:has(.adfig) { grid-template-columns: 1fr; } .adfig { width: 100%; max-width: 320px; justify-self: center; order: -1; } }
   .adetails { margin-top: 8px; padding: 0 4px; }
   .adetails h4 { margin: 26px 0 4px; font: 650 17px/1.3 var(--sans); }
   .adetails p { margin: 4px 0 0; font-size: 16px; }
@@ -244,13 +253,10 @@
       <a class="dl" href="https://github.com/StarScientist7/owo-planner/releases/latest/download/owo-planner.apk">Download <small>3.7 MB</small></a>
       <span class="meta">Android 10+ · <a href="https://github.com/StarScientist7/owo-planner">source</a> · <a href="../#faq">help</a></span>
     </div>
-    <img class="shot" src="../shots/planner.jpg" alt="OWO Planner screen">
+    <figure class="adfig"><video controls playsinline preload="none" poster="../videos/planner-ad.jpg" width="720" height="1280" aria-label="OWO Planner in 25 seconds"><source src="../videos/planner-ad.mp4" type="video/mp4"></video><figcaption>25 s · 1.8 MB · Music: “Carefree” by Kevin MacLeod (<a href="https://incompetech.com">incompetech.com</a>), licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></figcaption></figure>
   </section>
   <section class="adetails">
 
-        <h4>▶ OWO Planner in 25 seconds</h4>
-        <video class="howto" controls playsinline preload="none" poster="../videos/planner-ad.jpg" width="720" height="1280" aria-label="OWO Planner in 25 seconds"><source src="../videos/planner-ad.mp4" type="video/mp4"></video>
-        <p class="fine">25 s · 1.8 MB · Music: “Carefree” by Kevin MacLeod (<a href="https://incompetech.com">incompetech.com</a>), licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
         <h4>🎯 Short-term and long-term goals</h4>
         <p>Give each goal a title, a line on <em>why it matters</em> and a target date. Pick from quick choices like <em>1 week</em> or <em>6 months</em>, or any date. The goal shows how many days are left and turns clay-red if it goes overdue.</p>
         <h4>✅ Steps and progress rings</h4>
