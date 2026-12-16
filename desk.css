@@ -77,6 +77,10 @@ html, body { overflow-x: clip; }                   /* nothing (blobs, OWO leavin
 @keyframes drift { to { transform: translate(-40px, 30px) scale(1.15); } }
 .flyer { position: absolute; inset: 0; z-index: 0; pointer-events: none; }   /* pilot3d.js widens it to the whole window */
 .flyer.front { z-index: 2; }
+.tower { margin: 12px 0 0; min-height: 1.4em; font: 500 13px/1.4 var(--sans); color: var(--muted); font-variant-numeric: tabular-nums; }   /* the pilot's control tower */
+.wing-tag { position: fixed; left: 0; top: 0; z-index: 56; padding: 5px 11px; border-radius: 999px; color: #fff; font: 600 12px/1.2 var(--sans);
+            white-space: nowrap; box-shadow: 0 4px 14px rgba(0,0,0,.25); pointer-events: none; opacity: 0; transition: opacity .4s; }   /* the wingman's name */
+.wing-tag.on { opacity: 1; }
 .flyer.big { position: fixed; inset: 0; z-index: 55; }   /* during tricks he gets the whole window (clicks still pass through) */
 .pilot-btn { position: absolute; left: 8px; top: 8px; z-index: 3; padding: 8px 14px; border-radius: 999px; border: 0; background: var(--ink); color: var(--bg);
              font: 600 13px/1 var(--sans); clip-path: inset(50%); opacity: 0; pointer-events: none; }   /* only shows for keyboard users */
