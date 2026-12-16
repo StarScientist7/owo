@@ -212,7 +212,7 @@ export function start(host, opt = {}) {
   const sky = () => { const t = hero.getBoundingClientRect().top; return { top: (H / 2 + t) * upp, bot: (H / 2 + t - innerHeight) * upp }; };   // window edges, in world units
 
   // ---- facts for the banners (built by site-desk.py from the real GitHub numbers)
-  let facts = ["Small apps, made with care", "0 ads. 0 accounts.", "Tell a friend. I need passengers!"], fi = 0;
+  let facts = ["Small apps, big tricks", "0 ads. 0 accounts.", "Tell a friend. I need passengers!"], fi = 0;
   fetch(new URL("facts.json", import.meta.url)).then(r => r.ok ? r.json() : null)
     .then(j => { if (Array.isArray(j) && j.length) { facts = j.sort(() => Math.random() - 0.5); live(); } }).catch(() => {});
   // the downloads banner shows the same live GitHub total as the "By the numbers" box (desk.js), not the number from the last site build
