@@ -107,6 +107,25 @@
   .sheet .intro { font: 400 19px/1.45 var(--serif); margin: 0; }
   @media (max-width: 480px) { .sheet .hero { grid-template-columns: 1fr 110px; } .sheet .hero img { width: 110px; } .sheet .intro { font-size: 17px; }
     .sheet .hero:has(.wide) { grid-template-columns: 1fr; } .sheet .hero img.wide { width: 100%; max-width: 360px; } }
+  /* the 25-second ad: in the app page's top card and the More sheet's hero, with an "It's a video!" sticker */
+  .adfig { margin: 0; width: 240px; } .adfig video { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; border-radius: 16px; background: #111; }
+  .adfig figcaption { margin-top: 6px; font-size: 11.5px; line-height: 1.35; color: var(--muted); } .adfig figcaption a { color: inherit; }
+  .adsticker { all: unset; box-sizing: border-box; cursor: pointer; margin-top: 30px; display: flex; align-items: center; gap: 14px; max-width: 430px;
+               padding: 12px 16px 12px 12px; background: var(--card); border: 2px dashed var(--a); border-radius: 22px; transform: rotate(-2.5deg);
+               box-shadow: 0 14px 30px -18px var(--a), 0 2px 0 var(--line); transition: transform .25s; position: relative; }
+  .adsticker::before { content: ""; position: absolute; right: -2px; top: -2px; width: 26px; height: 26px; border-radius: 0 20px 0 12px;
+                       background: linear-gradient(225deg, var(--bg) 50%, var(--a) 50%); opacity: .55; }   /* a peeling corner */
+  .adsticker:hover { transform: rotate(0deg) scale(1.03); } .adsticker:focus-visible { outline: 3px solid var(--a); outline-offset: 3px; }
+  .adsticker .face { flex: none; width: 76px; height: 76px; border-radius: 20px; background: var(--a); display: grid; place-items: center; overflow: hidden; }
+  .adsticker .face img { width: 100%; animation: bob 2.6s ease-in-out infinite; } .adsticker .ball { font-size: 46px; animation: bob 2.6s ease-in-out infinite; }
+  .adsticker .say { font-size: 14.5px; line-height: 1.35; color: var(--muted); } .adsticker .say b { display: block; color: var(--a); font-size: 17px; margin-bottom: 2px; }
+  .adsticker .arrow { flex: none; font-size: 30px; color: var(--a); animation: nudge 1.2s ease-in-out infinite; }
+  @keyframes nudge { 50% { transform: translateX(6px); } }
+  @media (prefers-reduced-motion: reduce) { .adsticker .face img, .adsticker .ball, .adsticker .arrow { animation: none; } }
+  .sheet .hero:has(.adfig) { grid-template-columns: 1fr 230px; } .sheet .adfig { width: 230px; }
+  .sheet .adsticker { margin-top: 24px; transform: rotate(-2deg); }
+  @media (max-width: 520px) { .adsticker { display: none; } .sheet .hero:has(.adfig) { grid-template-columns: 1fr; }
+    .sheet .adfig { width: 100%; max-width: 320px; justify-self: center; order: -1; } }   /* on phones the video already sits on top */
   .sheet h4 { margin: 22px 0 4px; font: 650 16px/1.3 var(--sans); }
   .sheet .body p { margin: 4px 0 0; font-size: 15px; }
   .sheet .body ul, .sheet .body ol { margin: 6px 0 0; padding-left: 20px; font-size: 15px; }
@@ -221,8 +240,7 @@
   </header>
 <!--desk-strip--><section class="strip" aria-label="What's happening">
     <h4><span class="live"></span>What's new</h4><ul class="wn-strip"><li class="drop"><a href="whats-new/#drop-v1-2"><img src="icons/drop.svg" alt=""><div><b>OWO DROP v1.2</b><span>Drop to computers · <span class="ago" data-t="1797017521000"></span></span></div></a></li><li class="drop"><a href="whats-new/#drop-pc-v1-0"><img src="icons/drop-pc.svg" alt=""><div><b>OWO DROP for PC v1.0</b><span>Drop and catch · <span class="ago" data-t="1797017495000"></span></span></div></a></li><li class="tik"><a href="whats-new/#tik-v2-2-1"><img src="icons/tik.svg" alt=""><div><b>OWO TIK v2.2.1</b><span>Busy sites, handled · <span class="ago" data-t="1797016722000"></span></span></div></a></li><li class="connect"><a href="whats-new/#connect-v1-1"><img src="icons/connect.svg" alt=""><div><b>OWO CONNECT v1.1</b><span>Any app on the swipe bar · <span class="ago" data-t="1796952573000"></span></span></div></a></li><li class="sentinel"><a href="whats-new/#sentinel-v2-2"><img src="icons/sentinel.svg" alt=""><div><b>OWO Sentinel v2.2</b><span>Friend keepsakes · <span class="ago" data-t="1796952561000"></span></span></div></a></li><li class="volt"><a href="whats-new/#volt-v2-2"><img src="icons/volt.svg" alt=""><div><b>OWO Volt v2.2</b><span>Friend keepsakes · <span class="ago" data-t="1796952549000"></span></span></div></a></li><li class="planner"><a href="whats-new/#planner-v2-2"><img src="icons/planner.svg" alt=""><div><b>OWO Planner v2.2</b><span>Friend keepsakes · <span class="ago" data-t="1796952535000"></span></span></div></a></li><li class="buzz"><a href="whats-new/#buzz-v2-2"><img src="icons/buzz.svg" alt=""><div><b>OWO Buzz v2.2</b><span>Friend keepsakes · <span class="ago" data-t="1796952523000"></span></span></div></a></li><li class="match"><a href="whats-new/#match-centre-v0-1-beta"><img src="icons/match-centre.svg" alt=""><div><b>OWO Match Centre v0.1-beta</b><span>v0.1-beta · <span class="ago" data-t="1795783035000"></span></span></div></a></li></ul><a class="more" href="whats-new/">All updates →</a>
-    <div class="nums"><b class="dl-total" hidden data-n="641" data-repos="owo-connect,owo-drop,owo-tik,owo-volt,owo-buzz,owo-planner,owo-sentinel,owo-drop-pc,DLS-match-centre"></b>
-      <div><b data-n="9">9</b><span>apps</span></div><div><b>0</b><span>ads</span></div><div><b>0</b><span>accounts</span></div></div>
+    <b class="dl-total" hidden data-n="641" data-repos="owo-connect,owo-drop,owo-tik,owo-volt,owo-buzz,owo-planner,owo-sentinel,owo-drop-pc,DLS-match-centre"></b>
   </section><!--/desk-strip-->
 
   <h2>Meet OWO</h2>
@@ -593,9 +611,7 @@
 </main>
 <!--desk-aside--><aside class="side" aria-label="What's happening">
   <div class="box"><h4><span class="live"></span>What's new</h4><ul class="wn"><li class="drop"><a href="whats-new/#drop-v1-2"><img src="icons/drop.svg" alt=""><div><b>OWO DROP v1.2</b><span>Drop to computers · <span class="ago" data-t="1797017521000"></span></span></div></a></li><li class="drop"><a href="whats-new/#drop-pc-v1-0"><img src="icons/drop-pc.svg" alt=""><div><b>OWO DROP for PC v1.0</b><span>Drop and catch · <span class="ago" data-t="1797017495000"></span></span></div></a></li><li class="tik"><a href="whats-new/#tik-v2-2-1"><img src="icons/tik.svg" alt=""><div><b>OWO TIK v2.2.1</b><span>Busy sites, handled · <span class="ago" data-t="1797016722000"></span></span></div></a></li><li class="connect"><a href="whats-new/#connect-v1-1"><img src="icons/connect.svg" alt=""><div><b>OWO CONNECT v1.1</b><span>Any app on the swipe bar · <span class="ago" data-t="1796952573000"></span></span></div></a></li></ul><a class="more" href="whats-new/">All updates →</a></div>
-  <div class="box"><h4>By the numbers</h4><div class="nums">
-    <b class="dl-total" hidden data-n="641" data-repos="owo-connect,owo-drop,owo-tik,owo-volt,owo-buzz,owo-planner,owo-sentinel,owo-drop-pc,DLS-match-centre"></b>
-    <div><b data-n="9">9</b><span>apps</span></div><div><b>0</b><span>ads</span></div><div><b>0</b><span>accounts</span></div></div></div>
+  <b class="dl-total" hidden data-n="641" data-repos="owo-connect,owo-drop,owo-tik,owo-volt,owo-buzz,owo-planner,owo-sentinel,owo-drop-pc,DLS-match-centre"></b>
   <div class="box newest"><h4>Newest app</h4><b>OWO CONNECT</b><p>Every chat in one inbox, and every app one swipe away.</p><a href="connect/">Meet CONNECT →</a><img src="mascot/connect-cut.png" alt=""></div>
   <div class="box hi"><h4>Say hi</h4><p>A bug, an idea or just hello? STAR reads every message.</p><a href="contact/">Message STAR</a></div>
 </aside><!--/desk-aside-->
@@ -712,6 +728,7 @@
   // Detail sheet: tap a card to open it; phone Back button or × closes it; links like #volt open it directly
   const sheet = document.getElementById("sheet");
   const $ = id => document.getElementById(id);
+  const STICK = {"tik": "That's no screenshot. Hit play and I'll drop the beat!", "buzz": "Psst… that's a video. Press play. It's the only loud thing I do.", "volt": "Fully charged: a 25-second ad. Plug in with play!", "planner": "Step 1: press play. Step 2: be impressed. 25 seconds, tops.", "sentinel": "Officer's orders: watch the 25-second video. Move along!", "connect": "New message for you: there's a video. Tap play!", "drop": "Incoming! A 25-second ad, landing right there.", "drop-pc": "Watch me beam files phone to laptop in 25 seconds!", "match-centre": "Kick-off! 25 seconds of highlights, right there."};   // same lines as the app pages (site-app-pages.py)
   function openSheet(card, push) {
     sheet.className = "sheet " + card.classList[1];
     $("sheet-icon").src = card.querySelector(".icon").src;
@@ -723,7 +740,20 @@
     hero.className = "hero";
     const d = card.querySelector(".details").cloneNode(true);
     const intro = d.querySelector(".intro");
-    hero.append(intro, card.querySelector(".shot").cloneNode());
+    const adH = [...d.querySelectorAll("h4")].find(h => / in 25 seconds$/.test(h.textContent));
+    if (adH && adH.nextElementSibling && adH.nextElementSibling.tagName === "VIDEO") {
+      // the ad takes the screenshot's place; the app's OWO points at it from a sticker
+      const v = adH.nextElementSibling, cap = v.nextElementSibling, fig = document.createElement("figure"), left = document.createElement("div");
+      fig.className = "adfig"; v.classList.remove("howto"); fig.append(v);
+      if (cap && cap.classList.contains("fine")) { const fc = document.createElement("figcaption"); fc.innerHTML = cap.innerHTML; fig.append(fc); cap.remove(); }
+      adH.remove();
+      const id = card.id, pic = { "drop-pc": "drop", "match-centre": "" }[id] ?? id;
+      const st = document.createElement("button"); st.type = "button"; st.className = "adsticker";
+      st.innerHTML = `<span class="face">${pic ? `<img src="mascot/${pic}.png" alt="" width="76" height="76">` : '<span class="ball" aria-hidden="true">⚽</span>'}</span>` +
+        `<span class="say"><b>▶ It's a video!</b>${STICK[id] || "Press play: 25 seconds."}</span><span class="arrow" aria-hidden="true">➜</span>`;
+      st.onclick = () => { v.scrollIntoView({ block: "center", behavior: "smooth" }); v.play(); };
+      left.append(intro, st); hero.append(left, fig);
+    } else hero.append(intro, card.querySelector(".shot").cloneNode());
     body.append(hero, ...d.childNodes);
     const foot = $("sheet-foot");
     foot.innerHTML = "";
