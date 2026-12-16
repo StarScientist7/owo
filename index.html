@@ -164,7 +164,8 @@
   .owo span { display: block; margin-top: 6px; font-size: 13px; line-height: 1.35; color: var(--muted); }
   /* square cards, all seven in one row: picture, name and app; the job line shows on hover (title) */
   .owo { aspect-ratio: 1; justify-content: center; padding: 8px 6px; min-width: 0; }
-  .owo .pic { width: 64%; max-width: 104px; margin: 0; }
+  .owo .pic { width: 58%; max-width: 104px; margin: 0; flex: none; }   /* never squeezed: the whole OWO always shows */
+  .owo .pic img { display: block; width: 100%; height: auto; }
   .owo b { margin-top: 6px; font-size: clamp(11px, 1.15vw, 14px); } .owo small { font-size: clamp(9.5px, .95vw, 12px); white-space: nowrap; }
   .owo > span:last-child { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   @media (max-width: 640px) {
@@ -227,7 +228,7 @@
   <h2>Meet OWO</h2>
   <p class="owo-intro">A little mascot lives at the top of every OWO phone app, dressed for the job. He wanders about, reacts to what you do, shares a true fact when you're idle, and you can pick him up and drop him. Tap one to meet his app.</p>
   <section class="owos" aria-label="Meet OWO">
-    <button class="owo connect" data-app="connect" style="--t:#161C2C" title="Juggles chat bubbles, catches every new message and cheers your replies."><span class="pic"><img src="mascot/connect.png" alt="OWO in an iris headset with a mic" width="110" height="110"></span>
+    <button class="owo connect" data-app="connect" style="--t:#161C2C" title="Juggles chat bubbles, catches every new message and cheers your replies."><span class="pic"><img src="mascot/connect.png?v=2" alt="OWO in an iris headset with a mic" width="110" height="110"></span>
       <b>The operator</b><small>OWO CONNECT</small><span>Juggles chat bubbles, catches every new message and cheers your replies.</span></button>
     <button class="owo tik" data-app="tik" style="--t:#1F1F1F" title="Scratches records, hums along and snaps Polaroids. Cheers every save."><span class="pic"><img src="mascot/tik.png" alt="OWO in red headphones" width="110" height="110"></span>
       <b>The DJ</b><small>OWO TIK</small><span>Scratches records, hums along and snaps Polaroids. Cheers every save.</span></button>
