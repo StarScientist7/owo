@@ -136,12 +136,15 @@ export function start(host, opt = {}) {
   // ---- the canvas covers the whole width of the window (so he can leave and come back) and the height of the headline.
   // It is exactly as wide as the window, never wider, so the page never gets a sideways scroll.
   const hero = host.parentElement, SPAN = 7.6, ZAMP = 5, tanH = Math.tan(FOV * Math.PI / 360);
-  let W = 1, H = 1, upp = 1, s = 1, box = { x0: -1, x1: 1, y: 1 }, exitX = 10, bannerV = 1, placeCloud = () => {};
+  let W = 1, H = 1, CH = 1, upp = 1, s = 1, box = { x0: -1, x1: 1, y: 1 }, exitX = 10, bannerV = 1, placeCloud = () => {}, big = false;
+  // the world is always framed by the headline; in "big" mode (tricks) the canvas covers the whole window, so loops,
+  // rolls and the close call are never cut off by the headline's edges
+  const view = () => cam.setViewOffset(W, H, 0, big ? -hero.getBoundingClientRect().top : 0, W, CH);
   const fit = () => {
     const hr = hero.getBoundingClientRect(), vw = document.documentElement.clientWidth;
-    host.style.left = -hr.left + "px"; host.style.width = vw + "px";
-    W = vw || 1; H = hero.clientHeight || 1;
-    renderer.setSize(W, H, false); cam.aspect = W / H; cam.updateProjectionMatrix();
+    W = vw || 1; H = hero.clientHeight || 1; CH = big ? innerHeight || 1 : H;
+    Object.assign(host.style, big ? { left: "0px", top: "0px", width: vw + "px", height: CH + "px" } : { left: -hr.left + "px", top: "", width: vw + "px", height: "" });
+    renderer.setSize(W, CH, false); cam.aspect = W / H; view();
     upp = 2 * D * tanH / H;
     s = (opt.span || (hr.width >= 700 ? 130 : 84)) * upp / SPAN;
     const near = D / (D - ZAMP), pad = 4.2 * s, toX = px => (px - W / 2) * upp;
@@ -154,6 +157,8 @@ export function start(host, opt = {}) {
     craft.scale.setScalar(s);
   };
   fit(); new ResizeObserver(fit).observe(hero); addEventListener("resize", fit);
+  const setBig = v => { if (v === big) return; big = v; if (v) document.body.append(host); else hero.prepend(host); host.classList.toggle("big", v); fit(); };
+  const sky = () => { const t = hero.getBoundingClientRect().top; return { top: (H / 2 + t) * upp, bot: (H / 2 + t - innerHeight) * upp }; };   // window edges, in world units
 
   // ---- facts for the banners (built by site-desk.py from the real GitHub numbers)
   let facts = ["Small apps, made with care", "0 ads. 0 accounts.", "Tell a friend. I need passengers!"], fi = 0;
@@ -186,7 +191,7 @@ export function start(host, opt = {}) {
   const P = new V3((box.x0 + box.x1) / 2, 0, 0), dir = new V3(1, 0, 0), wp = new V3();
   const base = () => SPAN * s * 1.25;                      // DROP's pace: about 1.25 wingspans a second
   let speed = base(), tSpeed = speed, speedT = 0, roll = 0, extraRoll = 0, mode = "cruise", modeT = 0, nextTrick = rnd(6, 9), lastTrick = "", tricks = 0;
-  let oi = 0, loop = null, rollT = -1, exitSide = 1, awayFor = 0, then = null, banner = null, parcels = [], prevYaw = 0, front = false, headTurn = 0, wpT = 0;
+  let cc = null, lastClose = -9, wink = 0, oi = 0, loop = null, rollT = -1, exitSide = 1, awayFor = 0, then = null, banner = null, parcels = [], prevYaw = 0, front = false, headTurn = 0, wpT = 0;
   const pickWp = () => {
     for (let k = 0; k < 6; k++) {
       wp.set(rnd(box.x0, box.x1), rnd(-0.8, 0.8) * box.y, rnd(-0.9, 0.9) * ZAMP);
@@ -215,14 +220,21 @@ export function start(host, opt = {}) {
   const trick = () => {
     const pool = ["loop", "loop", "roll", "roll", "drop", "drop", "away"].filter(t => t !== lastTrick);
     tricks++;
-    let t = tricks % 3 === 2 ? "banner" : null;
+    let t = tricks % 3 === 2 ? "banner" : tricks - lastClose >= 4 && Math.random() < 0.5 ? "close" : null;   // the close call stays rare
     t = opt.order ? opt.order[oi++ % opt.order.length] : t || pool[Math.floor(Math.random() * pool.length)];   // opt.order: test-only
-    if (t === "loop") {
-      const h = new V3(dir.x, 0, dir.z).normalize(), r = Math.min(box.y * 0.85, (box.y - P.y) / 2);
-      if (r < box.y * 0.45 || Math.abs(P.z) > ZAMP * 0.8) t = "roll";
-      else { loop = { p0: P.clone(), h, r, th: 0, dur: clamp(2 * Math.PI * r / base(), 2.8, 4.4) }; mode = "loop"; modeT = 0; }
+    if (t === "loop") {                                      // a full-size loop; dives first if he needs the height
+      const h = new V3(dir.x, 0, dir.z).normalize(), m = 4.2 * s, lim = sky(), R = Math.max(box.y * 0.85, SPAN * s * 1.05);
+      const y0 = Math.max(lim.bot + m, Math.min(P.y, lim.top - m - 2 * R)), r = Math.min(R, (lim.top - m - y0) / 2);
+      const run = Math.max(0, P.y - y0) / Math.tan(0.55) + r, ax = Math.abs(h.x);
+      const room = ax > 0.2 ? (h.x > 0 ? exitX * 0.85 - P.x : P.x + exitX * 0.85) / ax : 1e9;
+      if (r < R * 0.6 || Math.abs(P.z) > ZAMP * 0.8 || run > room) t = "roll";
+      else { setBig(true); loop = { p0: P.clone(), y0, h, r, th: 0, dur: clamp(2 * Math.PI * r / base(), 2.8, 4.6) }; mode = P.y - y0 > 0.3 * s ? "setup" : "loop"; modeT = 0; }
     }
-    if (t === "roll") rollT = 0;
+    if (t === "roll") { rollT = 0; setBig(true); }
+    if (t === "close") {                                     // he flies off, turns, and comes straight at you
+      setBig(true); lastClose = tricks; mode = "close"; modeT = 0;
+      cc = { ph: "back", x: rnd(-0.3, 0.3) * (box.x1 - box.x0) / 2 + (box.x0 + box.x1) / 2, y: rnd(-0.3, 0.3) * box.y };
+    }
     if (t === "drop") { const pc = buildParcel(s); pc.position.copy(P).add(new V3(0, -1.2 * s, 0)); pc.userData.v = dir.clone().multiplyScalar(speed * 0.5);
                         pc.userData.t = 0; pc.userData.chute.scale.setScalar(0.05); scene.add(pc); parcels.push(pc); }
     if (t === "banner") startExit("banner");
@@ -251,9 +263,11 @@ export function start(host, opt = {}) {
       wpT += dt; if (P.distanceTo(wp) < SPAN * s * 2 || wpT > 12) pickWp();
       // containment (Reynolds): if he'd leave the box soon, head back towards the middle, turning a little harder
       const ahead = P.clone().addScaledVector(dir, SPAN * s * 1.5);
-      if (ahead.x < box.x0 || ahead.x > box.x1 || Math.abs(ahead.y) > box.y || Math.abs(ahead.z) > ZAMP) {
+      const far = P.clone().addScaledVector(dir, SPAN * s * 2.5);
+      if (ahead.x < box.x0 || ahead.x > box.x1 || Math.abs(ahead.z) > ZAMP) {
         steer(new V3((box.x0 + box.x1) / 2, 0, 0), dt, turnRate() * 1.8); wpT = 99;
-      } else steer(wp, dt, turnRate());
+      } else if (Math.abs(far.y) > box.y * 0.8) steer(new V3(wp.x, 0, wp.z), dt, turnRate());   // level off well before the edge
+      else steer(wp, dt, turnRate());
       P.addScaledVector(dir, speed * dt);
       if (Math.abs(P.x) > exitX) { mode = "away"; modeT = 0; awayFor = rnd(0.6, 1.4); craft.visible = false; exitSide = Math.sign(P.x); then = "enter"; }   // safety net
       if ((nextTrick -= dt) <= 0) trick();
@@ -265,6 +279,37 @@ export function start(host, opt = {}) {
       planeUp = up.clone().multiplyScalar(Math.cos(th)).addScaledVector(L.h, -Math.sin(th));
       if ((puffT -= dt) <= 0) { puff(P.clone().addScaledVector(f, -3.4 * s)); puffT = 0.06; }
       if (th >= 2 * Math.PI) { dir.copy(L.h); mode = "cruise"; pickWp(); }
+    } else if (mode === "setup") {                           // a short dive to the height the loop needs
+      const L = loop, a = 0.55 * clamp((P.y - L.y0) / (SPAN * s * 0.5), 0.12, 1);
+      dir.lerp(L.h.clone().multiplyScalar(Math.cos(a)).addScaledVector(up, -Math.sin(a)), Math.min(1, dt * 4)).normalize();
+      P.addScaledVector(dir, speed * dt);
+      if (P.y <= L.y0 || modeT > 4) { P.y = L.y0; L.p0 = P.clone(); dir.copy(L.h); mode = "loop"; modeT = 0; }
+    } else if (mode === "close") {
+      const C = cc, eye = new V3(0, 0, D);
+      if (C.ph === "back") {                                  // away from you, deep into the sky
+        steer(new V3(C.x, C.y, -ZAMP * 4), dt, turnRate() * 1.6); P.addScaledVector(dir, speed * dt);
+        if (P.z < -ZAMP * 2.6 || modeT > 3) { C.ph = "turn"; modeT = 0; }
+      } else if (C.ph === "turn") {                           // swing round to face you
+        steer(eye, dt, turnRate() * 2.4); P.addScaledVector(dir, speed * dt);
+        if (dir.angleTo(eye.clone().sub(P).normalize()) < 0.3 || modeT > 3.5) { C.ph = "dive"; modeT = 0;
+          const t0 = hero.getBoundingClientRect().top; C.cy = (H / 2 + t0 - innerHeight / 2) * upp;           // the middle of your screen
+          C.pull = Math.max(7, SPAN * s * D / (upp * 0.6 * W)); }                                           // pull up when he's 60% of the screen wide
+      } else if (C.ph === "dive") {                           // straight at you, faster and faster
+        speed = Math.min(base() * 4.5, Math.max(speed, base() * 1.5) + base() * 3.5 * dt);
+        const k = (D - P.z) / D, onRay = new V3(0, C.cy * k - 1.1 * s, P.z);                                            // the line from your eye through the screen's middle
+        P.x += (onRay.x - P.x) * Math.min(1, dt * 2.5); P.y += (onRay.y - P.y) * Math.min(1, dt * 2.5);
+        dir.lerp(eye.clone().sub(P).normalize(), Math.min(1, dt * 4)).normalize(); P.addScaledVector(dir, speed * dt);
+        f = dir.clone(); f.y -= 0.35; f.normalize();                                                         // nose tipped down: you see OWO in the cockpit
+        if (D - P.z < C.pull * 1.7) wink = 0.45;
+        if (D - P.z < C.pull) { C.ph = "pass"; modeT = 0; C.d0 = dir.clone();
+          try { hero.animate([{ transform: "none" }, { transform: "translate(3px,-2px)" }, { transform: "translate(-3px,2px)" }, { transform: "translate(2px,1px)" }, { transform: "none" }], { duration: 320 }); } catch (e) {} }
+      } else {                                                // pull up, right over your head
+        const k = Math.min(1, modeT / 0.4);
+        f = C.d0.clone().multiplyScalar(1 - k).addScaledVector(up, k * 1.3).normalize();
+        planeUp = up.clone().multiplyScalar(1 - k).addScaledVector(C.d0, -k).normalize();
+        P.addScaledVector(f, speed * dt); P.z = Math.min(P.z, D - 6);   // he sweeps over you, never through the screen
+        if (modeT > 0.8) { mode = "away"; modeT = 0; awayFor = rnd(1.2, 2.2); craft.visible = false; exitSide = 1; then = "enter"; speed = tSpeed = base(); }
+      }
     } else if (mode === "toCloud") {                          // fly to the cloud, slow down, settle on it
       const seat = seatPos(), d = P.distanceTo(seat);
       if (d > SPAN * s * 1.6) { steer(seat, dt, turnRate() * 2); speed = clamp(speed, base() * 0.7, base()); P.addScaledVector(dir, speed * dt); }
@@ -304,12 +349,16 @@ export function start(host, opt = {}) {
     }
 
     // keep him inside the headline (top and bottom), and inside the depth range
-    if (mode !== "toCloud" && mode !== "rest") P.y = clamp(P.y, -box.y * 1.08, mode === "banner" ? H / 2 * upp - 2.3 * s : box.y * 1.08);   // the cloud seat is placed inside the screen already   // banners may use the strip up top P.z = clamp(P.z, -ZAMP, ZAMP);
+    if (mode === "cruise" || mode === "exit") {               // a soft edge: he eases back, never scrapes along it
+      const lim = box.y * 1.02; if (Math.abs(P.y) > lim) P.y += (Math.sign(P.y) * lim - P.y) * Math.min(1, dt * 2.5);
+      P.z = clamp(P.z, -ZAMP, ZAMP);
+    }
+    if (mode === "banner") P.y = Math.min(P.y, H / 2 * upp - 2.3 * s);   // banners may use the strip up top
     craft.position.copy(P); craft.position.y += Math.sin(t * 2.1) * 0.12 * s;
 
     // bank into turns (from how fast the heading swings), plus the barrel roll
     const yaw = Math.atan2(dir.x, dir.z); let dy = yaw - prevYaw; dy = Math.atan2(Math.sin(dy), Math.cos(dy)); prevYaw = yaw;
-    if (mode === "cruise" || mode === "exit" || mode === "toCloud") bank = clamp(-dy / Math.max(dt, 1e-3) * 0.9, -0.9, 0.9);
+    if (mode === "cruise" || mode === "exit" || mode === "toCloud" || (mode === "close" && (cc.ph === "back" || cc.ph === "turn"))) bank = clamp(-dy / Math.max(dt, 1e-3) * 0.9, -0.9, 0.9);
     roll += (bank - roll) * Math.min(1, dt * 3);
     if (rollT >= 0) {
       rollT += dt / 1.3; const e = rollT < 1 ? rollT * rollT * (3 - 2 * rollT) : 1; extraRoll = e * Math.PI * 2;
@@ -334,6 +383,7 @@ export function start(host, opt = {}) {
     }
     scPos.needsUpdate = true;
     const blink = (t % 4.3) < 0.12 ? 0.12 : 1; eyes.forEach(e => e.scale.y = blink);
+    if (wink > 0) { wink -= dt; eyes[1].scale.y = 0.12; }       // the close call's wink
     const wantHead = mode === "banner" || mode === "toCloud" || mode === "rest" ? -Math.sign(dir.x) * 1.1 : 0;   // looks at you
     headTurn += (wantHead - headTurn) * Math.min(1, dt * 3); owo.rotation.y = headTurn;
 
@@ -349,6 +399,8 @@ export function start(host, opt = {}) {
       if (fade <= 0) { scene.remove(pc); u.dead = true; }
     }
     parcels = parcels.filter(pc => !pc.userData.dead);
+    if (big && rollT < 0 && mode !== "loop" && mode !== "setup" && mode !== "close" && (!craft.visible || (Math.abs(P.y) < box.y * 1.02 && Math.abs(P.z) <= ZAMP))
+        && !puffs.some(m => m.userData.life > 0)) setBig(false);
     for (const m of puffs) if (m.userData.life > 0) {
       m.userData.life -= dt / 1.4; const l = Math.max(0, m.userData.life);
       m.material.opacity = 0.55 * l; m.scale.setScalar((0.35 + (1 - l) * 1.1) * s); if (l <= 0) m.visible = false;
@@ -363,9 +415,9 @@ export function start(host, opt = {}) {
   const loopFrame = () => {
     if (!on || asleep) { running = false; return; }
     const now = performance.now(), dt = Math.min(0.05, (now - last) / 1000); last = now; t += dt;
-    animate(t, dt); renderer.render(scene, cam); requestAnimationFrame(loopFrame);
+    animate(t, dt); if (big) view(); renderer.render(scene, cam); requestAnimationFrame(loopFrame);
   };
-  new IntersectionObserver(es => { on = es[0].isIntersecting;               // pauses when scrolled away
+  new IntersectionObserver(es => { on = es[0].isIntersecting; if (!on) setBig(false);   // pauses when scrolled away
     if (on && !running && !asleep) { running = true; last = performance.now(); requestAnimationFrame(loopFrame); } }).observe(hero);
   const wake = () => { asleep = false; if (on && !running) { running = true; last = performance.now(); requestAnimationFrame(loopFrame); } };
 
@@ -380,6 +432,7 @@ export function start(host, opt = {}) {
     } else {
       if (banner) { scene.remove(banner); banner.userData.tex.dispose(); banner = null; }
       if (!craft.visible) enterFrom(1);
+      if (mode === "close") { craft.visible = false; enterFrom(1); }
       loop = null; rollT = -1; extraRoll = 0; mode = "toCloud"; modeT = 0;
       try { localStorage.setItem(KEY, "1"); } catch (e) {}
     }
@@ -387,9 +440,9 @@ export function start(host, opt = {}) {
   };
   btn.addEventListener("click", toggle);
   const onOwo = (x, y) => {                                 // is the pointer on OWO (or his cloud)?
-    const hr = hero.getBoundingClientRect(), v = craft.position.clone().project(cam);
+    const cr = renderer.domElement.getBoundingClientRect(), v = craft.position.clone().project(cam);
     if (!craft.visible) return false;
-    const px = (v.x + 1) / 2 * W, py = (1 - v.y) / 2 * H + hr.top, r = SPAN * s / upp * 0.6 * D / (D - craft.position.z);
+    const px = (v.x + 1) / 2 * cr.width + cr.left, py = (1 - v.y) / 2 * cr.height + cr.top, r = SPAN * s / upp * 0.6 * D / (D - craft.position.z);
     return Math.hypot(x - px, y - py) < r;
   };
   document.addEventListener("click", e => {
@@ -401,5 +454,5 @@ export function start(host, opt = {}) {
     hero.style.cursor = onOwo(e.clientX, e.clientY) ? "pointer" : ""; });
   try { if (localStorage.getItem(KEY) === "1") { mode = "rest"; cloudFade = 1; P.copy(seatPos()); } } catch (e) {}
   label();
-  if (opt.order) host._dbg = () => ({ mode, x: +P.x.toFixed(1), y: +P.y.toFixed(1), z: +P.z.toFixed(1), seat: seatPos().toArray().map(v => +v.toFixed(1)), sp: +(speed / base()).toFixed(2), vis: craft.visible, exitX: +exitX.toFixed(1), b: !!banner });   // test-only
+  if (opt.order) host._dbg = () => ({ mode, x: +P.x.toFixed(1), y: +P.y.toFixed(1), z: +P.z.toFixed(1), seat: seatPos().toArray().map(v => +v.toFixed(1)), sp: +(speed / base()).toFixed(2), vis: craft.visible, exitX: +exitX.toFixed(1), b: !!banner, big, ph: cc && cc.ph });   // test-only
 }
