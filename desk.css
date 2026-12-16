@@ -1,3 +1,5 @@
+/* pages without their own button colours (privacy) borrow ink-on-paper ones */
+:where(:root) { --btn: var(--ink); --btn-ink: var(--bg); }   /* zero specificity: never beats a page's own colours */
 /* OWO apps · site layer for every screen: top bar (☰ menu on phones), side panel or "what's happening" strip,
    About / Contact / What's new pages, animations. Built with owo-kit/site-desk.py.
    Sizes: phones < 760px · tablets and scaled laptops 760px+ (full top bar) · 900px+ two-column cards · 1180px+ side panel. */
@@ -205,3 +207,35 @@ html, body { overflow-x: clip; }                   /* nothing (blobs, OWO leavin
   .drawer { transition: none; }
 }
 .dl-total[hidden] { display: none !important; }   /* the download counter stays hidden until it is shown on purpose (1,000+) */
+
+/* ---------- 1180px+: every page gets a side panel like the home page (STAR, 2026-12-16) ---------- */
+@media (min-width: 1180px) {
+  .wrap.withside { max-width: 1240px; padding-left: 28px; padding-right: 28px; display: grid; grid-template-columns: minmax(0, 1fr) 310px; column-gap: 44px; align-items: start; }
+  .wrap.withside > * { grid-column: 1; min-width: 0; }
+  .wrap.withside > .side { grid-column: 2; grid-row: 1 / span 60; }
+  .wrap.withside > footer { grid-column: 1 / -1; }
+  .side .small { margin: 10px 0 0; font-size: 13.5px; line-height: 1.45; color: var(--muted); }
+  .glance dl { margin: 0; display: grid; gap: 0; }
+  .glance dl > div { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-top: 1px solid var(--line); font-size: 14.5px; }
+  .glance dl > div:first-child { border-top: 0; padding-top: 0; }
+  .glance dt { color: var(--muted); } .glance dd { margin: 0; font-weight: 650; text-align: right; }
+  .mbox { display: block; text-decoration: none; color: var(--ink); transition: border-color .2s, transform .25s; }
+  .mbox:hover { border-color: var(--a) !important; transform: translateY(-3px); }
+  .mbox .pic { display: grid; place-items: center; width: 116px; height: 116px; margin: 2px auto 10px; border-radius: 26px; background: var(--t); }
+  .mbox .pic img { width: 100px; height: auto; animation: bob 2.6s ease-in-out infinite; }
+  .mbox p { margin: 0; font-size: 14px; line-height: 1.45; color: var(--muted); text-align: center; }
+  .pts { margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.45; } .pts li { margin: 4px 0; }
+  .pair { display: flex; gap: 12px; align-items: center; padding: 8px; margin: 0 -8px; border-radius: 14px; color: var(--ink); text-decoration: none; transition: background .15s; }
+  .pair:hover { background: color-mix(in srgb, var(--accent) 12%, transparent); }
+  .pair img { width: 44px; height: 44px; border-radius: 12px; flex: none; }
+  .pair b { display: block; font: 650 15px/1.25 var(--sans); } .pair span { display: block; font-size: 13px; line-height: 1.35; color: var(--muted); margin-top: 2px; }
+  .mini-owos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .mini-owos a { aspect-ratio: 1; border-radius: 14px; background: var(--t); display: grid; place-items: center; transition: transform .2s; }
+  .mini-owos a:hover { transform: translateY(-3px) rotate(-4deg); }
+  .mini-owos img { width: 78%; height: auto; }
+  .busy ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  .busy li { display: grid; grid-template-columns: 74px 1fr 28px; align-items: center; gap: 8px; font-size: 14px; }
+  .busy i { display: block; height: 10px; border-radius: 99px; background: var(--a); }
+  .busy b { text-align: right; }
+}
+@media (min-width: 1180px) and (prefers-reduced-motion: reduce) { .mbox .pic img { animation: none; } }
