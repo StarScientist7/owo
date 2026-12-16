@@ -920,18 +920,15 @@ function devCode() {
 }
 
 function supportSheet() {
-  const NUMBER = '0780 449828';
   const { box } = sheet({ center: true });
+  const url = 'https://starscientist7.github.io/owo/';
   box.append(h('div', { class: 'h1', style: 'color:var(--clay)', text: '♥' }), h('div', { class: 'h1', text: 'Support OWO' }),
     h('p', { style: 'font-size:15px;line-height:1.45;margin:10px 0 0;color:color-mix(in srgb, var(--ink) 80%, transparent)',
-      text: 'OWO apps are free, with no ads, made by one person. If one of them made your day easier, a small tip helps keep them coming.' }),
-    h('div', { class: 'caps', style: 'color:var(--sage);margin-top:22px', text: 'MTN MOBILE MONEY' }),
-    h('div', { class: 'big', text: NUMBER }),
-    pbtn('Copy number', true, () => {
-      const done = () => showBar(`Number copied: ${NUMBER}`);
-      (navigator.clipboard ? navigator.clipboard.writeText(NUMBER.replace(' ', '')) : Promise.reject()).then(done, () => showBar(NUMBER));
-    }),
-    h('div', { class: 'sub', style: 'font-size:14px;margin-top:14px', text: 'Dial *165# → Send money. Any amount is a big thank-you.' }));
+      text: 'OWO apps are free, with no ads, made by one person. A worldwide tip jar is on its way ☕ Until then, the kindest tip is free: share OWO with a friend.' }),
+    pbtn('Share OWO', true, () => {
+      if (navigator.share) navigator.share({ title: 'OWO apps', url }).catch(() => {});
+      else (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(() => showBar('Link copied ✓'), () => showBar(url));
+    }));
 }
 
 // ------------------------------------------------------------------ start

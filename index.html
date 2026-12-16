@@ -552,9 +552,8 @@
   <h2 id="support">Support OWO ♥</h2>
   <section class="support">
     <p style="margin:0;color:var(--muted)">OWO apps are free, with no ads, made by one person. If one of them made your day easier, a small tip helps keep them coming.</p>
-    <div class="kicker" style="margin-top:18px">MTN Mobile Money</div>
-    <div class="num">0780 449828</div>
-    <button class="copy" id="copy">Copy number</button>
+    <p style="margin:14px 0 0">A worldwide tip jar is on its way ☕ Until then, the kindest tip is free: share OWO with a friend.</p>
+    <button class="copy" id="copy">Share OWO</button>
   </section>
 
   <footer>
@@ -733,8 +732,10 @@
   if (first) openSheet(first, false);
 
   document.getElementById("copy").addEventListener("click", async (e) => {
-    try { await navigator.clipboard.writeText("0780449828"); e.target.textContent = "Copied ✓"; }
-    catch (err) { e.target.textContent = "0780449828"; }
+    const url = "https://starscientist7.github.io/owo/";
+    try { if (navigator.share) { await navigator.share({ title: "OWO apps", text: "Free, no-ads apps made with care:", url }); return; }
+          await navigator.clipboard.writeText(url); e.target.textContent = "Link copied ✓"; }
+    catch (err) { if (err && err.name !== "AbortError") e.target.textContent = url; }
   });
 </script>
 
