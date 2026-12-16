@@ -7,6 +7,9 @@
 /* ---------- the extra pages (About, Contact, What's new) ---------- */
 .xpage h1 { font: 500 clamp(38px, 9vw, 60px)/1.05 var(--serif); margin: 8px 0 12px; }
 .xpage .lede { margin-bottom: 8px; }
+.maker { display: flex; align-items: center; gap: 18px; }
+.maker img { flex: none; width: 96px; height: 96px; border-radius: 50%; box-shadow: 0 6px 18px #0002; }
+@media (max-width: 520px) { .maker img { width: 72px; height: 72px; } }
 .prose { font-size: 17px; line-height: 1.65; max-width: 40em; }
 .prose p { margin: 0 0 14px; } .prose h2 { margin-top: 34px; }
 .prose a, .promises a { color: var(--accent); }
