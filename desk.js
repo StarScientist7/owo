@@ -37,8 +37,8 @@
   // app cards: a clear "Open page" button everywhere; on bigger screens a click on the card opens its page
   // (on phones a tap still opens the quick sheet, and the button goes to the full page)
   $$(".apps .app").forEach(card => {
-    const pg = $("a.pg", card), hint = $(".more-hint", card);
-    if (pg && hint && !$(".open-pg", card)) {
+    const pg = $("a.pg", card);
+    if (pg && !$(".open-pg", card)) for (const hint of $$(".more-hint", card)) {
       const a = document.createElement("a"); a.className = "open-pg"; a.href = pg.getAttribute("href"); a.textContent = "Open page →";
       hint.after(a);
     }
@@ -46,11 +46,11 @@
   const toPage = (card, e) => { const pg = $("a.pg", card); if (!pg) return; e.stopImmediatePropagation(); e.preventDefault(); location.href = pg.getAttribute("href"); };
   document.addEventListener("click", e => {
     const card = e.target.closest(".apps .app");
-    if (card && !e.target.closest("a") && big.matches) toPage(card, e);
+    if (card && !e.target.closest("a") && (big.matches || !document.getElementById("sheet"))) toPage(card, e);
   }, true);
   document.addEventListener("keydown", e => {
     const card = e.target.closest && e.target.closest(".apps .app");
-    if (card && (e.key === "Enter" || e.key === " ") && big.matches) toPage(card, e);
+    if (card && (e.key === "Enter" || e.key === " ") && (big.matches || !document.getElementById("sheet"))) toPage(card, e);
   }, true);
 
   // OWO the pilot flies his 3D biplane round the home headline (three.js, loaded after the page)
