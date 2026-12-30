@@ -43,20 +43,23 @@
 <div class="wrap withside">
   <div class="kicker"><a href="../">OWO apps</a> · Privacy</div>
   <h1>Privacy, <em>plainly</em></h1>
-  <p class="lede">The OWO apps have no accounts, no ads and no trackers. They send a few anonymous counts so I know which apps people actually use. That's it.</p>
-  <p class="muted">Applies to OWO CONNECT, OWO DROP, OWO TIK, OWO Volt, OWO Buzz, OWO Planner and OWO Sentinel for Android. Last updated 30 December 2026.</p>
+  <p class="lede">No accounts, no ads, and nothing that follows you around other apps or websites. The apps and this website do send a few anonymous counts, so I know what people actually use. Here is exactly what.</p>
+  <p class="muted">Applies to OWO CONNECT, OWO DROP, OWO TIK, OWO Volt, OWO Buzz, OWO Planner and OWO Sentinel for Android, OWO DROP and OWO TIK for PC, and this website. Last updated 30 December 2026.</p>
 
   <h2>What every app sends</h2>
   <div class="card">
     <h3>Anonymous daily counts</h3>
-    <p>On first launch each install gets a random ID from an anonymous Firebase sign-in. It is not linked to your name, phone number, email or Google account. Once a day, when you're online, the app sends:</p>
+    <p>On first launch each install gets a random ID from an anonymous Firebase sign-in. It is not linked to your name, phone number, email or Google account. For each day you use it, when you're online, the app sends:</p>
     <ul>
-      <li>app version, Android version and phone model</li>
+      <li>app version, Android version and phone model (on a computer: the system it runs)</li>
       <li>country (from your network or phone settings, not GPS)</li>
       <li>how many times you opened the app, how many things you saved, and minutes on screen</li>
       <li>which app installed it (for example a browser, WhatsApp or a file-sharing app)</li>
     </ul>
+    <p>While an app is open on your screen, it also sends a tiny "open right now" signal every few seconds, so I can see how many people are using it at that moment. It carries the random ID and the time, nothing else.</p>
     <p>This goes to a Firebase database run by Google, which only I can read. I use it to see which apps are worth improving. It is never sold or shared.</p>
+    <h3>Crash notes</h3>
+    <p>If an app crashes, it sends a short note about what broke and where in the code, with the app version and phone model, so I can fix it. Links, numbers and file paths are blanked out first. Turning off anonymous counts turns these off too.</p>
     <h3>Things you choose to send</h3>
     <ul>
       <li><b>Feedback:</b> your message, plus a way to reach you only if you type one in.</li>
@@ -66,6 +69,26 @@
     <p>The apps ask GitHub whether a newer version exists. GitHub sees a normal web request, like any browser visit. An update is only installed when you tap to install it.</p>
     <h3>Accessibility service (Volt and Buzz)</h3>
     <p>Some phones (TECNO, Infinix, itel) freeze apps while the screen is locked, which would silence alarms. They leave apps with an accessibility service alone, so Volt and Buzz include one that does nothing. It reads no screen content, no typing and nothing from other apps. Turning it on is optional.</p>
+  </div>
+
+  <h2 id="website">This website</h2>
+  <div class="card">
+    <h3>Anonymous visit counts</h3>
+    <p>On your first visit, your browser gets a random ID from an anonymous Firebase sign-in and keeps it in its own storage (not a cookie, but it does a similar job). It is not linked to your name, email or any account. For each day you visit, the site sends:</p>
+    <ul>
+      <li>how many OWO pages you opened, and whether it was your first visit</li>
+      <li>where you came from (for example Google, WhatsApp, TikTok or another website's name)</li>
+      <li>phone or computer, and a country guessed from your time zone or language, not GPS</li>
+      <li>which apps you looked at and which downloads you tapped</li>
+      <li>one sign that you're a person and not a robot (a tap, a scroll, a key press, a mouse move or five seconds on the page), never what you typed or where you tapped</li>
+    </ul>
+    <p>It goes to the same Google-run database as the app counts. Only I can read it, and it is never sold or shared.</p>
+    <h3>Messages to STAR</h3>
+    <p>The message box sends what you write, a way to reach you only if you add one, the guessed country, and whether you're on a phone or a computer. It carries the same random ID, so my reply can show up in the browser you wrote from.</p>
+    <h3>Who else sees your visit</h3>
+    <p>GitHub hosts this site and Google runs the database, so both see your internet (IP) address, as with any website. I don't save it.</p>
+    <h3>Clearing it</h3>
+    <p>Clear this site's data in your browser and the random ID is gone; the next visit starts with a new one. To have past counts deleted, send me a message from the same browser first.</p>
   </div>
 
   <h2>App by app</h2>
@@ -89,7 +112,8 @@
   <h2>Your choices</h2>
   <div class="card">
     <ul>
-      <li>You can turn the counts off any time: the <b>Share anonymous counts</b> switch is in each app's i menu (⚙ Settings in OWO DROP for PC).</li>
+      <li>You can turn the counts off any time: the <b>Share anonymous counts</b> switch is in each app's i menu (⚙ Settings in the PC apps).</li>
+      <li>This website has no such switch yet; see "Clearing it" above.</li>
       <li>Uninstalling an app deletes everything it kept on your phone.</li>
       <li>To have the anonymous counts from your phone deleted, send a message from the app's feedback box or email me. Include the app name and roughly when you installed it.</li>
       <li>The apps are fine for all ages: nobody's name, contacts, photos or messages are collected, children's included.</li>
