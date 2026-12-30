@@ -33,6 +33,13 @@
   li { margin: 4px 0; }
   a { color: var(--accent); }
   .muted { color: var(--muted); font-size: 14px; }
+  .sw { display: flex; align-items: center; gap: 14px; width: 100%; margin: 8px 0 6px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 14px; background: var(--bg); color: var(--ink); font: 600 16px/1.3 var(--sans); text-align: left; cursor: pointer; }
+  .sw small { display: block; margin-top: 2px; font-weight: 400; font-size: 14px; color: var(--muted); }
+  .sw i { flex: none; margin-left: auto; width: 46px; height: 28px; padding: 3px; border-radius: 99px; background: var(--muted); transition: background .2s; }
+  .sw i::after { content: ""; display: block; width: 22px; height: 22px; border-radius: 50%; background: #fff; transition: transform .2s; }
+  .sw[aria-checked="true"] i { background: #2E9E5B; } .sw[aria-checked="true"] i::after { transform: translateX(18px); }
+  .sw:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; } .sw:disabled { opacity: .6; cursor: default; }
+  @media (prefers-reduced-motion: reduce) { .sw i, .sw i::after { transition: none; } }
   footer { margin-top: 40px; color: var(--muted); font-size: 14px; text-align: center; }
   footer a { color: inherit; }
 </style>
@@ -87,8 +94,11 @@
     <p>The message box sends what you write, a way to reach you only if you add one, the guessed country, and whether you're on a phone or a computer. It carries the same random ID, so my reply can show up in the browser you wrote from.</p>
     <h3>Who else sees your visit</h3>
     <p>GitHub hosts this site and Google runs the database, so both see your internet (IP) address, as with any website. I don't save it.</p>
+    <h3 id="visits">Turning it off</h3>
+    <button class="sw" id="visit-switch" type="button" role="switch" aria-checked="true" aria-describedby="visit-note"><span>Count my visits<small id="visit-note" aria-live="polite">On. Thanks, it helps me see what people use.</small></span><i aria-hidden="true"></i></button>
+    <p>It works for this browser only. With it off, no visit counts are sent, and the message box and my replies still work. Counts already sent stay until you ask me to delete them.</p>
     <h3>Clearing it</h3>
-    <p>Clear this site's data in your browser and the random ID is gone; the next visit starts with a new one. To have past counts deleted, send me a message from the same browser first.</p>
+    <p>Clear this site's data in your browser and the random ID is gone; the next visit starts with a new one. That also forgets the switch above, so turn it off again if you had it off. To have past counts deleted, send me a message from the same browser first.</p>
   </div>
 
   <h2>App by app</h2>
@@ -113,7 +123,7 @@
   <div class="card">
     <ul>
       <li>You can turn the counts off any time: the <b>Share anonymous counts</b> switch is in each app's i menu (⚙ Settings in the PC apps).</li>
-      <li>This website has no such switch yet; see "Clearing it" above.</li>
+      <li>For this website, use the <a href="#visits">Count my visits</a> switch above.</li>
       <li>Uninstalling an app deletes everything it kept on your phone.</li>
       <li>To have the anonymous counts from your phone deleted, send a message from the app's feedback box or email me. Include the app name and roughly when you installed it.</li>
       <li>The apps are fine for all ages: nobody's name, contacts, photos or messages are collected, children's included.</li>
@@ -134,5 +144,18 @@
     Phone apps open source on <a href="https://github.com/StarScientist7">GitHub</a> · GPL-3.0
   </footer>
 </div>
+<script>
+  // "Count my visits": every page's visit counter reads owo-visit-off before it sends anything
+  (() => {
+    const K = "owo-visit-off", b = document.getElementById("visit-switch"), note = document.getElementById("visit-note");
+    const show = () => { const on = localStorage.getItem(K) !== "1"; b.setAttribute("aria-checked", on);
+      note.textContent = on ? "On. Thanks, it helps me see what people use." : "Off. OWO has closed his eyes."; };
+    try {
+      show();
+      b.addEventListener("click", () => { if (localStorage.getItem(K) === "1") localStorage.removeItem(K); else localStorage.setItem(K, "1"); show(); });
+      addEventListener("storage", show); addEventListener("pageshow", show);
+    } catch (e) { b.setAttribute("aria-checked", "false"); b.disabled = true; note.textContent = "Your browser blocks storage for this site, so visits aren't counted."; }
+  })();
+</script>
 </body>
 </html>

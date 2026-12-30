@@ -266,6 +266,7 @@
     const KEY = "AIzaSyCLVbj9ldx5mRm_Bxtjl1fmqnthWth8ZNc";
     const WHERE = location.hostname === "starscientist7.github.io" ? "owo" : "dev";
     const LS = localStorage, P = "owo-visit-";
+    const off = () => LS.getItem(P + "off") === "1";   // "Count my visits" on the privacy page switched off: no counts from this browser
     const ZONES = { "Africa/Kampala": "UG", "Africa/Nairobi": "KE", "Africa/Dar_es_Salaam": "TZ", "Africa/Kigali": "RW", "Africa/Juba": "SS",
       "Africa/Kinshasa": "CD", "Africa/Lubumbashi": "CD", "Africa/Addis_Ababa": "ET", "Africa/Mogadishu": "SO", "Africa/Bujumbura": "BI",
       "Africa/Lagos": "NG", "Africa/Accra": "GH", "Africa/Johannesburg": "ZA", "Africa/Cairo": "EG", "Africa/Lusaka": "ZM",
@@ -313,8 +314,8 @@
     // 5) "human" mark: robots load the page but almost never touch, scroll or stay. h = how this browser showed a person
     //    is here today: t touch/click, w wheel scroll, k key, m mouse moved, v page on screen 5 s (weakest). Unset = unsure.
     row.n = Math.min(row.n + 1, 1000);
-    LS.setItem(P + "seen", "1");
-    const save = () => LS.setItem(P + "row", JSON.stringify(row));
+    if (!off()) LS.setItem(P + "seen", "1");
+    const save = () => { if (!off()) LS.setItem(P + "row", JSON.stringify(row)); };
     save();
 
     async function token() {
@@ -339,6 +340,7 @@
     let busy = Promise.resolve();
     function send(keepalive) {
       busy = busy.then(async () => {
+        if (off()) return;
         const t = await token();
         const body = { n: row.n, r: row.r, d: device, c: country, o: row.o.join(",").slice(0, 80), k: row.k.join(",").slice(0, 80), f: !!row.f, t: { ".sv": "timestamp" } };
         if (row.h) body.h = row.h;
@@ -395,6 +397,7 @@
       document.body.appendChild(box);
     }
     busy.then(async () => {
+      if (off() && !LS.getItem(P + "auth")) return;   // counts off and never wrote to STAR: no ID, so no replies to look for
       const t = await token();
       const res = await fetch(`${DB}/replies/${t.uid}.json?auth=${t.id}`);
       const all = res.ok ? (await res.json()) || {} : {}, seen = JSON.parse(LS.getItem(RS) || "[]");
