@@ -15,7 +15,7 @@
 <link rel="icon" href="/owo/icons/drop.svg">
 <style>
   :root {
-    --bg: #F5F3EE; --card: #FFFFFF; --ink: #1D1B19; --muted: #77726B; --line: #E5E0D8;
+    --bg: #F5F3EE; --card: #FFFFFF; --ink: #1D1B19; --muted: #6F6A64; --line: #E5E0D8;
     --accent: #B8755C; --btn: #1D1B19; --btn-ink: #FFFFFF;
     --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Noto Serif", serif;
     --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
@@ -51,11 +51,11 @@
   .app > div > ul, .app > div > [data-for] > ul { margin: 12px 0 14px; padding-left: 18px; font-size: 15px; }
   .app > div > ul li, .app > div > [data-for] > ul li { margin: 3px 0; }
   .app .shot { width: 112px; border-radius: 12px; border: 1px solid var(--line); align-self: start; background: var(--bg); }
-  .more-hint { display: inline-block; margin-left: 10px; font-size: 14px; font-weight: 600; color: var(--a); }
+  .more-hint { display: inline-block; margin-left: 10px; font-size: 14px; font-weight: 600; color: var(--a-text, var(--a)); }
   .dl { display: inline-flex; align-items: center; gap: 10px; padding: 13px 20px; border-radius: 999px;
-        background: var(--a); color: var(--a-ink); font-weight: 650; text-decoration: none; font-size: 16px; }
+        background: var(--a-btn, var(--a)); color: var(--a-ink); font-weight: 650; text-decoration: none; font-size: 16px; }
   .dl:active { transform: scale(.98); }
-  .dl small { font-weight: 500; opacity: .8; }
+  .dl small { font-weight: 500; }
   .meta { display: block; margin-top: 8px; font-size: 13px; color: var(--muted); }
   .meta a { color: inherit; }
   .planner  { --a: #6B8C77; }
@@ -111,8 +111,8 @@
   .adsticker:hover { transform: rotate(0deg) scale(1.03); } .adsticker:focus-visible { outline: 3px solid var(--a); outline-offset: 3px; }
   .adsticker .face { flex: none; width: 76px; height: 76px; border-radius: 20px; background: var(--a); display: grid; place-items: center; overflow: hidden; }
   .adsticker .face img { width: 100%; animation: bob 2.6s ease-in-out infinite; } .adsticker .ball { font-size: 46px; animation: bob 2.6s ease-in-out infinite; }
-  .adsticker .say { font-size: 14.5px; line-height: 1.35; color: var(--muted); } .adsticker .say b { display: block; color: var(--a); font-size: 17px; margin-bottom: 2px; }
-  .adsticker .arrow { flex: none; font-size: 30px; color: var(--a); animation: nudge 1.2s ease-in-out infinite; }
+  .adsticker .say { font-size: 14.5px; line-height: 1.35; color: var(--muted); } .adsticker .say b { display: block; color: var(--a-text, var(--a)); font-size: 17px; margin-bottom: 2px; }
+  .adsticker .arrow { flex: none; font-size: 30px; color: var(--a-text, var(--a)); animation: nudge 1.2s ease-in-out infinite; }
   @keyframes nudge { 50% { transform: translateX(6px); } }
   @media (prefers-reduced-motion: reduce) { .adsticker .face img, .adsticker .ball, .adsticker .arrow { animation: none; } }
   .sheet .hero:has(.adfig) { grid-template-columns: 1fr 230px; } .sheet .adfig { width: 230px; }
@@ -172,7 +172,7 @@
   @keyframes bob { 50% { transform: translateY(-4px); } }
   @media (prefers-reduced-motion: reduce) { .owo img { animation: none; } }
   .owo b { display: block; margin-top: 8px; font: 650 14px/1.2 var(--sans); }
-  .owo small { display: block; margin-top: 2px; font-size: 12px; font-weight: 600; color: var(--a); }
+  .owo small { display: block; margin-top: 2px; font-size: 12px; font-weight: 600; color: var(--a-text, var(--a)); }
   .owo span { display: block; margin-top: 6px; font-size: 13px; line-height: 1.35; color: var(--muted); }
   /* square cards, all seven in one row: picture, name and app; the job line shows on hover (title) */
   .owo { aspect-ratio: 1; justify-content: center; padding: 8px 6px; min-width: 0; }
@@ -196,11 +196,11 @@
   .ck-list b { display: block; font: 600 15px/1.25 var(--sans); }
   .ck-list span { display: block; font-size: 13.5px; color: var(--muted); }
   .ck-list .v { margin-left: auto; flex: none; font: 700 13px/1 var(--sans); padding: 6px 10px; border-radius: 999px; white-space: nowrap; }
-  .ck-list .ok { background: #2E7D4F22; color: #2E7D4F; } .ck-list .no { background: #C0392B1F; color: #C0392B; } .ck-list .maybe { background: var(--line); color: var(--muted); }
+  .ck-list .ok { background: #2E7D4F22; color: #296F46; } .ck-list .no { background: #C0392B1F; color: #B33528; } .ck-list .maybe { background: var(--line); color: var(--ink); }
   @media (prefers-color-scheme: dark) { .ck-list .ok { color: #6FCF97; } .ck-list .no { color: #FF8A7A; } }
   .ck-tip { margin: 14px 0 0; padding: 12px 14px; border-radius: 14px; border: 1px dashed var(--line); font-size: 14.5px; }
   .ck-tip:empty { display: none; }
-  .ck-tip a { color: var(--accent); font-weight: 600; }
+  .ck-tip a { color: var(--link); font-weight: 600; }
   .ck-share { margin-top: 14px; background: none; border: 1px solid var(--line); border-radius: 999px; padding: 10px 16px;
               font: 600 14px var(--sans); color: var(--ink); cursor: pointer; }
   /* FAQ: plain questions that fold open */
@@ -219,11 +219,11 @@
   footer { margin-top: 40px; color: var(--muted); font-size: 14px; text-align: center; }
   footer a { color: inherit; }
 </style>
-<!--desk-head--><script data-device>(function(d,u,h){var o=/Android|iPhone|iPad|iPod|CrOS/i.test(u)?"":/Windows/i.test(u)?"win":/Linux|X11/i.test(u)?"linux":"";d.dataset.os=o||"win";d.dataset.dev=o?"pc":"phone";d.dataset.view=/^#(.+-)?pc$/.test(h)?"pc":h==="#phone"?"phone":d.dataset.dev;addEventListener("hashchange",function(){var v=/^#(pc|phone)$/.exec(location.hash);if(!v)return;d.dataset.view=v[1];document.querySelectorAll("video").forEach(function(x){x.pause()});scrollTo(0,0)})})(document.documentElement,navigator.userAgent,location.hash)</script><link rel="stylesheet" href="/owo/desk.css?v=4a57b024"><script src="/owo/desk.js?v=4a57b024" defer></script><!--/desk-head-->
+<!--desk-head--><script data-device>(function(d,u,h){var o=/Android|iPhone|iPad|iPod|CrOS/i.test(u)?"":/Windows/i.test(u)?"win":/Linux|X11/i.test(u)?"linux":"";d.dataset.os=o||"win";d.dataset.dev=o?"pc":"phone";d.dataset.view=/^#(.+-)?pc$/.test(h)?"pc":h==="#phone"?"phone":d.dataset.dev;addEventListener("hashchange",function(){var v=/^#(pc|phone)$/.exec(location.hash);if(!v)return;d.dataset.view=v[1];document.querySelectorAll("video").forEach(function(x){x.pause()});scrollTo(0,0)})})(document.documentElement,navigator.userAgent,location.hash)</script><link rel="stylesheet" href="/owo/desk.css?v=e679579d"><script src="/owo/desk.js?v=e679579d" defer></script><!--/desk-head-->
 </head>
 <body>
-<!--desk-nav--><nav class="topnav" aria-label="Site"><div class="in"><a class="brand" href="/owo/" aria-label="OWO apps home"><span class="o">O<i>W</i>O</span><small>apps</small></a><ul class="links"><li><a href="/owo/">Home</a></li><li class="has-menu"><button type="button" aria-expanded="false" aria-haspopup="true">Apps</button><div class="menu"><a class="connect" href="/owo/connect/"><img src="/owo/icons/connect.svg" alt=""><div><b>OWO CONNECT</b><span>Every chat, one inbox</span></div></a><a class="drop" href="/owo/drop/"><img src="/owo/icons/drop.svg" alt=""><div><b>OWO DROP</b><span>Send files offline, full speed</span></div></a><a class="tik" href="/owo/tik/"><img src="/owo/icons/tik.svg" alt=""><div><b>OWO TIK</b><span>Grab it, keep it</span></div></a><a class="volt" href="/owo/volt/"><img src="/owo/icons/volt.svg" alt=""><div><b>OWO Volt</b><span>Battery and power-cut guardian</span></div></a><a class="buzz" href="/owo/buzz/"><img src="/owo/icons/buzz.svg" alt=""><div><b>OWO Buzz</b><span>Silent alarms, vibration only</span></div></a><a class="planner" href="/owo/planner-app/"><img src="/owo/icons/planner.svg" alt=""><div><b>OWO Planner</b><span>Goals, steps and streaks</span></div></a><a class="sentinel" href="/owo/sentinel/"><img src="/owo/icons/sentinel.svg" alt=""><div><b>OWO Sentinel</b><span>Anti-theft for your SIM cards</span></div></a><a class="all" href="/owo/#apps">See them all on the home page</a></div></li><li><a href="/owo/whats-new/">What's new</a></li><li><a href="/owo/about/">About</a></li><li><a href="/owo/contact/" class="on" aria-current="page">Contact</a></li><li><a href="/owo/lab/">OWO Lab</a></li></ul><a class="cta" href="/owo/#apps">Download</a><button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="drawer"><span></span></button></div></nav><div class="drawer" id="drawer"><ul class="dl-links"><li><a href="/owo/">Home</a></li><li><a href="/owo/whats-new/">What's new</a></li><li><a href="/owo/about/">About</a></li><li><a href="/owo/contact/" class="on" aria-current="page">Contact</a></li><li><a href="/owo/lab/">OWO Lab</a></li></ul><h4>The apps</h4><div class="apps-list"><a class="connect" href="/owo/connect/"><img src="/owo/icons/connect.svg" alt="">CONNECT</a><a class="drop" href="/owo/drop/"><img src="/owo/icons/drop.svg" alt="">DROP</a><a class="tik" href="/owo/tik/"><img src="/owo/icons/tik.svg" alt="">TIK</a><a class="volt" href="/owo/volt/"><img src="/owo/icons/volt.svg" alt="">Volt</a><a class="buzz" href="/owo/buzz/"><img src="/owo/icons/buzz.svg" alt="">Buzz</a><a class="planner" href="/owo/planner-app/"><img src="/owo/icons/planner.svg" alt="">Planner</a><a class="sentinel" href="/owo/sentinel/"><img src="/owo/icons/sentinel.svg" alt="">Sentinel</a></div></div><!--/desk-nav-->
-<div class="wrap xpage withside">
+<!--desk-nav--><a class="skip" href="#main">Skip to the page</a><nav class="topnav" aria-label="Site"><div class="in"><a class="brand" href="/owo/" aria-label="OWO apps home"><span class="o">O<i>W</i>O</span><small>apps</small></a><ul class="links"><li><a href="/owo/">Home</a></li><li class="has-menu"><button type="button" aria-expanded="false" aria-haspopup="true">Apps</button><div class="menu"><a class="connect" href="/owo/connect/"><img src="/owo/icons/connect.svg" alt=""><div><b>OWO CONNECT</b><span>Every chat, one inbox</span></div></a><a class="drop" href="/owo/drop/"><img src="/owo/icons/drop.svg" alt=""><div><b>OWO DROP</b><span>Send files offline, full speed</span></div></a><a class="tik" href="/owo/tik/"><img src="/owo/icons/tik.svg" alt=""><div><b>OWO TIK</b><span>Grab it, keep it</span></div></a><a class="volt" href="/owo/volt/"><img src="/owo/icons/volt.svg" alt=""><div><b>OWO Volt</b><span>Battery and power-cut guardian</span></div></a><a class="buzz" href="/owo/buzz/"><img src="/owo/icons/buzz.svg" alt=""><div><b>OWO Buzz</b><span>Silent alarms, vibration only</span></div></a><a class="planner" href="/owo/planner-app/"><img src="/owo/icons/planner.svg" alt=""><div><b>OWO Planner</b><span>Goals, steps and streaks</span></div></a><a class="sentinel" href="/owo/sentinel/"><img src="/owo/icons/sentinel.svg" alt=""><div><b>OWO Sentinel</b><span>Anti-theft for your SIM cards</span></div></a><a class="all" href="/owo/#apps">See them all on the home page</a></div></li><li><a href="/owo/whats-new/">What's new</a></li><li><a href="/owo/about/">About</a></li><li><a href="/owo/contact/" class="on" aria-current="page">Contact</a></li><li><a href="/owo/lab/">OWO Lab</a></li></ul><a class="cta" href="/owo/#apps">Download</a><button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="drawer"><span></span></button></div></nav><div class="drawer" id="drawer"><ul class="dl-links"><li><a href="/owo/">Home</a></li><li><a href="/owo/whats-new/">What's new</a></li><li><a href="/owo/about/">About</a></li><li><a href="/owo/contact/" class="on" aria-current="page">Contact</a></li><li><a href="/owo/lab/">OWO Lab</a></li></ul><h4>The apps</h4><div class="apps-list"><a class="connect" href="/owo/connect/"><img src="/owo/icons/connect.svg" alt="">CONNECT</a><a class="drop" href="/owo/drop/"><img src="/owo/icons/drop.svg" alt="">DROP</a><a class="tik" href="/owo/tik/"><img src="/owo/icons/tik.svg" alt="">TIK</a><a class="volt" href="/owo/volt/"><img src="/owo/icons/volt.svg" alt="">Volt</a><a class="buzz" href="/owo/buzz/"><img src="/owo/icons/buzz.svg" alt="">Buzz</a><a class="planner" href="/owo/planner-app/"><img src="/owo/icons/planner.svg" alt="">Planner</a><a class="sentinel" href="/owo/sentinel/"><img src="/owo/icons/sentinel.svg" alt="">Sentinel</a></div></div><!--/desk-nav-->
+<div class="wrap xpage withside" id="main" role="main" tabindex="-1">
   <header><div class="kicker">Contact</div><h1>Say hi to <em>STAR.</em></h1>
   <p class="lede">STAR reads every message. Replies pop up right here on the site, or in the app you wrote from.</p></header>
   <div class="contact-grid">

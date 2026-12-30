@@ -21,7 +21,7 @@
       let t; li.addEventListener("mouseenter", () => { clearTimeout(t); set(true); });
       li.addEventListener("mouseleave", () => { t = setTimeout(() => set(false), 220); });
       document.addEventListener("click", e => { if (!li.contains(e.target)) set(false); });
-      document.addEventListener("keydown", e => { if (e.key === "Escape") set(false); });
+      document.addEventListener("keydown", e => { if (e.key !== "Escape") return; if (li.classList.contains("open") && $(".menu", li).contains(document.activeElement)) b.focus(); set(false); });
     }
     const burger = $(".burger", nav), drawer = $(".drawer");
     if (burger && drawer) {

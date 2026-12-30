@@ -555,7 +555,7 @@ function card(g) {
 
   const kind = (g.long ? 'LONG-TERM' : 'SHORT-TERM') + (g.repeat > 0 ? '  ·  ' + Rec.adverb[g.repeat].toUpperCase() : '');
   el.append(h('div', { class: 'head', onclick: toggle }, rg,
-    h('div', { class: 'txt' }, h('div', { class: 'caps', style: `color:${accent}`, text: kind }),
+    h('div', { class: 'txt' }, h('div', { class: 'caps', style: `color:${css(g.long ? 'clay-t' : 'sage-t')}`, text: kind }),
       h('div', { class: 'title', text: g.title }), meta)), detail);
 
   if (g.repeat > 0) {
@@ -619,7 +619,7 @@ function card(g) {
     }
     const off = g.done || G.doneNow(g);
     const label = g.repeat > 0 && G.doneNow(g) ? 'Not done yet' : g.repeat > 0 ? `Done ${Rec.now[g.repeat]}` : g.done ? 'Reopen' : 'Mark complete';
-    completeBtn = h('button', { class: 'cbtn' + (off ? ' off' : ''), style: off ? '' : `background:${acc}`, text: label, onclick: () => {
+    completeBtn = h('button', { class: 'cbtn' + (off ? ' off' : ''), style: off ? '' : `background:${css(g.done || G.doneNow(g) ? 'gold-t' : g.long ? 'clay-t' : 'sage-t')}`, text: label, onclick: () => {
       if (g.repeat > 0 && G.doneNow(g)) { G.unmarkDone(g); saveGoals(); buzz(); render(); }
       else if (g.repeat > 0) completeRepeat();
       else if (g.done) reopen();
@@ -682,12 +682,19 @@ if (vv) {   // keep sheets above the iPhone keyboard
   const fit = () => document.documentElement.style.setProperty('--kb', Math.max(0, innerHeight - vv.height - vv.offsetTop) + 'px');
   vv.addEventListener('resize', fit); vv.addEventListener('scroll', fit);
 }
+// while a sheet is open, Tab stays inside the top one
+const sheets = [];
+function hold() {
+  const top = sheets.at(-1);
+  for (const e of document.body.children) if (!e.matches('script, .scrim, .bar, .reveal')) e.inert = !!top && e !== top;
+}
 function sheet({ center = false, dismissable = true } = {}) {
   const scrim = h('div', { class: 'scrim' });
   const box = h('div', { class: 'sheet' + (center ? ' center' : ''), role: 'dialog' }, h('div', { class: 'handle' }));
-  document.body.append(scrim, box);
+  document.body.append(scrim, box); sheets.push(box); hold();
   const close = () => {
     document.activeElement && document.activeElement.blur && document.activeElement.blur();
+    const i = sheets.indexOf(box); if (i >= 0) sheets.splice(i, 1); hold();
     scrim.classList.remove('show'); box.classList.remove('show');
     later(320, () => { scrim.remove(); box.remove(); });
   };
@@ -700,7 +707,7 @@ function shake(e) { e.classList.remove('shake'); e.getBoundingClientRect(); e.cl
 
 function askName(first) {
   const { box, close } = sheet({ dismissable: !first });
-  const field = h('input', { class: 'field serif', style: 'font-size:19px', placeholder: 'Your name', maxlength: 20,
+  const field = h('input', { class: 'field serif', style: 'font-size:19px', placeholder: 'Your name', 'aria-label': 'Your name', maxlength: 20,
     autocapitalize: 'words', autocomplete: 'given-name', enterkeyhint: 'done' });
   field.value = LS.get('name', '') || '';
   const done = () => {
@@ -725,7 +732,7 @@ function editor(orig, startLong, onSave) {
   let repeat = orig ? orig.repeat : 0;
   const steps = orig ? orig.steps.map(x => ({ t: x.t, d: x.d, c: x.c })) : [];
   const { box, close } = sheet();
-  const accent = () => css(long ? 'clay' : 'sage');
+  const accent = () => css(long ? 'clay' : 'sage'), words = () => css(long ? 'clay-t' : 'sage-t');   // words need the darker shade
 
   const title = h('input', { class: 'field serif', style: 'font-size:17px', placeholder: 'What do you want to achieve?',
     autocapitalize: 'sentences', enterkeyhint: 'next' });
@@ -752,14 +759,14 @@ function editor(orig, startLong, onSave) {
     h('button', { class: 'pbtn fill', style: 'margin-top:28px;padding:16px 0;font-size:16px', text: orig ? 'Save changes' : 'Save goal', onclick: save }));
 
   function chip(t, on, click) {
-    return h('button', { class: 'chip', style: on ? `background:${accent()};border-color:${accent()};color:var(--card)` : '', text: t, onclick: click });
+    return h('button', { class: 'chip', style: on ? `background:${words()};border-color:${words()};color:var(--card)` : '', text: t, onclick: click });
   }
   function refreshTerm() {
     terms.replaceChildren(...[[false, 'Short-term', 'Days to weeks'], [true, 'Long-term', 'Months to years']].map(([isLong, n, sub]) => {
       const on = long === isLong, a = css(isLong ? 'clay' : 'sage');
       return h('button', { class: 'term', style: on ? `background:color-mix(in srgb, ${a} 14%, transparent);border-color:${a}` : '',
         onclick: () => { long = isLong; buzz(); refreshTerm(); refreshDue(); refreshRepeat(); refreshSteps(); } },
-        h('b', { style: on ? `color:${a}` : '', text: n }), h('small', { text: sub }));
+        h('b', { style: on ? `color:${css(isLong ? 'clay-t' : 'sage-t')}` : '', text: n }), h('small', { text: sub }));
     }));
   }
   function refreshDue() {
@@ -843,7 +850,7 @@ function keepDetail(k) {
   box.append(icon, h('div', { class: 'h1', style: 'margin-top:10px', text: k.name }), h('div', { class: 'sub', style: 'margin-top:6px', text: k.how }));
   if (on) {
     const at = stats.earned[k.id];
-    box.append(h('div', { class: 'caps', style: 'color:var(--gold);margin-top:16px', text: at ? 'EARNED  ·  ' + Fmt.date(Fmt.ms(at)).toUpperCase() : 'EARNED' }));
+    box.append(h('div', { class: 'caps', style: 'color:var(--gold-t);margin-top:16px', text: at ? 'EARNED  ·  ' + Fmt.date(Fmt.ms(at)).toUpperCase() : 'EARNED' }));
   } else {
     const v = Math.min(stats.get(k.stat), k.target);
     box.append(h('div', { class: 'kbar', style: 'margin-top:20px;background:color-mix(in srgb, var(--muted) 18%, transparent)' },
@@ -861,7 +868,7 @@ function nextReveal() {
 }
 function showReveal(kicker, k, title, sub) {
   const icon = keepIcon(k, true);
-  const ov = h('div', { class: 'reveal' }, h('div', { class: 'caps', style: 'color:var(--gold);font-size:12px', text: kicker }), icon,
+  const ov = h('div', { class: 'reveal' }, h('div', { class: 'caps', style: 'color:var(--gold-t);font-size:12px', text: kicker }), icon,
     h('div', { class: 'h1', text: title }), h('div', { class: 'sub', text: sub }),
     pbtn('Keep it', true, () => {
       ov.classList.remove('show');
@@ -882,7 +889,7 @@ function about() {
   const ver = h('button', { class: 'caps', style: 'padding:6px 10px', text: `VERSION ${VERSION} · WEB` + (stats.cheat ? '  ·  DEVELOPER' : ''),
     onclick: () => { if (++taps === 7) { close(); later(330, devCode); } } });
   const snd = h('span');
-  const bindSnd = () => { snd.textContent = Sound.on ? 'On  ·  quiet when the phone is on silent' : 'Off'; snd.style.color = Sound.on ? 'var(--sage)' : 'var(--muted)'; };
+  const bindSnd = () => { snd.textContent = Sound.on ? 'On  ·  quiet when the phone is on silent' : 'Off'; snd.style.color = Sound.on ? 'var(--sage-t)' : 'var(--muted)'; };
   bindSnd();
   const row = (k, v) => h('div', { class: 'arow' }, h('span', { class: 'caps', text: k }), typeof v === 'string' ? h('span', { text: v }) : v);
   box.append(rg, h('div', { class: 'h1', style: 'margin-top:12px', text: 'OWO Planner' }), ver,

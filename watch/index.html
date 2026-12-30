@@ -16,8 +16,8 @@
 @font-face { font-family: Plex Serif; src: url(fonts/serif-medium.ttf); font-weight: 500 700; }
 @font-face { font-family: Plex Mono; src: url(fonts/mono.ttf); }
 @font-face { font-family: Plex Mono; src: url(fonts/mono-medium.ttf); font-weight: 500 700; }
-:root { --bg:#EEF0E6; --card:#F8F9F3; --ink:#1D2A26; --muted:#6F7A73; --line:#D6DBCC; --teal:#2E7D6F; --green:#1F7A4D; --gold:#B08D3C; --red:#C0392B; --onteal:#F8F9F3; }
-@media (prefers-color-scheme: dark) { :root { --bg:#0C1512; --card:#13201B; --ink:#E4EDE7; --muted:#7F918A; --line:#22332C; --teal:#4FB3A0; --green:#4FC28A; --gold:#D2AE5A; --red:#E5584A; --onteal:#0C1512; } }
+:root { --bg:#EEF0E6; --card:#F8F9F3; --ink:#1D2A26; --muted:#626C65; --line:#D6DBCC; --teal:#2E7D6F; --teal-text:#2A7365; --green:#1F7A4D; --gold:#B08D3C; --red:#C0392B; --onteal:#F8F9F3; }
+@media (prefers-color-scheme: dark) { :root { --bg:#0C1512; --card:#13201B; --ink:#E4EDE7; --muted:#7F918A; --line:#22332C; --teal:#4FB3A0; --teal-text:#4FB3A0; --green:#4FC28A; --gold:#D2AE5A; --red:#E5584A; --onteal:#0C1512; } }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 "Plex Serif", Georgia, serif; }
 main { max-width: 760px; margin: 0 auto; padding: 28px 20px 60px; }
@@ -33,6 +33,7 @@ button, .btn { font: 500 15px "Plex Serif", serif; border-radius: 12px; padding:
 button.ghost, .btn.ghost { background: transparent; color: var(--ink); border-color: var(--line); }
 button.red { background: transparent; color: var(--red); border-color: var(--red); }
 input { width: 100%; font: 14px "Plex Mono", monospace; padding: 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); }
+::placeholder { color: var(--muted); opacity: 1; }
 .pill { font: 500 12px "Plex Mono", monospace; padding: 4px 10px; border-radius: 99px; border: 1px solid var(--line); color: var(--muted); }
 .pill.ok { color: var(--green); border-color: var(--green); }
 .pill.bad { color: var(--red); border-color: var(--red); }
@@ -42,7 +43,7 @@ input { width: 100%; font: 14px "Plex Mono", monospace; padding: 12px; border-ra
 .rep.urgent h3 { color: var(--red); }
 .kv { display: grid; grid-template-columns: 96px 1fr; gap: 4px 10px; font-size: 14.5px; }
 .kv b { font: 500 11px/2 "Plex Mono", monospace; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
-a { color: var(--teal); }
+a { color: var(--teal-text); }
 .map { width: 100%; height: 280px; border: 0; border-radius: 10px; margin-top: 12px; }
 .photo { max-width: 100%; width: 360px; border-radius: 10px; margin-top: 12px; display: block; }
 ol.steps { padding-left: 22px; } ol.steps li { margin: 6px 0; }
@@ -65,7 +66,7 @@ ol.steps { padding-left: 22px; } ol.steps li { margin: 6px 0; }
       <li>Send it to yourself (for example WhatsApp or email) and open the link on this computer.</li>
       <li>Or paste the link here:</li>
     </ol>
-    <div class="row"><input id="paste" class="grow" placeholder="https://starscientist7.github.io/owo/watch/#t=…&amp;k=…" autocomplete="off"><button id="pasteGo">Pair</button></div>
+    <div class="row"><input id="paste" class="grow" aria-label="Pairing link from your phone" placeholder="https://starscientist7.github.io/owo/watch/#t=…&amp;k=…" autocomplete="off"><button id="pasteGo">Pair</button></div>
     <p id="pasteErr" class="note hidden" style="color:var(--red)">That doesn't look like a Sentinel link. Copy the whole link from the app.</p>
     <p class="note">The secret key stays in this browser. It's never sent to any server: the reports travel scrambled through ntfy.sh and are unscrambled right here.</p>
   </section>
