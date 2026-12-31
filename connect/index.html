@@ -200,6 +200,7 @@
   .ck-list li { display: flex; gap: 12px; align-items: center; padding: 10px 12px; border-radius: 14px; background: var(--bg); cursor: pointer; }
   .ck-list img { width: 34px; height: 34px; border-radius: 9px; flex: none; }
   .ck-list b { display: block; font: 600 15px/1.25 var(--sans); }
+  .ck-list b a { color: inherit; text-decoration: none; }
   .ck-list span { display: block; font-size: 13.5px; color: var(--muted); }
   .ck-list .v { margin-left: auto; flex: none; font: 700 13px/1 var(--sans); padding: 6px 10px; border-radius: 999px; white-space: nowrap; }
   .ck-list .ok { background: #2E7D4F22; color: #296F46; } .ck-list .no { background: #C0392B1F; color: #B33528; } .ck-list .maybe { background: var(--line); color: var(--ink); }
@@ -273,10 +274,10 @@
     <div>
       <p class="intro">Stop hopping between five apps. Every message lands in one inbox, you answer from there, and the real apps are one swipe away. No ads, no account, and your messages never leave your phone.</p>
       <ul><li>WhatsApp, Instagram, TikTok, X and more in one place</li><li>Reply right from the inbox</li><li>Swipe the screen edge to switch apps instantly</li></ul>
-      <a class="dl" href="https://github.com/StarScientist7/owo-connect/releases/latest/download/owo-connect.apk">Download <small>2.4 MB</small></a>
+      <a class="dl" href="https://github.com/StarScientist7/owo-connect/releases/latest/download/owo-connect.apk">Download <small>2.5 MB</small></a>
       <span class="meta">Android 9+ · <a href="https://github.com/StarScientist7/owo-connect">source</a> · <a href="../#faq">help</a></span>
       <button class="adsticker" type="button" onclick="var v=this.closest('.agrid').querySelector('.adfig video');v.scrollIntoView({block:'center',behavior:'smooth'});v.play()"><span class="face"><img src="../mascot/connect.png" alt="" width="76" height="76"></span><span class="say"><b>▶ It's a video!</b>New message for you: there's a video. Tap play!</span><span class="arrow" aria-hidden="true">➜</span></button>
-      <details class="sha"><summary>🔒 Check the download (SHA-256)</summary><p>Your copy should give exactly this code. On a computer: <code>sha256sum file</code> (Linux) or <code>certutil -hashfile file SHA256</code> (Windows).</p><div class="sharow"><b>owo-connect.apk</b><code>8832d79385f993fdc7aa048e384441202d42ff46690ca92f428ead0ba62615a1</code></div></details>
+      <details class="sha"><summary>🔒 Check the download (SHA-256)</summary><p>Your copy should give exactly this code. On a computer: <code>sha256sum file</code> (Linux) or <code>certutil -hashfile file SHA256</code> (Windows).</p><div class="sharow"><b>owo-connect.apk</b><code>b970dda7e5cef2c10a6de1af3791dc58b04dd5eeb66d11c00d482348c9b8cc79</code></div></details>
     </div>
     <figure class="adfig"><video controls playsinline preload="none" poster="../videos/connect-ad.jpg" width="720" height="1280" aria-label="OWO CONNECT in 25 seconds"><source src="../videos/connect-ad.mp4" type="video/mp4"></video><figcaption>25 s · 1.9 MB · Music: “Easy Lemon” by Kevin MacLeod (<a href="https://incompetech.com">incompetech.com</a>), shortened, licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></figcaption></figure>
   </section>
@@ -292,7 +293,7 @@
         <p class="fine">CONNECT reads your chat notifications (only after you allow it) and keeps them on your phone for 30 days. It never logs in to your accounts or asks for passwords. On Android 13+, if the switch is greyed out: App info › ⋮ › Allow restricted settings.</p>
         <p class="fine">WhatsApp, Instagram, TikTok, X, Telegram and all other app names and logos belong to their owners. None of them made or approved OWO CONNECT.</p>
   </section>
-  <div class="getbar"><a class="dl" href="https://github.com/StarScientist7/owo-connect/releases/latest/download/owo-connect.apk">Download <small>2.4 MB</small></a><span class="meta">Android 9+ · <a href="https://github.com/StarScientist7/owo-connect">source</a> · <a href="../#faq">help</a></span></div>
+  <div class="getbar"><a class="dl" href="https://github.com/StarScientist7/owo-connect/releases/latest/download/owo-connect.apk">Download <small>2.5 MB</small></a><span class="meta">Android 9+ · <a href="https://github.com/StarScientist7/owo-connect">source</a> · <a href="../#faq">help</a></span></div>
 
   <h2>Questions people ask</h2>
   <section class="faq">
@@ -303,9 +304,9 @@
   <h2>More OWO apps</h2>
   <ul class="others"><li><a href="../drop/"><img src="../icons/drop.svg" alt=""><div><b>OWO DROP</b><span>Send files offline, full speed</span></div></a></li><li><a href="../tik/"><img src="../icons/tik.svg" alt=""><div><b>OWO TIK</b><span>Grab it, keep it</span></div></a></li><li><a href="../volt/"><img src="../icons/volt.svg" alt=""><div><b>OWO Volt</b><span>Battery and power-cut guardian</span></div></a></li><li><a href="../buzz/"><img src="../icons/buzz.svg" alt=""><div><b>OWO Buzz</b><span>Silent alarms, vibration only</span></div></a></li><li><a href="../planner-app/"><img src="../icons/planner.svg" alt=""><div><b>OWO Planner</b><span>Goals, steps and streaks</span></div></a></li><li><a href="../sentinel/"><img src="../icons/sentinel.svg" alt=""><div><b>OWO Sentinel</b><span>Anti-theft for your SIM cards</span></div></a></li></ul>
 <!--desk-side--><aside class="side" aria-label="More">
-  <div class="box glance"><h4>At a glance</h4><dl><div><dt>Version</dt><dd>v1.2.0</dd></div><div><dt>Updated</dt><dd><span class="ago" data-t="1797998669000"></span></dd></div><div><dt>Size</dt><dd>2.4 MB</dd></div><div><dt>Runs on</dt><dd>Android 9+</dd></div><div><dt>Price</dt><dd>Free, no ads</dd></div></dl></div>
+  <div class="box glance"><h4>At a glance</h4><dl><div><dt>Version</dt><dd>v1.2.1</dd></div><div><dt>Updated</dt><dd><span class="ago" data-t="1798745667000"></span></dd></div><div><dt>Size</dt><dd>2.5 MB</dd></div><div><dt>Runs on</dt><dd>Android 9+</dd></div><div><dt>Price</dt><dd>Free, no ads</dd></div></dl></div>
   <a class="box mbox connect" href="/owo/connect/" style="--t:#161C2C"><h4>Meet the operator</h4><span class="pic"><img src="/owo/mascot/connect.png" alt="" width="110" height="110"></span><p>Juggles chat bubbles, catches every new message and cheers your replies.</p></a>
-  <div class="box"><h4><span class="live"></span>New in v1.2.0</h4><ul class="pts"><li>Lock CONNECT</li><li>Pin, mute, archive</li><li>Search and wallpapers</li></ul><a class="more" href="/owo/whats-new/#connect-v1-2-0">Full notes →</a></div>
+  <div class="box"><h4><span class="live"></span>New in v1.2.1</h4><ul class="pts"><li>Back goes back</li><li>The tour too</li></ul><a class="more" href="/owo/whats-new/#connect-v1-2-1">Full notes →</a></div>
   <div class="box"><h4>Pairs well with</h4><a class="pair" href="/owo/buzz/"><img src="/owo/icons/buzz.svg" alt=""><div><b>OWO Buzz</b><span>Every chat in one place, every alarm silent. Peace.</span></div></a></div>
   <div class="box hi"><h4>Say hi</h4><p>A bug, an idea or just hello? STAR reads every message.</p><a href="/owo/contact/">Message STAR</a></div>
 </aside><!--/desk-side-->
