@@ -84,6 +84,8 @@
   .app .shot.wide { order: -1; width: 100%; max-width: 380px; justify-self: center; border: 0; border-radius: 0; background: none; }
   .details { display: none; }
   .howto { display: block; width: 100%; max-width: 320px; height: auto; aspect-ratio: 9 / 16; margin: 10px auto 4px; border-radius: 16px; background: #14324A; }
+  .inst video { grid-column: 1 / -1; justify-self: center; display: block; width: 100%; max-width: 320px; height: auto; aspect-ratio: 9 / 16; margin-top: 10px; border-radius: 16px; background: #090909; }
+  @media (min-width: 700px) { .tiles.first:has(.inst) { display: grid; grid-template-columns: minmax(0, 1fr) 290px; } .first > .inst { grid-column: 2; grid-row: 1 / span 2; } .inst video { max-width: 236px; } }
 
   /* Detail sheet: slides up from the bottom on phones, centred card on computers */
   :where(.sheet) { --a: #888; --a-ink: #fff; }
