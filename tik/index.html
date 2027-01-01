@@ -84,6 +84,8 @@
   .app .shot.wide { order: -1; width: 100%; max-width: 380px; justify-self: center; border: 0; border-radius: 0; background: none; }
   .details { display: none; }
   .howto { display: block; width: 100%; max-width: 320px; height: auto; aspect-ratio: 9 / 16; margin: 10px auto 4px; border-radius: 16px; background: #14324A; }
+  .inst video { grid-column: 1 / -1; justify-self: center; display: block; width: 100%; max-width: 320px; height: auto; aspect-ratio: 9 / 16; margin-top: 10px; border-radius: 16px; background: #090909; }
+  @media (min-width: 700px) { .tiles.first:has(.inst) { display: grid; grid-template-columns: minmax(0, 1fr) 290px; } .first > .inst { grid-column: 2; grid-row: 1 / span 2; } .inst video { max-width: 236px; } }
 
   /* Detail sheet: slides up from the bottom on phones, centred card on computers */
   :where(.sheet) { --a: #888; --a-ink: #fff; }
@@ -285,6 +287,7 @@
 
         <div class="tiles two first" id="first-install">
           <div class="tile"><span class="ic" aria-hidden="true">🛡️</span><div><h4>Play Protect warning? Normal.</h4><p>It's strict with video downloaders. Three taps:</p><ol class="tsteps"><li>Open the file. If asked, switch on <span class="screen">Allow from this source</span></li><li>On the warning, tap <span class="screen">More details</span></li><li>Tap <span class="screen">Install anyway</span>. Play Protect stays on</li></ol></div></div>
+          <div class="tile wide inst"><span class="ic" aria-hidden="true">🎥</span><div><h4>Or just watch it</h4><p>24 seconds, 1.7 MB, only if you press play. Filmed on Android 14, so yours may look a little different.</p></div><video controls playsinline preload="none" poster="../videos/tik-install.jpg" width="720" height="1280" aria-label="How to install OWO TIK, in 24 seconds"><source src="../videos/tik-install.mp4" type="video/mp4"></video></div>
           <div class="tile"><span class="ic" aria-hidden="true">🧪</span><div><h4>Take it for a spin</h4><p>Three things to try first:</p><ol class="tsteps"><li>In TikTok, tap <strong>Share</strong> and pick <strong>OWO TIK</strong></li><li>Tap <strong>Lower</strong> until it says 480p. Watch the MB drop</li><li>On mobile data, tap <strong>Queue it for free Wi-Fi</strong></li></ol><p class="tell"><a href="/owo/contact/">Tell STAR how it went →</a></p></div></div>
         </div>
         <div class="tiles">
